@@ -1,4 +1,4 @@
-# Supermercados do DF: situação de cada fonte (08/11/2026)
+# Supermercados do DF: situação de cada fonte (atualizado em 28/11/2026)
 
 Levantamento a partir de fontes públicas: encartesdf.com.br (60 nomes de mercados com encarte no último ano),
 busca dos sites oficiais e teste direto de cada site a partir do GitHub (robots.txt lido e respeitado, sem login,
@@ -11,10 +11,27 @@ sem burlar bloqueio). Detalhes: `reports/Fontes de preços do DF.md` e `research
 | Atacadão | API pública VTEX (o GitHub é limitado por excesso de acessos) | sim |
 | Oba Hortifruti | API pública VTEX (idem) | sim |
 | Carrefour | sitemap + JSON-LD | sim |
-| Big Box 402/403 Norte ("Big Box"), Lago Sul QI 23, 105 Sudoeste, Lago Sul QI 11 | Instabuy, um site por loja | não: vínculo pelo nome |
-| Fort Atacadista | osuper, sitemap + JSON-LD | não: vínculo pelo nome |
-| Super Veneza Guará II e Cruzeiro | Instabuy | não: vínculo pelo nome |
-| Bellavia Jardim Botânico | Instabuy | não: vínculo pelo nome |
+| Big Box 402/403 Norte ("Big Box"), Lago Sul QI 23, 105 Sudoeste, Lago Sul QI 11, **Lago Norte, Águas Claras** | Instabuy, um site por loja | não: vínculo pelo nome |
+| Fort Atacadista | osuper, sitemap + JSON-LD. **Recusa o robô (HTTP 403) desde 14/11/2026** | não: vínculo pelo nome |
+| Super Veneza Guará II, Cruzeiro, **Taguatinga Norte, Ceilândia** | Instabuy | não: vínculo pelo nome |
+| Bellavia Jardim Botânico, **Noroeste, Asa Norte, Águas Claras, Sudoeste** | Instabuy | não: vínculo pelo nome |
+
+Em negrito, as lojas achadas no mapeamento de 28/11/2026 (`ferramentas/diagnostico_mapear_lojas_df*.py`).
+
+### Testadas em 28/11 e não ligadas
+
+| Mercado | Motivo |
+|---|---|
+| Super Adega (Ceilândia, bebidas) | o site permite e tem 5.300 produtos, mas a página aberta pelo endereço mostra **outro produto** (Hennessy XO abre Hennessy VS): preço não confiável |
+| Sam's Club | API pública da VTEX dá preço e código de barras, mas a consulta da região pelo CEP é recusada ao GitHub (HTTP 429): sem garantia de que o preço é o de Brasília |
+| Dia a Dia (diaadiaatacadista.com.br) | site institucional, sem preço de produto (o encarte em PDF continua sendo lido) |
+| União, Bistecão (osuper) | sem sitemap de produtos |
+| Ponto Alto, Caprichoso, Varejão da Fartura, Melhor Atacadista, Dona de Casa | sem loja online com preço |
+| Super Maia, Bonamix, Vivendas | domínio não existe |
+| Supercei, Tatico | certificado de segurança inválido / erro de conexão segura |
+| Extra, Pão de Açúcar | preço só carregado por JavaScript, sem sitemap |
+| Comper | robots.txt recusa (HTTP 403) |
+| Big Box: outras 16 lojas (são 24 no DF) | o endereço de cada loja não segue um padrão; achei 6 de 24 |
 
 ## 2. Encarte lido no site do próprio mercado
 
