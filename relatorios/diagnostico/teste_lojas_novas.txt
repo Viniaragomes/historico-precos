@@ -1,34 +1,39 @@
 
-== Bellavia Noroeste: 9344 páginas de produto no sitemap
-   https://bellavianoroeste.instabuy.app.br/p/Esponja-Vegetal-NATURA-BOLD-Fibra-Forte → None None
-   https://bellavianoroeste.instabuy.app.br/p/Esponja-Vegetal-NATURA-PLUS-Fibra-Forte → None None
+== Big Box: 13937 páginas de produto no sitemap
+   https://bigboxdelivery.com.br/p/Forminha-Nr-5-C-200Un-Conexao-Vermelho → {'nome': 'Forminha Vermelha Para Doces Nr° 5 Conexão Pacote com 200 Unidades', 'marca': 'Conexão', 'gtin': '', 'preco': 6.99, 'sem_estoque': True}
+   https://bigboxdelivery.com.br/p/Forno-Magico-Biscoito-Peta-200G → {'nome': 'Biscoito Peta sem Glúten Zero Lactose Forno Mágico Pacote 200g', 'marca': 'Forno Mágico', 'gtin': '', 'preco': 17.99, 'sem_estoque': False}
 
-== Bellavia Asa Norte: 9602 páginas de produto no sitemap
-   https://bellaviaasanorte.instabuy.app.br/p/creme-dental-xtra-fresh-colgate-tripla-acao-cai → None None
-   https://bellaviaasanorte.instabuy.app.br/p/creme-dental-xtra-white-colgate-tripla-acao-cai → None None
+== Bellavia Noroeste: 9344 páginas de produto no sitemap
+   https://bellavianoroeste.instabuy.app.br/p/Esponja-Vegetal-NATURA-BOLD-Fibra-Forte → {'nome': 'Esponja Vegetal NATURA BOLD Fibra Forte', 'marca': None, 'gtin': '', 'preco': 10.39, 'sem_estoque': False}
+   https://bellavianoroeste.instabuy.app.br/p/Esponja-Vegetal-NATURA-PLUS-Fibra-Forte → {'nome': 'Esponja Vegetal NATURA PLUS Fibra Forte', 'marca': None, 'gtin': '', 'preco': 12.89, 'sem_estoque': False}
+
+== Bellavia Asa Norte: 9607 páginas de produto no sitemap
+   https://bellaviaasanorte.instabuy.app.br/p/creme-dental-xtra-fresh-colgate-tripla-acao-cai → {'nome': 'Creme Dental Xtra Fresh Colgate Tripla Ação Caixa 70g', 'marca': 'Colgate', 'gtin': '', 'preco': 3.95, 'sem_estoque': True}
+   https://bellaviaasanorte.instabuy.app.br/p/creme-dental-xtra-white-colgate-tripla-acao-cai → {'nome': 'Creme Dental Xtra White Colgate Tripla Ação Caixa 70g', 'marca': 'Colgate', 'gtin': '', 'preco': 6.35, 'sem_estoque': False}
 
 == Bellavia Águas Claras: 9804 páginas de produto no sitemap
-   https://bellaviaaguasclaras.instabuy.app.br/p/Hidratante-Desodorante-Corporal-Inspiradora- → None None
-   https://bellaviaaguasclaras.instabuy.app.br/p/Hidratante-Desodorante-Corporal-Irresistivel → None None
+   https://bellaviaaguasclaras.instabuy.app.br/p/Hidratante-Desodorante-Corporal-Inspiradora- → {'nome': 'Hidratante Desodorante Corporal Inspiradora Paixão Frasco 400ml Embalagem Econômica', 'marca': 'Paixão', 'gtin': '', 'preco': 16.65, 'sem_estoque': False}
+   https://bellaviaaguasclaras.instabuy.app.br/p/Hidratante-Desodorante-Corporal-Irresistivel → {'nome': 'Hidratante Desodorante Corporal Irresistível Paixão Frasco 400ml Embalagem Econômica', 'marca': 'Paixão', 'gtin': '', 'preco': 16.65, 'sem_estoque': False}
 
-== Super Veneza Taguatinga Norte: 20690 páginas de produto no sitemap
-   https://taguatinganorte.appsuperveneza.com/p/Empanado-de-Frango-Steak-Congelado-Super-Fran → None None
-   https://taguatinganorte.appsuperveneza.com/p/Empanado-de-Frango-Steak-Perdigao-Dia-a-Dia-P → None None
+== Super Veneza Taguatinga Norte: 20648 páginas de produto no sitemap
+   https://taguatinganorte.appsuperveneza.com/p/Empanado-de-Frango-Coxinha-da-Asa-Congelado-S → {'nome': 'Empanado de Frango Coxinha da Asa Sadia Pacote 400g', 'marca': 'Sadia', 'gtin': '', 'preco': 19.99, 'sem_estoque': True}
+   https://taguatinganorte.appsuperveneza.com/p/Empanado-de-Frango-Crocante-Aurora-Auroggets- → {'nome': 'Empanado de Frango Crocante Aurora Auroggets SC 275G', 'marca': 'Aurora', 'gtin': '', 'preco': 5.99, 'sem_estoque': False}
 
 == Big Box Lago Norte: 13635 páginas de produto no sitemap
-   https://lagonorte.bigboxdelivery.com.br/p/File-Mignon-Suino-Congelado-Bonfrigo → None None
-   https://lagonorte.bigboxdelivery.com.br/p/File-Mignon-Suino-Congelado-sem-Osso-Sadia-1kg → None None
+   https://lagonorte.bigboxdelivery.com.br/p/File-Mignon-Suino-Congelado-Bonfrigo → {'nome': 'Filé Mignon Suíno Congelado Bonfrigo', 'marca': 'Bonfrigo', 'gtin': '', 'preco': 25.99, 'sem_estoque': False}
+   https://lagonorte.bigboxdelivery.com.br/p/File-Mignon-Suino-Congelado-sem-Osso-Sadia-1kg → {'nome': 'Filé Mignon Suíno Congelado sem Osso Sadia 1kg', 'marca': 'Sadia', 'gtin': '', 'preco': 27.99, 'sem_estoque': True}
 
 == Big Box Águas Claras: 13557 páginas de produto no sitemap
-   https://aguasclaras.bigboxdelivery.com.br/p/Fettuccine-a-Bolonhesa-Seara-350g → None None
-   https://aguasclaras.bigboxdelivery.com.br/p/Fettuccine-ao-Molho-Bolonhesa-Perdigao-Meu-Men → None None
+   https://aguasclaras.bigboxdelivery.com.br/p/Fettuccine-a-Bolonhesa-Seara-350g → {'nome': 'Fettuccine à Bolonhesa Seara 350g', 'marca': 'Seara', 'gtin': '', 'preco': 11.99, 'sem_estoque': True}
+   https://aguasclaras.bigboxdelivery.com.br/p/Fettuccine-ao-Molho-Bolonhesa-Perdigao-Meu-Men → {'nome': 'Fettuccine ao Molho Bolonhesa Perdigão Meu Menu Pacote 350g', 'marca': 'Perdigão', 'gtin': '', 'preco': 9.99, 'sem_estoque': True}
 
 == Super Veneza Ceilândia: 20440 páginas de produto no sitemap
-   https://ceilandia.appsuperveneza.com/p/Empanado-de-Frango-Steak-Recheio-Presunto-de-Peru-e → None None
-   https://ceilandia.appsuperveneza.com/p/Empanado-de-Frango-Tempura-em-Iscas-Aurora-Caixa-30 → None None
+   https://ceilandia.appsuperveneza.com/p/Empanado-de-Frango-Steak-Recheio-Presunto-de-Peru-e → {'nome': 'Empanado de Frango Steak Recheio Presunto de Peru e Queijo Perdigão Dia a Dia Pacote 100g', 'marca': 'Perdigão', 'gtin': '', 'preco': 5.99, 'sem_estoque': False}
+   https://ceilandia.appsuperveneza.com/p/Empanado-de-Frango-Tempura-em-Iscas-Aurora-Caixa-30 → {'nome': 'Empanado de Frango Tempurá em Iscas Aurora 275g', 'marca': 'Aurora', 'gtin': '', 'preco': 13.49, 'sem_estoque': True}
 
 == Bellavia Sudoeste: 9156 páginas de produto no sitemap
-   https://bellaviasudoeste.instabuy.app.br/p/Faca-TRAMONTINA-Carne-Inox-8-22938-108-Unidade → None None
-   https://bellaviasudoeste.instabuy.app.br/p/Faca-Tram-Leme-Marsala → None None
+   https://bellaviasudoeste.instabuy.app.br/p/Faca-TRAMONTINA-Carne-Inox-8-22938-108-Unidade → {'nome': 'Faca TRAMONTINA Carne Inox 8" 22938/108 Unidade', 'marca': 'Tramontina', 'gtin': '', 'preco': 9.99, 'sem_estoque': True}
+   https://bellaviasudoeste.instabuy.app.br/p/Faca-Tram-Leme-Marsala → {'nome': 'Faca Tram.Leme Marsala', 'marca': None, 'gtin': '', 'preco': 3.99, 'sem_estoque': False}
+sitemap .gz: https://www.superadega.com.br/sitemap.xml.gz permitido: True bytes: 3680870 b'<?xml version="1.0" '
 
 == Super Adega: 0 páginas de produto no sitemap
