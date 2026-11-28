@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from historico_precos.fontes import pagina_produto  # noqa: E402
 from historico_precos.rede import Navegador  # noqa: E402
 
-NOVAS = {"Big Box", "Bellavia Noroeste", "Bellavia Asa Norte", "Bellavia Águas Claras", "Super Veneza Taguatinga Norte", "Big Box Lago Norte",
+NOVAS = {"Super Adega"}
          "Big Box Águas Claras", "Super Veneza Ceilândia", "Bellavia Sudoeste", "Super Adega"}
 nav = Navegador(intervalo=1.5)
 for loja in json.load(open(Path(__file__).resolve().parent.parent / "lojas.json"))["lojas"]:
