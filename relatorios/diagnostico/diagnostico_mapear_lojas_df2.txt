@@ -1,0 +1,44 @@
+######## Lojas do Big Box (site institucional)
+HTTP 200
+   BIG BOX em Brasília: Endereços e Horários no DF Ir para o conteúdo Ofertas BIG BOX Quem somos Sustentável Delivery Lojas Susten
+   BIG BOX Quem somos Sustentável Delivery Lojas Sustentabilidade Contato SAC e FAQ Trabalhe Conosco Portal do Funcionário Home Of
+   BIG BOX Quem somos Sustentável Delivery Lojas Sustentabilidade Contato SAC e FAQ Trabalhe Conosco Portal do Funcionário Promoçõ
+   BIG BOX Delivery Home Ofertas Meu BIG BOX Quem somos Sustentável Delivery Lojas Sustentabilidade Contato SAC e FAQ Trabalhe Con
+   BIG BOX Delivery BIG BOX Delivery Lojas em Brasília Encontre a unidade BIG BOX mais próxima de você e faça suas compras com pra
+   BIG BOX nasceu em Brasília e hoje possui 24 lojas em todo o Distrito Federal
+   BIG BOX Contato Contato LGPD Aviso de Privacidade Relatório de Transparência e Igualdade Salarial de Mulheres e Homens Redes so
+   BIGBOX - CNPJ: 08
+   BIG BOX Delivery
+links: ['http://meurh.bigbox.com.br:9065/50/#/login', 'https://apps.apple.com/br/app/big-box-delivery/id1447546530?l=en', 'https://bigbox.jobs.recrut.ai/', 'https://bigboxdelivery.com.br/', 'https://galata.com.br/?source=bigbox', 'https://gmpg.org/xfn/11', 'https://institucional.bigbox.com.br', 'https://institucional.bigbox.com.br/', 'https://institucional.bigbox.com.br/aniversario-36-anos/', 'https://institucional.bigbox.com.br/bigbox/', 'https://institucional.bigbox.com.br/bigbox/big-box-delivery/', 'https://institucional.bigbox.com.br/bigbox/sustentavel/', 'https://institucional.bigbox.com.br/comments/feed/', 'https://institucional.bigbox.com.br/contato/', 'https://institucional.bigbox.com.br/feed/', 'https://institucional.bigbox.com.br/lojas/', 'https://institucional.bigbox.com.br/ofertas/', 'https://institucional.bigbox.com.br/sustentabilidade/', 'https://institucional.bigbox.com.br/wp-content/uploads/2026/02/favicon-bigbox.jpg', 'https://institucional.bigbox.com.br/wp-json/', 'https://institucional.bigbox.com.br/wp-json/oembed/1.0/embed?url=https%3A%2F%2Finstitucional.bigbox.com.br%2Flojas%2F', 'https://institucional.bigbox.com.br/wp-json/oembed/1.0/embed?url=https%3A%2F%2Finstitucional.bigbox.com.br%2Flojas%2F&#038;format=xml', 'https://institucional.bigbox.com.br/wp-json/wp/v2/pages/13', 'https://institucional.bigbox.com.br/xmlrpc.php?rsd', 'https://play.google.com/store/apps/details?id=br.com.bigbox&#038;hl=pt_BR', 'https://www.bigboxdelivery.com.br/', 'https://www.facebook.com/redebigbox/', 'https://www.instagram.com/bigboxsupermercados/']
+
+######## Lojas do Super Veneza (site institucional)
+https://supervenezadf.com.br/ HTTP 200 | links app: []
+    Super Veneza Distrito Federal Ir para o conteúdo Ofertas: (61) 99807-9996 Ofertas Ofertas PSUL Ofertas QNL Ofertas Cruzeiro I Ofertas Cruzeiro II Ofertas Guará I Ofertas Loja 01 Guará II Ofertas loja 02 Guará II App Super Veneza Wynk Receitas Contato Contato Nossas Lojas Trabalhe Conosco Pesquisa de Satisfação X Ofertas do dia Limpeza Frutas e Verduras Carnes Fim de Semana Nossas Lojas LOJA PSUL EQNP 12/16 Bloco B Loja 01 a 06 (61) 3027-8400 ou 3376-1911 Seg a sáb: 07h às 22h Dom e feriados: 07h às 21h LOJA QNL EQNL 05/07 Bloco C Loja 01 (61) 3336-0220 Seg a sáb: 07h às 22h Dom e feriados: 07h às 20h LOJA CRUZEIRO SHCES Q 811 Bloco B Loja 80 (61) 3060-4061 Seg a sáb: 06h às 22h Dom: 07h às 22h LOJA CRUZEIRO SHCES QUADRA 1101 Lote 08 (61) 3361-4185 Seg a sáb: 06 às 22h Dom e feriados:06h às
+https://supervenezadf.com.br/lojas/ HTTP 404 | links app: []
+https://supervenezadf.com.br/nossas-lojas/ HTTP 404 | links app: []
+
+######## Palpites de subdomínio
+   ACHOU https://lagonorte.bigboxdelivery.com.br/ → https://lagonorte.bigboxdelivery.com.br/ | BIG BOX Delivery - Lago Norte (CA 1) - Lugar com qualidade e economia.
+   ACHOU https://lagosul.bigboxdelivery.com.br/ → https://lagosul.bigboxdelivery.com.br/ | BIG BOX Delivery - Lago Sul (QI 11) - Lugar com qualidade  e economia
+   ACHOU https://aguasclaras.bigboxdelivery.com.br/ → https://aguasclaras.bigboxdelivery.com.br/ | BIG BOX  - Águas Claras (Paineiras) - Lugar com qualidade e economia.
+   ACHOU https://taguatinganorte.appsuperveneza.com/ → https://taguatinganorte.appsuperveneza.com/ | Super Veneza Taguatinga Norte - Cada dia melhor com você.
+   ACHOU https://ceilandia.appsuperveneza.com/ → https://ceilandia.appsuperveneza.com/ | Super Veneza Ceilândia - Cada dia melhor com você.
+   ACHOU https://bellaviaasanorte.instabuy.com.br/ → https://bellaviaasanorte.instabuy.app.br/ | Bellavia Asa Norte
+   ACHOU https://bellaviasudoeste.instabuy.com.br/ → https://bellaviasudoeste.instabuy.app.br/ | Bellavia Sudoeste
+   ACHOU https://bellavianoroeste.instabuy.com.br/ → https://bellavianoroeste.instabuy.app.br/ | Bellavia Noroeste
+   ACHOU https://bellaviaaguasclaras.instabuy.com.br/ → https://bellaviaaguasclaras.instabuy.app.br/ | Bellavia Águas Claras
+   ACHOU https://bellaviajardimbotanico.instabuy.com.br/ → https://bellaviajardimbotanico.instabuy.app.br/ | Bellavia Jardim Botânico
+   ACHOU https://supervenezataguatinga.instabuy.com.br/ → https://taguatinganorte.appsuperveneza.com/ | Super Veneza Taguatinga Norte - Cada dia melhor com você.
+   ACHOU https://supervenezaceilandia.instabuy.com.br/ → https://ceilandia.appsuperveneza.com/ | Super Veneza Ceilândia - Cada dia melhor com você.
+   ACHOU https://bigboxlagonorte.instabuy.com.br/ → https://lagonorte.bigboxdelivery.com.br/ | BIG BOX Delivery - Lago Norte (CA 1) - Lugar com qualidade e economia.
+   ACHOU https://bigboxlagosul.instabuy.com.br/ → https://lagosul.bigboxdelivery.com.br/ | BIG BOX Delivery - Lago Sul (QI 11) - Lugar com qualidade  e economia
+   ACHOU https://bigboxaguasclaras.instabuy.com.br/ → https://aguasclaras.bigboxdelivery.com.br/ | BIG BOX  - Águas Claras (Paineiras) - Lugar com qualidade e economia.
+
+######## Sam's Club (VTEX): preço sai pela API pública?
+https://www.samsclub.com.br/api/catalog_system/pub/products/search?fq=alternateIds_Ean:7897701101029 HTTP 200 | preços: ['0.0'] | disponível: ['0'] | EAN: ['7897701101029']
+https://www.samsclub.com.br/api/catalog_system/pub/products/search?ft=arroz&_from=0&_to=4 HTTP 206 | preços: ['23.45', '23.45', '18.98', '19.79', '21.95'] | disponível: ['99999', '99999', '99999', '99999', '99999'] | EAN: ['7896006711155', '7896006716150', '7896196061344', '7896401184080']
+robots Sam's: # Disallow all crawlers access to certain pages. | User-agent: * | Disallow: /login | Disallow: /login-partner | Disallow: /cart | Disallow: /checkout | Disallow: /update-partner | Disallow: /autogestao | Allow: /*?map=productClusterIds | Sitemap:https://www.samsclub.com.br/sitemap.xml
+
+######## Super Adega: onde fica e o que vende
+trechos: ['EA INCRA 9 KM 2 BR 070 SENTIDO ÁGUAS LINDAS/GO - DOCA SITE -CEILÂNDIA, BRASÍLIA/DF. CEP: 72701-991 Atendimento Quem somos Política de Privacidade Política de Entr', 'NCRA 9 KM 2 BR 070 SENTIDO ÁGUAS LINDAS/GO - DOCA SITE -CEILÂNDIA | 72701-991 | Brasília-DF | sacweb@superadega.com.br Copyright SANTA THEREZINHA ATACADISTA DE PRODUTOS']
+categorias: ['central-de-atendimento', 'como-comprar', 'destilados', 'especiais', 'espumante', 'gourmet', 'kits', 'mais-bebidas', 'ofertas', 'politica-de-entrega', 'politica-de-privacidade', 'trocas-e-devolucoes', 'vinho']
