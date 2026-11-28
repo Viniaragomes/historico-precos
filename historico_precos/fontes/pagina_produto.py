@@ -128,12 +128,13 @@ def _palavras(texto: str) -> set[str]:
     return {p for p in re.split(r"[^a-z0-9]+", normalizar_slug(texto or "")) if len(p) > 1}
 
 
-def _dados_pagina(html: str, url: str | None = None) -> dict | None:
+def _dados_pagina(html: str, url: str | None = None, exigir_endereco: bool = False) -> dict | None:
     """Nome, marca, preço, GTIN e estoque do JSON-LD de produto.
 
     Página com mais de um produto no JSON-LD (Super Adega põe o destaque da Black Friday antes do produto da página):
     fica o que tem o mesmo endereço ou o nome mais parecido com o endereço; se nenhum bate, nada (melhor sem preço
-    do que o preço de outro produto)."""
+    do que o preço de outro produto). Com `exigir_endereco` (loja marcada com "conferir_endereco"), mesmo um produto
+    só precisa bater com o endereço: na Super Adega, endereços antigos do sitemap abrem a página de outro produto."""
     import json
 
     from ..extratores import para_float
@@ -161,7 +162,7 @@ def _dados_pagina(html: str, url: str | None = None) -> dict | None:
             }, str(obj.get("url") or ofertas.get("url") or "")))
     if not achados:
         return None
-    if len(achados) == 1 or not url:
+    if not url or (len(achados) == 1 and not exigir_endereco):
         return achados[0][0]
     caminho = urlsplit(url).path.rstrip("/")
     for dado, endereco in achados:
@@ -243,7 +244,7 @@ def catalogar_por_nome(nav: Navegador, banco, loja: dict, catalogo, limite: int 
             continue
         resumo["bloqueios"] = 0
         resumo["lidas"] += 1
-        d = _dados_pagina(html, url) or {}
+        d = _dados_pagina(html, url, bool(loja.get("conferir_endereco"))) or {}
         ean, nota, nome_cat, por_codigo = None, None, None, False
         if ean_valido(re.sub(r"\D", "", d.get("gtin") or "")):
             ean, nota, por_codigo = re.sub(r"\D", "", d["gtin"]), 1.0, True

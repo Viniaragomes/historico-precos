@@ -257,7 +257,8 @@
       "sitemap": "https://www.superadega.com.br/sitemap.xml.gz",
       "padrao_produto": "/produtos/[^/]+/",
       "ativa": true,
-      "verificacao": "Em 28/11/2026: loja online da Super Adega (Santa Therezinha Atacadista), Ceilândia-DF; bebidas (vinhos, destilados, cervejas). Plataforma Nuvemshop; robots.txt permite; sitemap comprimido com cerca de 4.300 produtos; JSON-LD com nome e preço, sem código de barras. Vínculo pelo nome. Em 08/11 o site pedia captcha; agora responde normal."
+      "verificacao": "Em 28/11/2026: loja online da Super Adega (Santa Therezinha Atacadista), Ceilândia-DF; bebidas (vinhos, destilados, cervejas). Plataforma Nuvemshop; robots.txt permite; sitemap comprimido com cerca de 4.300 produtos; JSON-LD com nome e preço, sem código de barras. Vínculo pelo nome. Em 08/11 o site pedia captcha; agora responde normal. Endereços antigos do sitemap abrem outro produto (e o destaque da Black Friday vem no JSON-LD): só entra a página cujo nome bate com o endereço.",
+      "conferir_endereco": true
     }
   ]
 }

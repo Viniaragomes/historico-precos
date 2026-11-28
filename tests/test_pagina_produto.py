@@ -77,6 +77,8 @@ class TestPaginaProduto(unittest.TestCase):
         # nenhum bate com o endereço: sem preço, em vez do preço de outro produto
         self.assertIsNone(pagina_produto._dados_pagina(ld("Vinho A", 10) + ld("Vinho B", 20), "https://x/produtos/cerveja-lata/"))
         self.assertEqual(pagina_produto._dados_pagina(ld("Vinho A", 10), "https://x/produtos/cerveja-lata/")["preco"], 10)
+        self.assertIsNone(pagina_produto._dados_pagina(ld("Vinho Julia Florista Tinto 750ml", 39.9), "https://x/produtos/vinho-alento-750ml/",
+                                                       exigir_endereco=True))
 
     def test_ler_pagina(self):
         produto, ponto = pagina_produto.ler(nav_com(internet()), "https://loja.com.br/cafe-uniao-tradicional-500g-123/p",

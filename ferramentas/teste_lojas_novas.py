@@ -18,9 +18,9 @@ for loja in json.load(open(Path(__file__).resolve().parent.parent / "lojas.json"
         print("sitemap .gz:", loja["sitemap"], "permitido:", nav.permitido(loja["sitemap"]), "bytes:", len(bruto or b""), (bruto or b"")[:20])
     urls = pagina_produto.urls_do_sitemap(nav, loja["sitemap"], loja.get("padrao_produto", "/p/"))
     print(f"\n== {loja['nome']}: {len(urls)} páginas de produto no sitemap")
-    for u in urls[len(urls) // 3: len(urls) // 3 + 2]:
+    for u in urls[:: max(len(urls) // 12, 1)][:12]:
         try:
             html = nav.get_texto(u)
-            print("  ", u[:90], "→", pagina_produto._dados_pagina(html, u) if html else "sem resposta")
+            print("  ", u[:90], "→", pagina_produto._dados_pagina(html, u, bool(loja.get('conferir_endereco'))) if html else "sem resposta")
         except Exception as e:  # noqa: BLE001
             print("  ", u[:90], "ERRO", e)
