@@ -159,6 +159,50 @@
       "padrao_produto": "/p/",
       "ativa": true,
       "verificacao": "Em 08/11/2026: plataforma Instabuy (como Big Box e Super Veneza). robots.txt libera para robôs comuns, Content-Signal search=yes, ai-train=no, use=reference. Sitemap próprio da loja; páginas de produto com nome, marca e preço em JSON-LD, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede."
+    },
+    {
+      "nome": "Bellavia Noroeste",
+      "dominio": "bellavianoroeste.instabuy.app.br",
+      "cidade": "Brasília",
+      "tipo": "sitemap",
+      "vinculo": "nome",
+      "sitemap": "https://bellavianoroeste.instabuy.app.br/sitemap.xml",
+      "padrao_produto": "/p/",
+      "ativa": true,
+      "verificacao": "Em 28/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja com cerca de 9.300 produtos; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede."
+    },
+    {
+      "nome": "Bellavia Asa Norte",
+      "dominio": "bellaviaasanorte.instabuy.app.br",
+      "cidade": "Brasília",
+      "tipo": "sitemap",
+      "vinculo": "nome",
+      "sitemap": "https://bellaviaasanorte.instabuy.app.br/sitemap.xml",
+      "padrao_produto": "/p/",
+      "ativa": true,
+      "verificacao": "Em 28/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja com cerca de 9.600 produtos; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede."
+    },
+    {
+      "nome": "Bellavia Águas Claras",
+      "dominio": "bellaviaaguasclaras.instabuy.app.br",
+      "cidade": "Brasília",
+      "tipo": "sitemap",
+      "vinculo": "nome",
+      "sitemap": "https://bellaviaaguasclaras.instabuy.app.br/sitemap.xml",
+      "padrao_produto": "/p/",
+      "ativa": true,
+      "verificacao": "Em 28/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja com cerca de 9.800 produtos; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede."
+    },
+    {
+      "nome": "Super Veneza Taguatinga Norte",
+      "dominio": "taguatinganorte.appsuperveneza.com",
+      "cidade": "Brasília",
+      "tipo": "sitemap",
+      "vinculo": "nome",
+      "sitemap": "https://taguatinganorte.appsuperveneza.com/sitemap.xml",
+      "padrao_produto": "/p/",
+      "ativa": true,
+      "verificacao": "Em 28/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja com cerca de 13.800 produtos; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede."
     }
   ]
 }
