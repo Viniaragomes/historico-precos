@@ -122,10 +122,23 @@ def ean_valido(codigo: str) -> bool:
     return (10 - soma % 10) % 10 == dv
 
 
-def _dados_pagina(html: str) -> dict | None:
-    """Nome, marca, preço, GTIN e estoque do JSON-LD de produto."""
+def _palavras(texto: str) -> set[str]:
+    from .wayback import normalizar_slug
+
+    return {p for p in re.split(r"[^a-z0-9]+", normalizar_slug(texto or "")) if len(p) > 1}
+
+
+def _dados_pagina(html: str, url: str | None = None) -> dict | None:
+    """Nome, marca, preço, GTIN e estoque do JSON-LD de produto.
+
+    Página com mais de um produto no JSON-LD (Super Adega põe o destaque da Black Friday antes do produto da página):
+    fica o que tem o mesmo endereço ou o nome mais parecido com o endereço; se nenhum bate, nada (melhor sem preço
+    do que o preço de outro produto)."""
     import json
 
+    from ..extratores import para_float
+
+    achados = []
     for bloco in re.findall(r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', html or "", re.S | re.I):
         try:
             dado = json.loads(bloco.strip())
@@ -140,15 +153,23 @@ def _dados_pagina(html: str) -> dict | None:
                 ofertas = ofertas["offers"][0]
             ofertas = ofertas if isinstance(ofertas, dict) else {}
             marca = obj.get("brand")
-            from ..extratores import para_float
-
-            return {
+            achados.append(({
                 "nome": obj.get("name"), "marca": marca.get("name") if isinstance(marca, dict) else marca,
                 "gtin": str(obj.get("gtin13") or obj.get("gtin") or obj.get("gtin14") or obj.get("gtin12") or obj.get("gtin8") or ""),
                 "preco": para_float(ofertas.get("price") or ofertas.get("lowPrice")),
                 "sem_estoque": "OutOfStock" in str(ofertas.get("availability") or ""),
-            }
-    return None
+            }, str(obj.get("url") or ofertas.get("url") or "")))
+    if not achados:
+        return None
+    if len(achados) == 1 or not url:
+        return achados[0][0]
+    caminho = urlsplit(url).path.rstrip("/")
+    for dado, endereco in achados:
+        if endereco and urlsplit(endereco).path.rstrip("/") == caminho:
+            return dado
+    slug = _palavras(caminho.rsplit("/", 1)[-1])
+    nota, melhor = max(((len(slug & _palavras(d["nome"])) / max(len(slug), 1), d) for d, _ in achados), key=lambda x: x[0])
+    return melhor if nota >= 0.5 else None
 
 
 def revincular(banco, loja: dict, catalogo, dias: int = 30, hoje: date | None = None) -> dict:
@@ -222,7 +243,7 @@ def catalogar_por_nome(nav: Navegador, banco, loja: dict, catalogo, limite: int 
             continue
         resumo["bloqueios"] = 0
         resumo["lidas"] += 1
-        d = _dados_pagina(html) or {}
+        d = _dados_pagina(html, url) or {}
         ean, nota, nome_cat, por_codigo = None, None, None, False
         if ean_valido(re.sub(r"\D", "", d.get("gtin") or "")):
             ean, nota, por_codigo = re.sub(r"\D", "", d["gtin"]), 1.0, True

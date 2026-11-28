@@ -65,6 +65,19 @@ class TestPaginaProduto(unittest.TestCase):
         nav._abrir_bytes = lambda u: xml  # nome .gz, mas o servidor entrega descomprimido
         self.assertEqual(len(pagina_produto.urls_do_sitemap(nav, "https://adega.com.br/sitemap.xml.gz", r"/produtos/.+")), 1)
 
+    def test_pagina_com_dois_produtos_fica_o_da_pagina(self):
+        import json as _json
+
+        def ld(nome, preco):
+            return ('<script type="application/ld+json">' +
+                    _json.dumps({"@type": "Product", "name": nome, "offers": {"price": preco}}) + "</script>")
+        html = ld("Whisky Dewars 15 Anos 750ml - BlackFriday", 230.9) + ld("Whisky The Balvenie Doublewood 12 Anos 700ml", 599.0)
+        url = "https://www.superadega.com.br/produtos/whisky-the-balvenie-doublewood-12-anos-700ml/"
+        self.assertEqual(pagina_produto._dados_pagina(html, url)["preco"], 599.0)
+        # nenhum bate com o endereço: sem preço, em vez do preço de outro produto
+        self.assertIsNone(pagina_produto._dados_pagina(ld("Vinho A", 10) + ld("Vinho B", 20), "https://x/produtos/cerveja-lata/"))
+        self.assertEqual(pagina_produto._dados_pagina(ld("Vinho A", 10), "https://x/produtos/cerveja-lata/")["preco"], 10)
+
     def test_ler_pagina(self):
         produto, ponto = pagina_produto.ler(nav_com(internet()), "https://loja.com.br/cafe-uniao-tradicional-500g-123/p",
                                             "Loja (site)", hoje=date(2026, 10, 20))
