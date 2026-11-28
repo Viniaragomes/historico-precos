@@ -143,53 +143,58 @@ def mapear(nome, base):
         print("   lojas Instabuy citadas:", subs)
 
 
-# ---- 1) descobrir as outras lojas das redes que já lemos (cada loja = um site na Instabuy)
-print("############ Descoberta de lojas (Big Box, Bellavia, Super Veneza)")
-achadas: set[str] = set()
-for url in ["https://bigboxdelivery.com.br/", "https://institucional.bigbox.com.br/lojas", "https://institucional.bigbox.com.br/",
-            "https://www.bigbox.com.br/lojas", "https://superveneza.instabuy.com.br/", "https://supervenezacruzeiro811.instabuy.com.br/",
-            "https://bellaviajardimbotanico.instabuy.com.br/", "https://linktr.ee/bellaviasupermercados", "https://linktr.ee/supercei",
-            "https://bellaviasupermercados.com.br/", "https://superveneza.com.br/", "https://www.superveneza.com.br/"]:
-    st, h, final = abrir(url)
-    subs = sorted(set(re.findall(r"https?://([a-z0-9-]+\.(?:instabuy|bigboxdelivery)\.com\.br)", h)))
-    achadas.update(subs)
-    print(f"{url}: HTTP {st}; lojas citadas: {subs}")
-    for trecho in re.findall(r'.{0,80}"subdomain"\s*:\s*"[^"]+".{0,80}', h)[:8]:
-        print("    subdomain:", trecho)
-print("TODAS AS LOJAS ACHADAS:", sorted(achadas))
+def main():
+    # ---- 1) descobrir as outras lojas das redes que já lemos (cada loja = um site na Instabuy)
+    print("############ Descoberta de lojas (Big Box, Bellavia, Super Veneza)")
+    achadas: set[str] = set()
+    for url in ["https://bigboxdelivery.com.br/", "https://institucional.bigbox.com.br/lojas", "https://institucional.bigbox.com.br/",
+                "https://www.bigbox.com.br/lojas", "https://superveneza.instabuy.com.br/", "https://supervenezacruzeiro811.instabuy.com.br/",
+                "https://bellaviajardimbotanico.instabuy.com.br/", "https://linktr.ee/bellaviasupermercados", "https://linktr.ee/supercei",
+                "https://bellaviasupermercados.com.br/", "https://superveneza.com.br/", "https://www.superveneza.com.br/"]:
+        st, h, final = abrir(url)
+        subs = sorted(set(re.findall(r"https?://([a-z0-9-]+\.(?:instabuy|bigboxdelivery)\.com\.br)", h)))
+        achadas.update(subs)
+        print(f"{url}: HTTP {st}; lojas citadas: {subs}")
+        for trecho in re.findall(r'.{0,80}"subdomain"\s*:\s*"[^"]+".{0,80}', h)[:8]:
+            print("    subdomain:", trecho)
+    print("TODAS AS LOJAS ACHADAS:", sorted(achadas))
 
-# ---- 2) cada loja achada que ainda não lemos
-JA = {"bigboxdelivery.com.br", "qi23.bigboxdelivery.com.br", "105sudoeste.bigboxdelivery.com.br", "lagosul.bigboxdelivery.com.br",
-      "superveneza.instabuy.com.br", "supervenezacruzeiro811.instabuy.com.br", "bellaviajardimbotanico.instabuy.com.br"}
-for host in sorted(achadas - JA):
-    mapear(host, "https://" + host)
+    # ---- 2) cada loja achada que ainda não lemos
+    JA = {"bigboxdelivery.com.br", "qi23.bigboxdelivery.com.br", "105sudoeste.bigboxdelivery.com.br", "lagosul.bigboxdelivery.com.br",
+          "superveneza.instabuy.com.br", "supervenezacruzeiro811.instabuy.com.br", "bellaviajardimbotanico.instabuy.com.br"}
+    for host in sorted(achadas - JA):
+        mapear(host, "https://" + host)
 
-# ---- 3) palpites de lojas na Instabuy (o padrão de nome é <rede><bairro>)
-print("\n############ Palpites na Instabuy")
-for sub in ["bellavianoroeste", "bellaviaasanorte", "bellaviaaguasclaras", "bellavia", "bevia", "supermercadofavorito", "favorito",
-            "varejaodafartura", "supermaia", "donadecasa", "superdonadecasa", "pontoalto", "supercei", "superveneza2",
-            "supervenezaguara", "supervenezataguatinga", "supervenezasamambaia", "bigbox"]:
-    st, h, final = abrir(f"https://{sub}.instabuy.com.br/")
-    titulo = re.search(r"<title>([^<]{0,90})", h or "")
-    print(f"   {sub}.instabuy.com.br: HTTP {st} {titulo.group(1).strip() if titulo else ''}")
-    if st == 200 and f"{sub}.instabuy.com.br" not in achadas | JA:
-        mapear(sub, f"https://{sub}.instabuy.com.br")
+    # ---- 3) palpites de lojas na Instabuy (o padrão de nome é <rede><bairro>)
+    print("\n############ Palpites na Instabuy")
+    for sub in ["bellavianoroeste", "bellaviaasanorte", "bellaviaaguasclaras", "bellavia", "bevia", "supermercadofavorito", "favorito",
+                "varejaodafartura", "supermaia", "donadecasa", "superdonadecasa", "pontoalto", "supercei", "superveneza2",
+                "supervenezaguara", "supervenezataguatinga", "supervenezasamambaia", "bigbox"]:
+        st, h, final = abrir(f"https://{sub}.instabuy.com.br/")
+        titulo = re.search(r"<title>([^<]{0,90})", h or "")
+        print(f"   {sub}.instabuy.com.br: HTTP {st} {titulo.group(1).strip() if titulo else ''}")
+        if st == 200 and f"{sub}.instabuy.com.br" not in achadas | JA:
+            mapear(sub, f"https://{sub}.instabuy.com.br")
 
-# ---- 4) redes com site próprio ainda não testadas a fundo
-print("\n############ Sites próprios")
-for nome, base in [
-    ("Super Maia", "https://www.supermaia.com.br"), ("Dona de Casa", "https://www.superdonadecasa.com.br"),
-    ("Dona de Casa (encomendas)", "https://donadecasasupermercados.com.br"), ("Ponto Alto", "https://mercadopontoalto.com.br"),
-    ("Varejão da Fartura", "https://www.varejaodafartura.com"), ("União", "https://www.uniaosupermercados.com"),
-    ("Bistecão", "https://supermercadobistecao.com"), ("Supercei", "https://supercei.com.br"),
-    ("Bonamix", "https://bonamixatacarejo.com.br"), ("Vivendas", "https://grupovivendas.com.br"),
-    ("Dia a Dia", "https://www.atacadaodiaadia.com.br"), ("Melhor Atacadista", "https://melhoratacadista.com.br"),
-    ("Sam's Club", "https://www.samsclub.com.br"), ("Oba (loja)", "https://loja.obahortifruti.com.br"),
-    ("Caprichoso", "https://supermercadocaprichoso.com.br"), ("Costa Atacadão", "https://costaatacadao.com.br"),
-    ("Primor", "https://primorsupermercado.com.br"), ("Big Box (institucional)", "https://institucional.bigbox.com.br"),
-    ("Bellavia (domínio)", "https://bellaviasupermercados.com.br"), ("Super Veneza (domínio)", "https://www.superveneza.com.br"),
-    ("Tatico", "https://www.tatico.com.br"), ("Super Adega", "https://www.superadega.com.br"),
-    ("Extra Mercado", "https://www.extramercado.com.br"), ("Pão de Açúcar", "https://www.paodeacucar.com"),
-    ("Comper", "https://www.comperdelivery.com.br"), ("Daki", "https://www.daki.com.br"), ("Shopper", "https://shopper.com.br"),
-]:
-    mapear(nome, base)
+    # ---- 4) redes com site próprio ainda não testadas a fundo
+    print("\n############ Sites próprios")
+    for nome, base in [
+        ("Super Maia", "https://www.supermaia.com.br"), ("Dona de Casa", "https://www.superdonadecasa.com.br"),
+        ("Dona de Casa (encomendas)", "https://donadecasasupermercados.com.br"), ("Ponto Alto", "https://mercadopontoalto.com.br"),
+        ("Varejão da Fartura", "https://www.varejaodafartura.com"), ("União", "https://www.uniaosupermercados.com"),
+        ("Bistecão", "https://supermercadobistecao.com"), ("Supercei", "https://supercei.com.br"),
+        ("Bonamix", "https://bonamixatacarejo.com.br"), ("Vivendas", "https://grupovivendas.com.br"),
+        ("Dia a Dia", "https://www.atacadaodiaadia.com.br"), ("Melhor Atacadista", "https://melhoratacadista.com.br"),
+        ("Sam's Club", "https://www.samsclub.com.br"), ("Oba (loja)", "https://loja.obahortifruti.com.br"),
+        ("Caprichoso", "https://supermercadocaprichoso.com.br"), ("Costa Atacadão", "https://costaatacadao.com.br"),
+        ("Primor", "https://primorsupermercado.com.br"), ("Big Box (institucional)", "https://institucional.bigbox.com.br"),
+        ("Bellavia (domínio)", "https://bellaviasupermercados.com.br"), ("Super Veneza (domínio)", "https://www.superveneza.com.br"),
+        ("Tatico", "https://www.tatico.com.br"), ("Super Adega", "https://www.superadega.com.br"),
+        ("Extra Mercado", "https://www.extramercado.com.br"), ("Pão de Açúcar", "https://www.paodeacucar.com"),
+        ("Comper", "https://www.comperdelivery.com.br"), ("Daki", "https://www.daki.com.br"), ("Shopper", "https://shopper.com.br"),
+    ]:
+        mapear(nome, base)
+
+
+if __name__ == "__main__":
+    main()
