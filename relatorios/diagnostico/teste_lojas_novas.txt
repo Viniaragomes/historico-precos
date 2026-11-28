@@ -1,5 +1,15 @@
 sitemap .gz: https://www.superadega.com.br/sitemap.xml.gz permitido: True bytes: 3680870 b'<?xml version="1.0" '
 
 == Super Adega: 5281 páginas de produto no sitemap
+   https://www.superadega.com.br/produtos/conhaque-dreher-900ml1/ → None
+   https://www.superadega.com.br/produtos/vinho-grand-theatre-bordeaux-rouge/ → None
+   https://www.superadega.com.br/produtos/vinho-viu-manent-reserva-chardonnay-750ml/ → {'nome': 'Vinho Ventisquero Reserva Chardonnay 750ml', 'marca': None, 'gtin': '', 'preco': 58.9, 'sem_estoque': False}
+   https://www.superadega.com.br/produtos/vinho-vivi-primitivo-igt/ → None
    https://www.superadega.com.br/produtos/whisky-the-balvenie-doublewood-12-anos-700ml/ → None
-   https://www.superadega.com.br/produtos/vinho-alento-750ml/ → {'nome': 'Vinho Julia Florista Tinto 750ml - BlackFriday', 'marca': 'Vidigal Wines', 'gtin': '', 'preco': 39.9, 'sem_estoque': False}
+   https://www.superadega.com.br/produtos/vinho-chateau-petrus-1980/ → {'nome': 'Vinho Chateau Des Demoiselles Castillon Cotes de Bordeaux 750ml', 'marca': 'Château des Demoiselles', 'gtin': '', 'preco': 104.9, 'sem_estoque': False}
+   https://www.superadega.com.br/produtos/gin-malfy-con-limone-gqdi-750ml/ → None
+   https://www.superadega.com.br/produtos/vinho-chateau-clinet-pomerol-2013-750ml/ → {'nome': 'Vinho Chateau Des Demoiselles Castillon Cotes de Bordeaux 750ml', 'marca': 'Château des Demoiselles', 'gtin': '', 'preco': 104.9, 'sem_estoque': False}
+   https://www.superadega.com.br/produtos/vinho-bodegas-centenarias-reservado-carmenere-750ml → None
+   https://www.superadega.com.br/produtos/conhaque-richard-hennessy-xo-700ml/ → {'nome': 'Conhaque Hennessy Very Special 700ml', 'marca': None, 'gtin': '', 'preco': 251.9, 'sem_estoque': False}
+   https://www.superadega.com.br/produtos/vinho-biondi-santi-riserva-brunello-di-montalcino-7 → None
+   https://www.superadega.com.br/produtos/kit-espumante-aurora-00-rose-750ml-sem-alcool/ → {'nome': 'Espumante Aurora Brut Rose 750ml', 'marca': None, 'gtin': '', 'preco': 41.9, 'sem_estoque': False}
