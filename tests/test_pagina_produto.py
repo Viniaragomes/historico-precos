@@ -62,6 +62,8 @@ class TestPaginaProduto(unittest.TestCase):
                         abrir_bytes=lambda u: gzip.compress(xml))
         self.assertEqual(pagina_produto.urls_do_sitemap(nav, "https://adega.com.br/sitemap.xml.gz", r"/produtos/.+"),
                          ["https://adega.com.br/produtos/vinho-tinto-750ml/"])
+        nav._abrir_bytes = lambda u: xml  # nome .gz, mas o servidor entrega descomprimido
+        self.assertEqual(len(pagina_produto.urls_do_sitemap(nav, "https://adega.com.br/sitemap.xml.gz", r"/produtos/.+")), 1)
 
     def test_ler_pagina(self):
         produto, ponto = pagina_produto.ler(nav_com(internet()), "https://loja.com.br/cafe-uniao-tradicional-500g-123/p",

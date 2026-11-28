@@ -52,8 +52,9 @@ def urls_do_sitemap(nav: Navegador, sitemap: str, padrao_produto: str = r"/p$", 
         if urlsplit(url).path.endswith(".gz"):
             # sitemap comprimido (Nuvemshop: sitemap.xml.gz)
             bruto = nav.get_bytes(url)
+            # alguns servidores já entregam o .gz descomprimido (Super Adega)
             try:
-                texto = gzip.decompress(bruto).decode("utf-8", "replace") if bruto else None
+                texto = (gzip.decompress(bruto) if bruto[:2] == b"\x1f\x8b" else bruto).decode("utf-8", "replace") if bruto else None
             except (OSError, EOFError):
                 texto = None
         else:
