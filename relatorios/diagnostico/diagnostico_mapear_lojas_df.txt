@@ -1,0 +1,223 @@
+############ Descoberta de lojas (Big Box, Bellavia, Super Veneza)
+https://bigboxdelivery.com.br/: HTTP 200; lojas citadas: ['www.instabuy.com.br']
+https://institucional.bigbox.com.br/lojas: HTTP 200; lojas citadas: ['www.bigboxdelivery.com.br']
+https://institucional.bigbox.com.br/: HTTP 200; lojas citadas: ['www.bigboxdelivery.com.br']
+https://www.bigbox.com.br/lojas: HTTP 522; lojas citadas: []
+https://superveneza.instabuy.com.br/: HTTP 200; lojas citadas: ['www.instabuy.com.br']
+https://supervenezacruzeiro811.instabuy.com.br/: HTTP 200; lojas citadas: ['www.instabuy.com.br']
+https://bellaviajardimbotanico.instabuy.com.br/: HTTP 200; lojas citadas: ['bellaviajardimbotanico.instabuy.com.br', 'www.instabuy.com.br']
+https://linktr.ee/bellaviasupermercados: HTTP -1; lojas citadas: []
+https://linktr.ee/supercei: HTTP -1; lojas citadas: []
+https://bellaviasupermercados.com.br/: HTTP -1; lojas citadas: []
+https://superveneza.com.br/: HTTP 200; lojas citadas: []
+https://www.superveneza.com.br/: HTTP 200; lojas citadas: []
+TODAS AS LOJAS ACHADAS: ['bellaviajardimbotanico.instabuy.com.br', 'www.bigboxdelivery.com.br', 'www.instabuy.com.br']
+
+===== www.bigboxdelivery.com.br: https://www.bigboxdelivery.com.br
+   início: HTTP 200 → https://bigboxdelivery.com.br/
+   plataforma: ['instabuy']
+   sitemap: https://bigboxdelivery.com.br/sitemap.xml (14138 entradas), 13938 páginas de produto. ex.: ['https://bigboxdelivery.com.br/sub/bazar-e-utilidades/produtos-automotivos', 'https://bigboxdelivery.com.br/p/3-Coracoes-Cafe-Cappuccino-400g']
+   produto: JSON-LD: nome='Molho Fugini Barbecue 180g' preço=4.49 código=None
+   lugares citados: ['Asa Norte', 'Brasília', 'Guara']
+   lojas Instabuy citadas: ['www.instabuy.com.br']
+
+===== www.instabuy.com.br: https://www.instabuy.com.br
+   início: HTTP 200
+   plataforma: ['instabuy', 'magento']
+   sitemap: https://www.instabuy.com.br/sitemap.xml (150 entradas), 0 páginas de produto. ex.: []
+   lugares citados: ['Brasília']
+   lojas Instabuy citadas: ['admin.instabuy.com.br', 'www.instabuy.com.br']
+
+############ Palpites na Instabuy
+   bellavianoroeste.instabuy.com.br: HTTP 200 Bellavia Noroeste
+
+===== bellavianoroeste: https://bellavianoroeste.instabuy.com.br
+   início: HTTP 200 → https://bellavianoroeste.instabuy.app.br/
+   plataforma: ['instabuy']
+   sitemap: https://bellavianoroeste.instabuy.app.br/sitemap.xml (9506 entradas), 9347 páginas de produto. ex.: ['https://bellavianoroeste.instabuy.app.br/sub/bebes/produtos-para-o-bebe', 'https://bellavianoroeste.instabuy.app.br/sub/artigos-para-o-lar/produtos-descartaveis-1']
+   produto: JSON-LD: nome='Macarrão com Ovos Espaguetinho 9 Barilla Pacote 50' preço=6.45 código=None
+   lugares citados: ['Brasília', 'Noroeste']
+   lojas Instabuy citadas: ['bellavianoroeste.instabuy.com.br', 'www.instabuy.com.br']
+   bellaviaasanorte.instabuy.com.br: HTTP 200 Bellavia Asa Norte
+
+===== bellaviaasanorte: https://bellaviaasanorte.instabuy.com.br
+   início: HTTP 200 → https://bellaviaasanorte.instabuy.app.br/
+   plataforma: ['instabuy']
+   sitemap: https://bellaviaasanorte.instabuy.app.br/sitemap.xml (9771 entradas), 9610 páginas de produto. ex.: ['https://bellaviaasanorte.instabuy.app.br/sub/bebes/produtos-para-o-bebe', 'https://bellaviaasanorte.instabuy.app.br/sub/artigos-para-o-lar/produtos-descartaveis-1']
+   produto: JSON-LD: nome='Iogurte Desnatado Coco Zero Lactose Verde Campo Na' preço=15.89 código=None
+   lugares citados: ['Asa Norte', 'Brasilia']
+   lojas Instabuy citadas: ['bellaviaasanorte.instabuy.com.br', 'www.instabuy.com.br']
+   bellaviaaguasclaras.instabuy.com.br: HTTP 200 Bellavia Águas Claras
+
+===== bellaviaaguasclaras: https://bellaviaaguasclaras.instabuy.com.br
+   início: HTTP 200 → https://bellaviaaguasclaras.instabuy.app.br/
+   plataforma: ['instabuy']
+   sitemap: https://bellaviaaguasclaras.instabuy.app.br/sitemap.xml (9974 entradas), 9807 páginas de produto. ex.: ['https://bellaviaaguasclaras.instabuy.app.br/sub/bebes/produtos-para-o-bebe', 'https://bellaviaaguasclaras.instabuy.app.br/sub/artigos-para-o-lar/produtos-descartaveis-1']
+   produto: JSON-LD: nome='Petit Suisse CAROLINA Morango 320gr' preço=7.59 código=None
+   lugares citados: ['Brasília', 'Águas Claras']
+   lojas Instabuy citadas: ['bellaviaaguasclaras.instabuy.com.br', 'www.instabuy.com.br']
+   bellavia.instabuy.com.br: HTTP -1 
+   bevia.instabuy.com.br: HTTP -1 
+   supermercadofavorito.instabuy.com.br: HTTP -1 
+   favorito.instabuy.com.br: HTTP -1 
+   varejaodafartura.instabuy.com.br: HTTP -1 
+   supermaia.instabuy.com.br: HTTP -1 
+   donadecasa.instabuy.com.br: HTTP -1 
+   superdonadecasa.instabuy.com.br: HTTP -1 
+   pontoalto.instabuy.com.br: HTTP -1 
+   supercei.instabuy.com.br: HTTP -1 
+   superveneza2.instabuy.com.br: HTTP -1 
+   supervenezaguara.instabuy.com.br: HTTP -1 
+   supervenezataguatinga.instabuy.com.br: HTTP 200 Super Veneza Taguatinga Norte - Cada dia melhor com você.
+
+===== supervenezataguatinga: https://supervenezataguatinga.instabuy.com.br
+   início: HTTP 200 → https://taguatinganorte.appsuperveneza.com/
+   plataforma: ['instabuy']
+   sitemap: https://taguatinganorte.appsuperveneza.com/sitemap.xml (14019 entradas), 13861 páginas de produto. ex.: ['https://taguatinganorte.appsuperveneza.com/sub/pet-shop/produtos-de-animais', 'https://taguatinganorte.appsuperveneza.com/sub/bazar-e-utilidades/produtos-automotivos']
+   produto: JSON-LD: nome='Energético Juice Monster Pipeline Punch Lata 473ml' preço=10.99 código=None
+   lugares citados: ['Brasília', 'Guara', 'Taguatinga']
+   lojas Instabuy citadas: ['www.instabuy.com.br']
+   supervenezasamambaia.instabuy.com.br: HTTP -1 
+   bigbox.instabuy.com.br: HTTP -1 
+
+############ Sites próprios
+
+===== Super Maia: https://www.supermaia.com.br
+   robots.txt não permite / não responde: robots.txt sem resposta (URLError(gaierror(-2, 'Name or service not known')))
+
+===== Dona de Casa: https://www.superdonadecasa.com.br
+   início: HTTP 200 → https://donafazbem.com.br/
+   plataforma: não identificada
+   sitemap: None (0 entradas), 0 páginas de produto. ex.: []
+   lugares citados: []
+
+===== Dona de Casa (encomendas): https://donadecasasupermercados.com.br
+   robots.txt não permite / não responde: ok
+
+===== Ponto Alto: https://mercadopontoalto.com.br
+   início: HTTP 200
+   plataforma: ['magento']
+   sitemap: None (0 entradas), 0 páginas de produto. ex.: []
+   lugares citados: ['Gama', 'Santa Maria']
+
+===== Varejão da Fartura: https://www.varejaodafartura.com
+   início: HTTP 200
+   plataforma: não identificada
+   sitemap: http://varejaodafartura.com/sitemap.xml (10 entradas), 0 páginas de produto. ex.: []
+   lugares citados: ['Brasilia', 'Brasília', 'São Sebastião', 'Taguatinga']
+
+===== União: https://www.uniaosupermercados.com
+   início: HTTP 200
+   plataforma: ['osuper', 'magento']
+   sitemap: None (0 entradas), 0 páginas de produto. ex.: []
+   lugares citados: []
+
+===== Bistecão: https://supermercadobistecao.com
+   início: HTTP 200
+   plataforma: ['osuper']
+   sitemap: None (0 entradas), 0 páginas de produto. ex.: []
+   lugares citados: ['Ceilândia', 'Samambaia']
+
+===== Supercei: https://supercei.com.br
+   robots.txt não permite / não responde: robots.txt sem resposta (URLError(SSLCertVerificationError(1, "[SSL: CERTIFICATE_VERI)
+
+===== Bonamix: https://bonamixatacarejo.com.br
+   robots.txt não permite / não responde: robots.txt sem resposta (URLError(gaierror(-5, 'No address associated with hostname'))
+
+===== Vivendas: https://grupovivendas.com.br
+   robots.txt não permite / não responde: robots.txt sem resposta (URLError(gaierror(-5, 'No address associated with hostname'))
+
+===== Dia a Dia: https://www.atacadaodiaadia.com.br
+   início: HTTP 200 → https://diaadiaatacadista.com.br/
+   plataforma: ['magento']
+   sitemap: https://diaadiaatacadista.com.br/sitemap.xml (14 entradas), 142 páginas de produto. ex.: ['https://diaadiaatacadista.com.br/produtores-sitemap.xml', 'https://diaadiaatacadista.com.br/adega/produtores/barista/']
+   produto: sem JSON-LD de produto; preço no HTML: não
+   lugares citados: ['Brasília', 'Ceilândia', 'Gama', 'Goiânia', 'Guará', 'Planaltina', 'Recanto', 'Riacho Fundo', 'Samambaia', 'Sobradinho', 'Taguatinga', 'Vicente Pires']
+
+===== Melhor Atacadista: https://melhoratacadista.com.br
+   início: HTTP 200
+   plataforma: ['wordpress', 'magento']
+   sitemap: https://melhoratacadista.com.br/sitemap_index.xml (3 entradas), 0 páginas de produto. ex.: []
+   lugares citados: ['Guará', 'Riacho Fundo', 'Águas Claras']
+
+===== Sam's Club: https://www.samsclub.com.br
+   início: HTTP 200
+   plataforma: ['vtex', 'magento']
+   sitemap: https://www.samsclub.com.br/sitemap.xml (29 entradas), 1992 páginas de produto. ex.: ['https://www.samsclub.com.br/biscoito-para-caes-adultos-racas-pequenas-biscrok-pedigree-pacote-1kg-7896029041970/p', 'https://www.samsclub.com.br/torrada-fina-slim-tost-fhom-110g-7897701101029/p']
+   produto: JSON-LD: nome='2 Jogos de Lençol Sortido 300 Fios Queen Size Memb' preço=None código=8903062021629
+   lugares citados: ['Brasília']
+
+===== Oba (loja): https://loja.obahortifruti.com.br
+   início: HTTP 200 → https://www.obahortifruti.com.br/
+   plataforma: ['vtex', 'next']
+   sitemap: https://www.obahortifruti.com.br/sitemap.xml (10 entradas), 2000 páginas de produto. ex.: ['https://www.obahortifruti.com.br/passata-di-pomodoro-oba-bem-querer-690-g/p', 'https://www.obahortifruti.com.br/aloe-aristata-ceramica-premium-pote-11/p']
+   produto: JSON-LD: nome='Saco para Lixo Embalixo 50L 30 Unidades' preço=29.99 código=7898226512338
+   lugares citados: []
+
+===== Caprichoso: https://supermercadocaprichoso.com.br
+   início: HTTP 200
+   plataforma: ['magento']
+   sitemap: None (0 entradas), 0 páginas de produto. ex.: []
+   lugares citados: []
+
+===== Costa Atacadão: https://costaatacadao.com.br
+   início: HTTP 200
+   plataforma: ['wordpress', 'magento']
+   sitemap: https://costaatacadao.com.br/sitemap.xml (1 entradas), 0 páginas de produto. ex.: []
+   lugares citados: ['Goiânia', 'Valparaíso']
+
+===== Primor: https://primorsupermercado.com.br
+   início: HTTP 200
+   plataforma: ['wordpress', 'magento']
+   sitemap: https://primorsupermercado.com.br/sitemap.xml (0 entradas), 0 páginas de produto. ex.: []
+   lugares citados: ['Ceilândia', 'Recanto', 'Samambaia']
+
+===== Big Box (institucional): https://institucional.bigbox.com.br
+   início: HTTP 200
+   plataforma: ['wordpress', 'magento']
+   sitemap: https://institucional.bigbox.com.br/sitemap.xml (1 entradas), 0 páginas de produto. ex.: []
+   lugares citados: ['Asa Norte', 'Asa Sul', 'Brasília', 'Lago Norte', 'Lago Sul', 'Noroeste', 'Sudoeste', 'Taguatinga', 'Vicente Pires', 'Águas Claras']
+   lojas Instabuy citadas: ['www.bigboxdelivery.com.br']
+
+===== Bellavia (domínio): https://bellaviasupermercados.com.br
+   robots.txt não permite / não responde: robots.txt recusado/sem resposta
+
+===== Super Veneza (domínio): https://www.superveneza.com.br
+   início: HTTP 200 → https://supervenezadf.com.br/
+   plataforma: ['wordpress']
+   sitemap: https://supervenezadf.com.br/sitemap.xml (5 entradas), 0 páginas de produto. ex.: []
+   lugares citados: ['Cruzeiro', 'Guará']
+
+===== Tatico: https://www.tatico.com.br
+   robots.txt não permite / não responde: robots.txt sem resposta (URLError(SSLError(1, '[SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] s)
+
+===== Super Adega: https://www.superadega.com.br
+   início: HTTP 200
+   plataforma: ['nuvemshop', 'magento', 'jsonld-product']
+   sitemap: https://www.superadega.com.br/sitemap.xml.gz (4352 entradas), 4340 páginas de produto. ex.: ['https://www.superadega.com.br/produtos/', 'https://www.superadega.com.br/produtos/conhaque-dreher-900ml1/']
+   produto: JSON-LD: nome='Vinho Julia Florista Tinto 750ml - BlackFriday' preço=39.9 código=None
+   lugares citados: ['Brasília']
+
+===== Extra Mercado: https://www.extramercado.com.br
+   início: HTTP 200
+   plataforma: ['next']
+   sitemap: None (0 entradas), 0 páginas de produto. ex.: []
+   lugares citados: ['Guara']
+
+===== Pão de Açúcar: https://www.paodeacucar.com
+   início: HTTP 200
+   plataforma: ['next']
+   sitemap: None (0 entradas), 0 páginas de produto. ex.: []
+   lugares citados: ['Guara']
+
+===== Comper: https://www.comperdelivery.com.br
+   robots.txt não permite / não responde: robots.txt HTTP 403
+
+===== Daki: https://www.daki.com.br
+   robots.txt não permite / não responde: robots.txt sem resposta (URLError(SSLError(1, '[SSL: TLSV1_UNRECOGNIZED_NAME] tlsv1 u)
+
+===== Shopper: https://shopper.com.br
+   início: HTTP 200 → https://landing.shopper.com.br:443/
+   plataforma: ['magento']
+   sitemap: None (0 entradas), 0 páginas de produto. ex.: []
+   lugares citados: []
