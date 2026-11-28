@@ -1,3 +1,5 @@
-  File "/home/runner/work/historico-precos/historico-precos/ferramentas/teste_lojas_novas.py", line 12
-    "Big Box Águas Claras", "Super Veneza Ceilândia", "Bellavia Sudoeste", "Super Adega"}
-IndentationError: unexpected indent
+sitemap .gz: https://www.superadega.com.br/sitemap.xml.gz permitido: True bytes: 3680870 b'<?xml version="1.0" '
+
+== Super Adega: 5281 páginas de produto no sitemap
+   https://www.superadega.com.br/produtos/whisky-the-balvenie-doublewood-12-anos-700ml/ → {'nome': 'Whisky Dewars 15 Anos 750ml - BlackFriday', 'marca': 'John Dewar &amp; Sons', 'gtin': '', 'preco': 230.9, 'sem_estoque': False}
+   https://www.superadega.com.br/produtos/vinho-alento-750ml/ → {'nome': 'Vinho Julia Florista Tinto 750ml - BlackFriday', 'marca': 'Vidigal Wines', 'gtin': '', 'preco': 39.9, 'sem_estoque': False}
