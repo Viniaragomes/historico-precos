@@ -7,6 +7,7 @@ marca e preço: é o que o Google lê. Aqui lemos o mesmo, respeitando o robots.
 
 from __future__ import annotations
 
+import gzip
 import re
 from datetime import date, timedelta
 from urllib.parse import urlsplit
@@ -47,7 +48,16 @@ def urls_do_sitemap(nav: Navegador, sitemap: str, padrao_produto: str = r"/p$", 
     filtros = [re.sub(r"[^a-z0-9]+", "-", normalizar_slug(t)).strip("-") for t in (termos or [])]
     fila, lidos, achadas = [sitemap], 0, []
     while fila and lidos < max_arquivos:
-        texto = nav.get_texto(fila.pop(0))
+        url = fila.pop(0)
+        if urlsplit(url).path.endswith(".gz"):
+            # sitemap comprimido (Nuvemshop: sitemap.xml.gz)
+            bruto = nav.get_bytes(url)
+            try:
+                texto = gzip.decompress(bruto).decode("utf-8", "replace") if bruto else None
+            except (OSError, EOFError):
+                texto = None
+        else:
+            texto = nav.get_texto(url)
         lidos += 1
         if not texto:
             continue

@@ -52,6 +52,17 @@ class TestPaginaProduto(unittest.TestCase):
         self.assertEqual(urls, ["https://loja.com.br/cafe-uniao-tradicional-500g-123/p", "https://loja.com.br/cafe-sem-estoque-250g-9/p"])
         self.assertNotIn("https://loja.com.br/sitemap/category-0.xml", fake.acessos)
 
+    def test_sitemap_comprimido(self):
+        import gzip
+
+        from historico_precos.rede import Navegador
+        xml = ("<urlset><url><loc>https://adega.com.br/produtos/vinho-tinto-750ml/</loc></url>"
+               "<url><loc>https://adega.com.br/vinho/</loc></url></urlset>").encode()
+        nav = Navegador(intervalo=0, abrir=lambda u, d=None: (404, ""), dormir=lambda s: None, respeitar_robots=False,
+                        abrir_bytes=lambda u: gzip.compress(xml))
+        self.assertEqual(pagina_produto.urls_do_sitemap(nav, "https://adega.com.br/sitemap.xml.gz", r"/produtos/.+"),
+                         ["https://adega.com.br/produtos/vinho-tinto-750ml/"])
+
     def test_ler_pagina(self):
         produto, ponto = pagina_produto.ler(nav_com(internet()), "https://loja.com.br/cafe-uniao-tradicional-500g-123/p",
                                             "Loja (site)", hoje=date(2026, 10, 20))

@@ -203,6 +203,61 @@
       "padrao_produto": "/p/",
       "ativa": true,
       "verificacao": "Em 28/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja com cerca de 13.800 produtos; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede."
+    },
+    {
+      "nome": "Big Box Lago Norte",
+      "dominio": "lagonorte.bigboxdelivery.com.br",
+      "cidade": "Brasília",
+      "tipo": "sitemap",
+      "vinculo": "nome",
+      "sitemap": "https://lagonorte.bigboxdelivery.com.br/sitemap.xml",
+      "padrao_produto": "/p/",
+      "ativa": true,
+      "verificacao": "Em 28/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede."
+    },
+    {
+      "nome": "Big Box Águas Claras",
+      "dominio": "aguasclaras.bigboxdelivery.com.br",
+      "cidade": "Brasília",
+      "tipo": "sitemap",
+      "vinculo": "nome",
+      "sitemap": "https://aguasclaras.bigboxdelivery.com.br/sitemap.xml",
+      "padrao_produto": "/p/",
+      "ativa": true,
+      "verificacao": "Em 28/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede."
+    },
+    {
+      "nome": "Super Veneza Ceilândia",
+      "dominio": "ceilandia.appsuperveneza.com",
+      "cidade": "Brasília",
+      "tipo": "sitemap",
+      "vinculo": "nome",
+      "sitemap": "https://ceilandia.appsuperveneza.com/sitemap.xml",
+      "padrao_produto": "/p/",
+      "ativa": true,
+      "verificacao": "Em 28/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede."
+    },
+    {
+      "nome": "Bellavia Sudoeste",
+      "dominio": "bellaviasudoeste.instabuy.app.br",
+      "cidade": "Brasília",
+      "tipo": "sitemap",
+      "vinculo": "nome",
+      "sitemap": "https://bellaviasudoeste.instabuy.app.br/sitemap.xml",
+      "padrao_produto": "/p/",
+      "ativa": true,
+      "verificacao": "Em 28/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede."
+    },
+    {
+      "nome": "Super Adega",
+      "dominio": "www.superadega.com.br",
+      "cidade": "Brasília",
+      "tipo": "sitemap",
+      "vinculo": "nome",
+      "sitemap": "https://www.superadega.com.br/sitemap.xml.gz",
+      "padrao_produto": "/produtos/[^/]+/",
+      "ativa": true,
+      "verificacao": "Em 28/11/2026: loja online da Super Adega (Santa Therezinha Atacadista), Ceilândia-DF; bebidas (vinhos, destilados, cervejas). Plataforma Nuvemshop; robots.txt permite; sitemap comprimido com cerca de 4.300 produtos; JSON-LD com nome e preço, sem código de barras. Vínculo pelo nome. Em 08/11 o site pedia captcha; agora responde normal."
     }
   ]
 }
