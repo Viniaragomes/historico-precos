@@ -3,7 +3,7 @@ import { calcular, categoria, categoriaGeral, categoriaPorNcm } from "./impostos
 import { confiancaPreco, nivelPorPontos, precoSugerido, utilidade, chavePreco, chaveCausa, PONTOS, NIVEIS as NIVEIS_COMUNIDADE } from "./confianca.js";
 import { criarComunidade, consentimento, ErroComunidade, TIPOS_REPORTE } from "./comunidade.js";
 
-const VERSAO_APP = "v33"; // igual à VERSAO do sw.js
+const VERSAO_APP = "v34"; // igual à VERSAO do sw.js
 
 const conteudo = document.getElementById("conteudo");
 const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
@@ -823,14 +823,13 @@ async function telaProduto(ean) {
     document.querySelector('[data-cartao="causas"]')?.replaceWith(cartaoCausas(contexto, chaveAberta));
   };
   conteudo.replaceChildren(heroProduto(p, aberto?.foto, painel), el("div", { class: "folha" },
-    cartaoIdentificacao(ean, p, aberto),
     cartaoEncartesDoProduto(painel),
-    cartaoComparativo(painel),
-    cartaoMenorPreco(ean),
     cartaoOndeEncontrar(painel),
+    cartaoInformar(painel, p.nome),
+    cartaoMenorPreco(ean),
     secaoHistorico(cartaoHistorico(p), cartaoCompraDF(p), cartaoCampo(p, tabela), cartaoCausas(contexto)),
     cartaoImpostos(tabela, [p.nome, aberto?.nome], p.ofertas[0]?.preco ?? null, ean),
-    cartaoInformar(painel, p.nome),
+    cartaoIdentificacao(ean, p, aberto),
     cartaoReportar(ean),
     el("p", { class: "rodape-nota" }, p.aviso, ` Atualizado ${idade(p.atualizado_em)}.`)));
 }
@@ -930,21 +929,96 @@ function painelDePrecos({ ean, p, nomes, referencia, votos = [], atualizarVotos 
   return painel;
 }
 
-// preço médio no topo da tela (vale para produto acompanhado ou não)
+// "estou neste mercado": a pessoa toca no mercado em que está e o topo passa a mostrar quanto ali custa a mais que o
+// melhor preço. Vale por 4 horas (a ida ao mercado), para os próximos produtos escaneados já virem comparados.
+const AQUI_HORAS = 4;
+function mercadoAqui() {
+  try {
+    const x = JSON.parse(localStorage.getItem("pp-aqui") || "null");
+    return x && x.ate > Date.now() ? x.lugar : null;
+  } catch { return null; }
+}
+function marcarAqui(lugar) {
+  try {
+    if (lugar) localStorage.setItem("pp-aqui", JSON.stringify({ lugar, ate: Date.now() + AQUI_HORAS * 36e5 }));
+    else localStorage.removeItem("pp-aqui");
+  } catch { /* sem armazenamento: vale só nesta tela */ }
+}
+
+// redes com várias lojas lidas no site: o nome da loja começa pelo nome da rede ("Big Box 413 Sul"; "Big Box" é a 402/403 Norte)
+const REDES = ["Big Box", "Bellavia", "Super Veneza"];
+const UNIDADE_SEM_NOME = { "Big Box": "402/403 Norte" };
+function redeDe(lugar) {
+  return REDES.find((r) => lugar === r || lugar.startsWith(r + " ")) || null;
+}
+
+// topo da tela do produto: melhor preço, preço médio e mais caro lado a lado e, logo abaixo, todos os mercados do mais
+// barato ao mais caro (sem precisar rolar nem abrir nada). Vale para produto acompanhado ou não.
 function resumoPreco(painel, semPreco) {
   const caixa = el("div", { class: "resumo-preco" });
-  painel.ao(() => {
+  let aquiLocal;  // se o aparelho não guardar, a escolha vale enquanto a tela estiver aberta
+  const desenhar = () => {
     const r = painel.resumo();
     if (!r) { preencher(caixa, ...[].concat(semPreco || [])); return; }
-    const barato = painel.comPreco().reduce((a, b) => (b.preco < a.preco ? b : a));
-    preencher(caixa, 
-      el("p", { class: "rotulo entrar" }, painel.unidadePrincipal() === "kg" ? "Preço médio no DF (por kg)" : "Preço médio no DF"),
-      el("p", { class: "preco-hero entrar" }, brl.format(r.media)),
-      el("p", { class: "onde entrar" }, r.n === 1 ? `1 preço encontrado, em ${barato.lugar}`
-        : `média de ${r.n} preços em ${r.lugares} ${r.lugares === 1 ? "lugar" : "lugares"} · de ${brl.format(r.min)} a ${brl.format(r.max)}`),
-      r.n > 1 ? el("div", { class: "pilulas entrar entrar-2" },
-        el("span", { class: "pilula" }, icone("economia"), `Mais barato: ${brl.format(barato.preco)} em ${barato.lugar}`)) : null);
-  });
+    // um preço por lugar (o menor dele), do mais barato ao mais caro
+    const porLugar = new Map();
+    for (const l of painel.comPreco()) { const a = porLugar.get(l.lugar); if (!a || l.preco < a.preco) porLugar.set(l.lugar, l); }
+    const lista = [...porLugar.values()].sort((a, b) => a.preco - b.preco);
+    const melhor = lista[0], caro = lista[lista.length - 1];
+    // lojas da mesma rede com o mesmo preço viram uma linha só ("Bellavia · 5 lojas")
+    const linhas = [];
+    for (const l of lista) {
+      const rede = redeDe(l.lugar);
+      const g = rede && linhas.find((x) => x.rede === rede && Math.abs(x.preco - l.preco) < 0.005 && x.tipo === l.tipo);
+      if (g) g.lojas.push(l); else linhas.push({ rede, preco: l.preco, tipo: l.tipo, lojas: [l] });
+    }
+    const nomeLinha = (g) => (g.lojas.length > 1 ? `${g.rede} (${g.lojas.length})` : g.lojas[0].lugar);
+    const aqui = aquiLocal !== undefined ? aquiLocal : mercadoAqui();
+    // "aqui" é uma loja ("Big Box 413 Sul") ou uma rede inteira, quando a linha tocada juntava várias lojas
+    const lAqui = aqui ? porLugar.get(aqui) || lista.find((l) => redeDe(l.lugar) === aqui) : null;
+    const porKg = painel.unidadePrincipal() === "kg" ? " (kg)" : "";
+    const bloco = (rotulo, valor, onde, classe = "") => el("div", { class: `bloco-resumo ${classe}` },
+      el("span", { class: "rotulo-bloco" }, rotulo), el("strong", {}, brl.format(valor)), el("small", {}, onde));
+    const escolher = (lugar) => { aquiLocal = lugar; marcarAqui(lugar); desenhar(); };
+    let frase = null;
+    if (lAqui) {
+      const dif = lAqui.preco - melhor.preco;
+      frase = dif < 0.005 ? `Aqui (${aqui}) está o melhor preço.`
+        : `Aqui (${aqui}): ${brl.format(lAqui.preco)}. Custa ${brl.format(dif)} a mais (${pct((dif / melhor.preco) * 100, false)}) que no melhor preço, em ${linhas[0].lojas.length > 1 ? linhas[0].rede : melhor.lugar}.`;
+    } else if (aqui) {
+      frase = `Sem preço de ${aqui} para este produto. Se estiver vendo, informe o preço mais abaixo.`;
+    }
+    const outra = painel.outraUnidade();
+    const ref = painel.referencia;
+    preencher(caixa,
+      el("div", { class: "blocos-resumo entrar" },
+        bloco(`Melhor preço${porKg}`, melhor.preco, nomeLinha(linhas[0]), "destaque"),
+        bloco("Preço médio", r.media, `${r.lugares} ${r.lugares === 1 ? "lugar" : "lugares"}`),
+        lista.length > 1 ? bloco("Mais caro", caro.preco, nomeLinha(linhas[linhas.length - 1])) : null),
+      frase ? el("p", { class: `aqui-resumo entrar${lAqui && lAqui.preco - melhor.preco < 0.005 ? " bom" : ""}` }, frase) : null,
+      el("ul", { class: "tabela-precos entrar entrar-2" }, linhas.map((g) => {
+        const varias = g.lojas.length > 1;
+        const chave = varias ? g.rede : g.lojas[0].lugar;
+        const marcada = aqui === chave || g.lojas.some((l) => l.lugar === aqui);
+        const dif = g.preco - melhor.preco;
+        const l = g.lojas[0];
+        const unidades = varias ? g.lojas.map((x) => x.lugar.slice(g.rede.length).trim() || UNIDADE_SEM_NOME[g.rede] || x.lugar).join(", ") : null;
+        return el("li", { class: marcada ? "aqui" : "" },
+          el("button", { class: "linha-preco", type: "button", "aria-pressed": String(marcada),
+            onclick: () => escolher(marcada ? null : chave) },
+            el("span", { class: "lugar" }, varias ? `${g.rede} · ${g.lojas.length} lojas` : l.lugar,
+              marcada ? el("em", {}, " · você está aqui") : null,
+              varias ? el("small", { class: "unidades" }, unidades) : null,
+              el("small", {}, [TIPO_LUGAR[l.tipo].rotulo, quando(l), g.lojas.some((x) => x.aviso) ? "conferir" : null].filter(Boolean).join(" · "))),
+            el("span", { class: "valor" }, brl.format(g.preco)),
+            el("span", { class: `dif${dif < 0.005 ? " melhor" : ""}` }, dif < 0.005 ? "melhor" : `+${brl.format(dif)}`)));
+      })),
+      el("p", { class: "dica-resumo" }, aqui ? "Toque no mercado de novo para desmarcar." : "Está num destes mercados? Toque nele para comparar com o melhor preço."),
+      outra.length ? el("p", { class: "dica-resumo" }, `Vendido ${ROTULO_UNIDADE[painel.unidadePrincipal() === "kg" ? "un" : "kg"]}, fora da conta: `,
+        outra.sort((a, b) => a.preco - b.preco).map((l) => `${l.lugar} ${brl.format(l.preco)}`).join(" · ")) : null,
+      ref ? el("p", { class: "dica-resumo" }, `Custo do comércio no DF (notas entre empresas): ${brl.format(ref.preco)}, fora da média.`) : null);
+  };
+  painel.ao(desenhar);
   return caixa;
 }
 
@@ -1031,56 +1105,6 @@ function cartaoOndeEncontrar(painel) {
           t === "site" && painel.p ? linhaConfianca(painel.p, l.oferta, painel.votos, painel.atualizarVotos) : null)))),
       painel.p?.ofertas_antigas?.length ? el("p", { class: "minusculo", style: "margin:10px 0 0" }, "Preços antigos, fora da conta: ",
         painel.p.ofertas_antigas.map((o) => `${o.loja} ${brl.format(o.preco)} em ${dataBR(o.data)}`).join("; ")) : null);
-  });
-  return cartao;
-}
-
-// 2) comparativo: todos os preços lado a lado, com a distância para a média
-function cartaoComparativo(painel) {
-  const cartao = el("section", { class: "cartao entrar entrar-2", hidden: true });
-  painel.ao(() => {
-    const r = painel.resumo();
-    const ref = painel.referencia;
-    if (!r && !ref) { cartao.hidden = true; return; }
-    cartao.hidden = false;
-    const lista = [...painel.comPreco()].sort((a, b) => a.preco - b.preco);
-    // a escala começa um pouco abaixo do menor preço: partindo do zero, R$ 5,49 e R$ 6,29 pareceriam iguais
-    const valores = [...lista.map((l) => l.preco), ...(ref ? [ref.preco] : [])];
-    const topo = Math.max(...valores), base = Math.min(...valores) * 0.75;
-    const pos = (v) => (topo > base ? ((v - base) / (topo - base)) * 100 : 100);
-    const barra = (valor, classe) => el("div", { class: "barra-comp" },
-      el("span", { class: classe || "", style: `width:${Math.max(4, pos(valor)).toFixed(1)}%` }),
-      r ? el("i", { class: "marca-media", style: `left:${pos(r.media).toFixed(1)}%`, "aria-hidden": "true" }) : null);
-    const linha = (l, i) => {
-      const dif = r ? l.preco - r.media : 0;
-      return el("li", { class: "linha-comp" },
-        el("div", { class: "linha-comp-topo" },
-          el("span", { class: "nome" }, l.lugar, el("small", {}, ` ${TIPO_LUGAR[l.tipo].rotulo}`),
-            l.aviso ? el("span", { class: "etiqueta promo", title: l.aviso }, "conferir") : null,
-            i === 0 && lista.length > 1 ? el("span", { class: "etiqueta melhor" }, "Mais barato") : null),
-          el("span", { class: "valor" }, brl.format(l.preco))),
-        barra(l.preco, i === 0 && lista.length > 1 ? "barato" : ""),
-        lista.length > 1 ? el("div", { class: `dif-media ${dif < -0.004 ? "abaixo" : dif > 0.004 ? "acima" : ""}` },
-          Math.abs(dif) < 0.005 ? "na média" : `${brl.format(Math.abs(dif))} ${dif < 0 ? "abaixo" : "acima"} da média`) : null);
-    };
-    preencher(cartao, el("h2", {}, "Comparativo entre mercados"),
-      el("p", { class: "sub" }, r ? (lista.length > 1 ? `Do mais barato ao mais caro. A linha vertical marca a média (${brl.format(r.media)}).`
-        : "Só um preço encontrado até agora: quanto mais lugares, melhor a comparação.") : "Ainda sem preço de prateleira; abaixo, a referência de custo."),
-      lista.length ? el("ul", { class: "lista-comp" }, lista.map(linha)) : null,
-      painel.outraUnidade().length ? el("div", { class: "linha-comp referencia" },
-        el("div", { class: "dif-media" }, `Vendido ${ROTULO_UNIDADE[painel.unidadePrincipal() === "kg" ? "un" : "kg"]} (fora da comparação, que é ${ROTULO_UNIDADE[painel.unidadePrincipal()]}):`),
-        ...painel.outraUnidade().sort((a, b) => a.preco - b.preco).map((l) => el("div", { class: "linha-comp-topo" },
-          el("span", { class: "nome" }, l.lugar, el("small", {}, ` ${TIPO_LUGAR[l.tipo].rotulo}`)),
-          el("span", { class: "valor" }, brl.format(l.preco))))) : null,
-      ref ? el("div", { class: "linha-comp referencia" },
-        el("div", { class: "linha-comp-topo" },
-          el("span", { class: "nome" }, "Preço de compra do comércio", el("small", {}, ` ${ref.texto}`)),
-          el("span", { class: "valor" }, brl.format(ref.preco))),
-        barra(ref.preco, "ref"),
-        el("div", { class: "dif-media" }, "Referência de custo (notas fiscais entre empresas no DF), fora da média. ",
-          el("a", { href: "https://paineis.fazenda.df.gov.br/mapadeprecos/", target: "_blank", rel: "noopener" }, "ver fonte"))) : null,
-      lista.some((l) => l.tipo !== "site") ? el("p", { class: "minusculo", style: "margin:10px 0 0" },
-        "Preço de encarte é lido automaticamente e pode ter erro; preço informado por pessoas só vira confirmado com 3 ou mais. Confira a fonte nos cartões acima.") : null);
   });
   return cartao;
 }
@@ -1360,7 +1384,6 @@ async function telaNaoAcompanhado(ean, aberto, tabela) {
     el("div", { class: "folha" },
       cartaoIdentificacao(ean, null, aberto),
       cartaoEncartesDoProduto(painel),
-      cartaoComparativo(painel),
       cartaoMenorPreco(ean),
       cartaoBuscaNaHora(ean),
       cartaoOndeEncontrar(painel),

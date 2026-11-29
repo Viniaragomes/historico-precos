@@ -595,3 +595,34 @@ details.comp-encarte > summary .nome small { font-weight: 500; font-size: 12.5px
 details.comp-encarte > summary .direita { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: none; }
 details.comp-encarte > summary .valor { font-weight: 800; font-size: 17px; }
 details.comp-encarte[open] > summary { padding-bottom: 4px; }
+
+/* ---------- resumo no topo do produto: melhor, médio, mais caro e todos os mercados ---------- */
+.blocos-resumo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.bloco-resumo { background: var(--vidro); border-radius: var(--raio-p); padding: 10px 10px 9px; min-width: 0; }
+.bloco-resumo .rotulo-bloco { display: block; font-size: 12px; font-weight: 600; color: var(--sobre-marca-2); }
+.bloco-resumo strong { display: block; font-size: 21px; line-height: 1.15; font-weight: 800; letter-spacing: -.02em; margin: 2px 0 1px; white-space: nowrap; }
+.bloco-resumo small { display: block; font-size: 12px; opacity: .92; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bloco-resumo.destaque { background: var(--sobre-marca); color: var(--marca-forte); }
+.bloco-resumo.destaque .rotulo-bloco { color: var(--marca); }
+.aqui-resumo { margin: 10px 0 0 !important; padding: 9px 12px; border-radius: 12px; background: rgba(0, 0, 0, .18);
+  color: var(--sobre-marca) !important; font-weight: 650; font-size: 14.5px !important; }
+.aqui-resumo.bom { background: rgba(255, 255, 255, .22); }
+.tabela-precos { list-style: none; margin: 10px 0 0; padding: 0; background: var(--vidro); border-radius: var(--raio-p); overflow: hidden; }
+.tabela-precos li + li .linha-preco { border-top: 1px solid rgba(255, 255, 255, .13); }
+.linha-preco {
+  width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto 62px; gap: 10px; align-items: center;
+  padding: 8px 12px; min-height: 44px; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.linha-preco .lugar { font-weight: 650; font-size: 14.5px; line-height: 1.25; min-width: 0; overflow-wrap: anywhere; }
+.linha-preco .lugar em { font-style: normal; font-weight: 700; font-size: 12.5px; }
+.linha-preco .lugar small { display: block; font-weight: 500; font-size: 12px; color: var(--sobre-marca-2); }
+.linha-preco .valor { font-weight: 800; font-size: 16px; white-space: nowrap; }
+.linha-preco .dif { font-size: 12.5px; text-align: right; color: var(--sobre-marca-2); white-space: nowrap; }
+.linha-preco .dif.melhor { color: var(--sobre-marca); font-weight: 750; }
+.tabela-precos li.aqui .linha-preco { background: rgba(255, 255, 255, .2); box-shadow: inset 4px 0 0 var(--sobre-marca); }
+.dica-resumo { font-size: 12.5px !important; margin: 8px 0 0 !important; }
+@media (max-width: 360px) {
+  .bloco-resumo strong { font-size: 18px; }
+  .linha-preco { grid-template-columns: minmax(0, 1fr) auto 54px; gap: 6px; padding: 8px 10px; }
+}
+.linha-preco .lugar small.unidades { color: var(--sobre-marca); opacity: .85; }
