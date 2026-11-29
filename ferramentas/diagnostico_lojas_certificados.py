@@ -1,4 +1,4 @@
-"""Acha os sites das lojas Big Box, Super Veneza e Bellavia nos registros públicos de certificados (crt.sh, Certificate
+"""Acha os sites das lojas Big Box, Super Veneza e Bellavia nos registros públicos de certificados (Cert Spotter, Certificate
 Transparency: base pública feita para consulta). Depois abre a página inicial de cada site achado (respeitando o
 robots.txt) para ver o nome da loja. Só lê; se identifica como robô."""
 
@@ -16,13 +16,15 @@ JA = set(json.dumps(json.load(open(Path(__file__).resolve().parent.parent / "loj
 
 def main():
     for dominio, prefixo in DOMINIOS.items():
-        st, txt, _ = abrir(f"https://crt.sh/?q=%25.{dominio}&output=json", t=90, limite=30_000_000)
-        print(f"\n===== {dominio}: crt.sh HTTP {st} ({len(txt)} bytes)")
+        # crt.sh: o robots.txt de lá não permite robôs na consulta; Cert Spotter tem API pública própria para isso
+        st, txt, _ = abrir(f"https://api.certspotter.com/v1/issuances?domain={dominio}&include_subdomains=true&expand=dns_names",
+                           t=90, limite=30_000_000)
+        print(f"\n===== {dominio}: Cert Spotter HTTP {st} ({len(txt)} bytes)")
         if st != 200:
             print("   ", txt[:200])
             continue
         try:
-            nomes = {n.strip().lower() for c in json.loads(txt) for n in c.get("name_value", "").split("\n")}
+            nomes = {n.strip().lower() for c in json.loads(txt) for n in c.get("dns_names", [])}
         except Exception as e:  # noqa: BLE001
             print("   não é JSON:", e, txt[:200])
             continue
