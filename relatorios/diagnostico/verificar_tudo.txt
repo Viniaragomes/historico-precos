@@ -1,8 +1,8 @@
-produtos no índice: 8595 | com preço: 8208
-lojas do menor preço: [('Oba Hortifruti', 2719), ('Fort Atacadista', 1946), ('Big Box', 1070), ('Bellavia Jardim Botânico', 655), ('Atacadão', 604), ('Carrefour Mercado (site)', 535), ('Super Veneza Cruzeiro', 267), ('Super Veneza Guará II', 188)]
-encartes: ('2026-11-25T20:51:51+00:00', 36, 'encartes', 364, 'preços', 20, 'comparações')
+produtos no índice: 8786 | com preço: 7399
+lojas do menor preço: [('Fort Atacadista', 1897), ('Oba Hortifruti', 1736), ('Big Box', 905), ('Carrefour Mercado (site)', 738), ('Atacadão', 606), ('Bellavia Jardim Botânico', 569), ('Super Veneza Cruzeiro', 269), ('Super Veneza Guará II', 197)]
+encartes: ('2026-11-29T00:39:14+00:00', 49, 'encartes', 466, 'preços', 49, 'comparações')
 dicionário: {'fonte': 'Mapa de Preços do DF (Secretaria de Economia): notas fiscais entre empresas emitidas no DF, últimos 3 meses', 'evidencia': 'https://paineis.fazenda.df.gov.br/mapadeprecos/', 'atualizado_em': '2026-11-21T12:59:08+00:00', 'codigos': 165516}
-ceasa-df.json ('2026-11-25T20:33:32+00:00', 172, 'séries')
-conab.json ('2026-11-25T20:33:43+00:00', 21, 'séries')
+ceasa-df.json ('2026-11-29T02:31:36+00:00', 172, 'séries')
+conab.json ('2026-11-29T02:31:47+00:00', 21, 'séries')
 versão publicada: "v32"
 Supabase ligado: False
