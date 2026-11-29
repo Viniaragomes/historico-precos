@@ -209,7 +209,34 @@ def revincular(banco, loja: dict, catalogo, dias: int = 30, hoje: date | None = 
     return resumo
 
 
-def catalogar_por_nome(nav: Navegador, banco, loja: dict, catalogo, limite: int = 1000, hoje: date | None = None, ate=None) -> dict:
+def _nome_igual(a: str | None, b: str | None) -> bool:
+    return bool(a and b) and " ".join(a.lower().split()) == " ".join(b.lower().split())
+
+
+def vinculos_das_irmas(con, loja: str, irmas) -> dict[str, tuple]:
+    """Lojas da mesma rede (Big Box, Bellavia, Super Veneza na Instabuy) usam o mesmo endereço para o mesmo produto:
+    caminho da página -> (ean, nome, semelhança, nome no catálogo) já ligado numa loja irmã. Conferido em 29/11/2026:
+    em mais de 99% dos produtos ligados nas duas lojas o código era o mesmo. Caminho com códigos diferentes entre as
+    irmãs fica de fora."""
+    irmas = [n for n in (irmas or []) if n != loja]
+    if not irmas:
+        return {}
+    marcas = ",".join("?" * len(irmas))
+    vistos: dict[str, tuple | None] = {}
+    for url, ean, nome, nota, nome_cat in con.execute(
+            f"SELECT url, ean, nome, semelhanca, nome_catalogo FROM produtos_loja WHERE loja IN ({marcas}) "
+            "AND ean IS NOT NULL AND nome IS NOT NULL", irmas):
+        caminho = urlsplit(url).path
+        atual = vistos.get(caminho, ())
+        if atual == ():
+            vistos[caminho] = (ean, nome, nota, nome_cat)
+        elif atual is not None and atual[0] != ean:
+            vistos[caminho] = None
+    return {c: v for c, v in vistos.items() if v}
+
+
+def catalogar_por_nome(nav: Navegador, banco, loja: dict, catalogo, limite: int = 1000, hoje: date | None = None, ate=None,
+                       irmas=None) -> dict:
     """Lê, em rodízio, até `limite` páginas de produto da loja (primeiro as já ligadas a um código e não lidas hoje,
     depois as nunca lidas, depois as mais antigas) e vincula cada uma a um EAN pelo nome. Preço só entra quando o
     vínculo passa nas regras de `vinculo`."""
@@ -224,10 +251,14 @@ def catalogar_por_nome(nav: Navegador, banco, loja: dict, catalogo, limite: int 
     con.commit()
     # 1º os produtos já ligados a um código e não lidos hoje (são os que entram na comparação: o preço tem de ser do
     # dia); 2º as páginas nunca lidas (descobrir produtos); 3º as lidas há mais tempo
-    fila = [u for (u,) in con.execute(
-        "SELECT url FROM produtos_loja WHERE loja = ? AND NOT (ean IS NOT NULL AND data = ?) "
-        "ORDER BY (ean IS NULL), lido_em IS NOT NULL, lido_em LIMIT ?", (loja["nome"], dia, limite))]
-    resumo = {"novas_no_sitemap": len(novas), "lidas": 0, "com_preco": 0, "vinculadas": 0, "precos": 0, "bloqueios": 0}
+    # entre as nunca lidas, primeiro as que uma loja irmã já ligou a um código (o preço entra logo na comparação)
+    herdados = vinculos_das_irmas(con, loja["nome"], irmas)
+    candidatos = con.execute("SELECT url, ean IS NOT NULL, lido_em FROM produtos_loja WHERE loja = ? AND NOT (ean IS NOT NULL AND data = ?)",
+                             (loja["nome"], dia)).fetchall()
+    candidatos.sort(key=lambda r: (not r[1], r[2] is not None, urlsplit(r[0]).path not in herdados, r[2] or ""))
+    fila = [u for u, _, _ in candidatos[:limite]]
+    resumo = {"novas_no_sitemap": len(novas), "lidas": 0, "com_preco": 0, "vinculadas": 0, "precos": 0, "bloqueios": 0,
+              "herdadas": 0}
     pontos = []
     for url in fila:
         if ate and ate():
@@ -249,12 +280,19 @@ def catalogar_por_nome(nav: Navegador, banco, loja: dict, catalogo, limite: int 
         if ean_valido(re.sub(r"\D", "", d.get("gtin") or "")):
             ean, nota, por_codigo = re.sub(r"\D", "", d["gtin"]), 1.0, True
         elif d.get("nome"):
-            v = catalogo.vincular(d["nome"], d.get("marca"))
+            irma = herdados.get(urlsplit(url).path)
+            if irma and _nome_igual(d["nome"], irma[1]):
+                candidato = (irma[0], irma[2], irma[3])
+            else:
+                irma = None
+                v = catalogo.vincular(d["nome"], d.get("marca"))
+                candidato = (v.ean, v.semelhanca, v.nome_catalogo) if v else None
             # um código de barras só pode valer para um produto da mesma loja: o primeiro vínculo fica
-            ja = v and con.execute("SELECT 1 FROM produtos_loja WHERE loja = ? AND ean = ? AND url <> ? LIMIT 1",
-                                   (loja["nome"], v.ean, url)).fetchone()
-            if v and not ja:
-                ean, nota, nome_cat = v.ean, v.semelhanca, v.nome_catalogo
+            ja = candidato and con.execute("SELECT 1 FROM produtos_loja WHERE loja = ? AND ean = ? AND url <> ? LIMIT 1",
+                                           (loja["nome"], candidato[0], url)).fetchone()
+            if candidato and not ja:
+                ean, nota, nome_cat = candidato
+                resumo["herdadas"] += bool(irma)
         con.execute("UPDATE produtos_loja SET nome=?, marca=?, preco=?, data=?, ean=?, semelhanca=?, nome_catalogo=?, lido_em=? WHERE url=?",
                     (d.get("nome"), d.get("marca"), d.get("preco"), dia, ean, nota, nome_cat, agora_iso(), url))
         if d.get("preco") and not d.get("sem_estoque"):

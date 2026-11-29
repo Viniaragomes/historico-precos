@@ -147,3 +147,46 @@ class TestVinculoPorNome(unittest.TestCase):
         r = pagina_produto.catalogar_por_nome(nav_com(fake), banco, loja, Catalogo([]))
         self.assertIn("paramos", r["parou"])
         self.assertEqual(sum(1 for u in fake.acessos if "/p/" in u), 5)
+
+
+class TestLojasIrmas(unittest.TestCase):
+    def test_herda_codigo_da_loja_irma_e_le_essas_paginas_primeiro(self):
+        from historico_precos.vinculo import Catalogo
+
+        def pg(nome, preco):
+            ld = {"@context": "https://schema.org", "@type": "Product", "name": nome, "brand": {"@type": "Brand", "name": "X"},
+                  "offers": {"@type": "Offer", "price": preco, "priceCurrency": "BRL", "availability": "https://schema.org/InStock"}}
+            return f'<script type="application/ld+json">{json.dumps(ld)}</script>'
+
+        banco = Banco(os.path.join(tempfile.mkdtemp(), "t.db"))
+        con = banco.con
+        con.executescript(pagina_produto._ESQUEMA_LOJA)
+        # loja irmã já ligou: biscoito (nome igual na loja nova), sabão (nome diferente na nova) e um caminho em que as
+        # duas irmãs discordam do código
+        con.executemany("INSERT INTO produtos_loja (loja, url, nome, ean) VALUES (?, ?, ?, ?)", [
+            ("Rede Centro", "https://centro.rede.df/p/biscoito", "Biscoito Recheado Tal 140g", "7891000100103"),
+            ("Rede Centro", "https://centro.rede.df/p/sabao", "Sabão em Pó Tal 800g", "7891000100110"),
+            ("Rede Centro", "https://centro.rede.df/p/duvida", "Produto Dúvida 1kg", "7891000100127"),
+            ("Rede Sul", "https://sul.rede.df/p/duvida", "Produto Dúvida 1kg", "7891000100134"),
+            ("Outra Rede", "https://outra.df/p/vela", "Vela Aromática 200g", "7891000100141")])
+        con.commit()
+        urls = ["vela", "duvida", "aaa-nada", "sabao", "biscoito"]
+        sitemap = "<urlset>" + "".join(f"<url><loc>https://norte.rede.df/p/{u}</loc></url>" for u in urls) + "</urlset>"
+        fake = Fake([("https://norte.rede.df/robots.txt", (200, "User-agent: *\nAllow: /")),
+                     ("https://norte.rede.df/sitemap.xml", (200, sitemap)),
+                     ("https://norte.rede.df/p/biscoito", (200, pg("Biscoito  recheado Tal 140g", "4.99"))),
+                     ("https://norte.rede.df/p/sabao", (200, pg("Sabão Líquido Outro 3L", "29.90"))),
+                     ("https://norte.rede.df/p/duvida", (200, pg("Produto Dúvida 1kg", "10.00"))),
+                     ("https://norte.rede.df/p/vela", (200, pg("Vela Aromática 200g", "9.90"))),
+                     ("https://norte.rede.df/p/aaa-nada", (200, pg("Nada 1un", "1.00")))])
+        loja = {"nome": "Rede Norte", "sitemap": "https://norte.rede.df/sitemap.xml", "padrao_produto": "/p/"}
+        r = pagina_produto.catalogar_por_nome(nav_com(fake), banco, loja, Catalogo([]), limite=2, hoje=date(2026, 11, 29),
+                                              irmas=["Rede Centro", "Rede Sul", "Rede Norte"])
+        # com 2 páginas por rodada, lê primeiro as que a irmã ligou sem discordância (sabão e biscoito)
+        self.assertEqual(sorted(u.rsplit("/", 1)[1] for u in fake.acessos if "/p/" in u), ["biscoito", "sabao"])
+        self.assertEqual((r["vinculadas"], r["herdadas"]), (1, 1))  # sabão: o nome mudou, não herda
+        self.assertEqual(banco.precos("7891000100103")[0].loja, "Rede Norte")
+        r = pagina_produto.catalogar_por_nome(nav_com(fake), banco, loja, Catalogo([]), limite=10, hoje=date(2026, 11, 29),
+                                              irmas=["Rede Centro", "Rede Sul"])
+        self.assertEqual(r["herdadas"], 0)  # dúvida (irmãs discordam) e vela (outra rede) não herdam
+        self.assertEqual(banco.precos("7891000100127") + banco.precos("7891000100134") + banco.precos("7891000100141"), [])

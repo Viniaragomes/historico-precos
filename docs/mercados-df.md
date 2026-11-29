@@ -18,6 +18,12 @@ sem burlar bloqueio). Detalhes: `reports/Fontes de preços do DF.md` e `research
 
 Em negrito, as lojas achadas no mapeamento de 28 e 29/11/2026 (`ferramentas/diagnostico_mapear_lojas_df*.py`).
 
+**Lojas da mesma rede (campo `rede` em `lojas.json`):** na Instabuy, as lojas de uma rede usam o mesmo endereço de
+página para o mesmo produto. Conferido em 29/11/2026 no banco: entre produtos ligados nas duas lojas, o código de barras
+era o mesmo em mais de 99% dos casos. Por isso, uma página que uma loja irmã já ligou a um código é lida primeiro e herda
+o código, **mas só se o nome na página for igual ao da irmã** (e não herda quando duas irmãs discordam do código).
+Na data, eram cerca de 15 mil páginas das lojas novas nessa situação.
+
 ### Testadas em 28/11 e não ligadas
 
 | Mercado | Motivo |

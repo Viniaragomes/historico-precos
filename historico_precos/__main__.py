@@ -756,8 +756,8 @@ def main(argv: list[str] | None = None) -> int:
               + (" (inclui o dicionário de códigos do DF)." if dic else " (sem o dicionário de códigos)."))
         from .ramo_dados import lojas_do_grupo
 
-        lojas_nome = lojas_do_grupo([l for l in carregar_lojas(args.lojas) if l.get("tipo") == "sitemap" and l.get("vinculo") == "nome"],
-                                    args.grupo, args.grupos)
+        todas_nome = [l for l in carregar_lojas(args.lojas) if l.get("tipo") == "sitemap" and l.get("vinculo") == "nome"]
+        lojas_nome = lojas_do_grupo(todas_nome, args.grupo, args.grupos)
         if args.minutos_total and lojas_nome:
             args.minutos = min(args.minutos, args.minutos_total / len(lojas_nome))
             print(f"{len(lojas_nome)} lojas: {args.minutos:.0f} minutos de leitura para cada uma nesta rodada.")
@@ -766,11 +766,13 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{loja['nome']}: {rv['desfeitos']} vínculo(s) antigo(s) desfeito(s) pelas regras atuais; refeito o vínculo das "
                   f"páginas já lidas: {rv['vinculadas']} de {rv['sem_vinculo']} ligadas agora, {rv['precos']} preço(s) novo(s).")
             fim = time.monotonic() + args.minutos * 60
-            r = pagina_produto.catalogar_por_nome(nav, banco, loja, catalogo, args.limite, ate=lambda fim=fim: time.monotonic() > fim)
+            irmas = [l["nome"] for l in todas_nome if loja.get("rede") and l.get("rede") == loja["rede"]]
+            r = pagina_produto.catalogar_por_nome(nav, banco, loja, catalogo, args.limite, ate=lambda fim=fim: time.monotonic() > fim,
+                                                  irmas=irmas)
             total = banco.con.execute("SELECT COUNT(*), SUM(ean IS NOT NULL), SUM(lido_em IS NOT NULL) FROM produtos_loja WHERE loja = ?",
                                       (loja["nome"],)).fetchone()
             print(f"{loja['nome']}: {r['lidas']} página(s) lida(s) agora, {r['com_preco']} com preço, {r['vinculadas']} vinculada(s), "
-                  f"{r['precos']} preço(s) novo(s). Catálogo da loja: {total[0]} produtos, {total[2] or 0} já lidos, "
+                  f"{r['precos']} preço(s) novo(s) ({r.get('herdadas', 0)} com o código herdado de loja irmã). Catálogo da loja: {total[0]} produtos, {total[2] or 0} já lidos, "
                   f"{total[1] or 0} vinculados. {r.get('parou') or ''}")
         return 0
     if args.comando == "catalogo-sitemap":

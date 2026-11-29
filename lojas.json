@@ -81,7 +81,8 @@
       "sitemap": "https://bigboxdelivery.com.br/sitemap.xml",
       "padrao_produto": "/p/",
       "ativa": true,
-      "verificacao": "Em 21/10/2026: robots.txt libera /p/ (páginas de produto) e indica o sitemap (13.413 produtos); cada página traz nome, marca e preço em JSON-LD, sem código de barras. Vínculo pelo nome. Com navegador, o Cloudflare pede verificação: não usamos navegador aqui; se a leitura simples for recusada, o robô para."
+      "verificacao": "Em 21/10/2026: robots.txt libera /p/ (páginas de produto) e indica o sitemap (13.413 produtos); cada página traz nome, marca e preço em JSON-LD, sem código de barras. Vínculo pelo nome. Com navegador, o Cloudflare pede verificação: não usamos navegador aqui; se a leitura simples for recusada, o robô para.",
+      "rede": "Big Box"
     },
     {
       "nome": "Fort Atacadista",
@@ -103,7 +104,8 @@
       "sitemap": "https://superveneza.instabuy.com.br/sitemap.xml",
       "padrao_produto": "/p/",
       "ativa": true,
-      "verificacao": "Em 08/11/2026: plataforma Instabuy (a mesma do Big Box). robots.txt libera tudo para robôs comuns, com Content-Signal search=yes, ai-train=no, use=reference (uso para busca e comparação, sem treino de IA). Sitemap com cerca de 14.400 endereços; cada página de produto traz nome, marca e preço em JSON-LD, sem código de barras. Vínculo pelo nome. Loja do Guará II; tratada como estabelecimento próprio (telefone diferente do site institucional)."
+      "verificacao": "Em 08/11/2026: plataforma Instabuy (a mesma do Big Box). robots.txt libera tudo para robôs comuns, com Content-Signal search=yes, ai-train=no, use=reference (uso para busca e comparação, sem treino de IA). Sitemap com cerca de 14.400 endereços; cada página de produto traz nome, marca e preço em JSON-LD, sem código de barras. Vínculo pelo nome. Loja do Guará II; tratada como estabelecimento próprio (telefone diferente do site institucional).",
+      "rede": "Super Veneza"
     },
     {
       "nome": "Super Veneza Cruzeiro",
@@ -114,7 +116,8 @@
       "sitemap": "https://supervenezacruzeiro811.instabuy.com.br/sitemap.xml",
       "padrao_produto": "/p/",
       "ativa": true,
-      "verificacao": "Em 08/11/2026: plataforma Instabuy, mesmas regras do robots.txt do Guará II (search=yes, ai-train=no). Sitemap com cerca de 13.800 endereços; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Loja do Cruzeiro (811)."
+      "verificacao": "Em 08/11/2026: plataforma Instabuy, mesmas regras do robots.txt do Guará II (search=yes, ai-train=no). Sitemap com cerca de 13.800 endereços; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Loja do Cruzeiro (811).",
+      "rede": "Super Veneza"
     },
     {
       "nome": "Bellavia Jardim Botânico",
@@ -125,7 +128,8 @@
       "sitemap": "https://bellaviajardimbotanico.instabuy.com.br/sitemap.xml",
       "padrao_produto": "/p/",
       "ativa": true,
-      "verificacao": "Em 08/11/2026: plataforma Instabuy (como Big Box e Super Veneza). robots.txt libera para robôs comuns, Content-Signal search=yes, ai-train=no, use=reference. Sitemap próprio da loja; páginas de produto com nome, marca e preço em JSON-LD, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede."
+      "verificacao": "Em 08/11/2026: plataforma Instabuy (como Big Box e Super Veneza). robots.txt libera para robôs comuns, Content-Signal search=yes, ai-train=no, use=reference. Sitemap próprio da loja; páginas de produto com nome, marca e preço em JSON-LD, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede.",
+      "rede": "Bellavia"
     },
     {
       "nome": "Big Box Lago Sul QI 23",
@@ -136,7 +140,8 @@
       "sitemap": "https://qi23.bigboxdelivery.com.br/sitemap.xml",
       "padrao_produto": "/p/",
       "ativa": true,
-      "verificacao": "Em 08/11/2026: plataforma Instabuy (como Big Box e Super Veneza). robots.txt libera para robôs comuns, Content-Signal search=yes, ai-train=no, use=reference. Sitemap próprio da loja; páginas de produto com nome, marca e preço em JSON-LD, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede."
+      "verificacao": "Em 08/11/2026: plataforma Instabuy (como Big Box e Super Veneza). robots.txt libera para robôs comuns, Content-Signal search=yes, ai-train=no, use=reference. Sitemap próprio da loja; páginas de produto com nome, marca e preço em JSON-LD, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede.",
+      "rede": "Big Box"
     },
     {
       "nome": "Big Box 105 Sudoeste",
@@ -147,7 +152,8 @@
       "sitemap": "https://105sudoeste.bigboxdelivery.com.br/sitemap.xml",
       "padrao_produto": "/p/",
       "ativa": true,
-      "verificacao": "Em 08/11/2026: plataforma Instabuy (como Big Box e Super Veneza). robots.txt libera para robôs comuns, Content-Signal search=yes, ai-train=no, use=reference. Sitemap próprio da loja; páginas de produto com nome, marca e preço em JSON-LD, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede."
+      "verificacao": "Em 08/11/2026: plataforma Instabuy (como Big Box e Super Veneza). robots.txt libera para robôs comuns, Content-Signal search=yes, ai-train=no, use=reference. Sitemap próprio da loja; páginas de produto com nome, marca e preço em JSON-LD, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede.",
+      "rede": "Big Box"
     },
     {
       "nome": "Big Box Lago Sul QI 11",
@@ -158,7 +164,8 @@
       "sitemap": "https://lagosul.bigboxdelivery.com.br/sitemap.xml",
       "padrao_produto": "/p/",
       "ativa": true,
-      "verificacao": "Em 08/11/2026: plataforma Instabuy (como Big Box e Super Veneza). robots.txt libera para robôs comuns, Content-Signal search=yes, ai-train=no, use=reference. Sitemap próprio da loja; páginas de produto com nome, marca e preço em JSON-LD, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede."
+      "verificacao": "Em 08/11/2026: plataforma Instabuy (como Big Box e Super Veneza). robots.txt libera para robôs comuns, Content-Signal search=yes, ai-train=no, use=reference. Sitemap próprio da loja; páginas de produto com nome, marca e preço em JSON-LD, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede.",
+      "rede": "Big Box"
     },
     {
       "nome": "Bellavia Noroeste",
@@ -169,7 +176,8 @@
       "sitemap": "https://bellavianoroeste.instabuy.app.br/sitemap.xml",
       "padrao_produto": "/p/",
       "ativa": true,
-      "verificacao": "Em 28/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja com cerca de 9.300 produtos; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede."
+      "verificacao": "Em 28/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja com cerca de 9.300 produtos; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede.",
+      "rede": "Bellavia"
     },
     {
       "nome": "Bellavia Asa Norte",
@@ -180,7 +188,8 @@
       "sitemap": "https://bellaviaasanorte.instabuy.app.br/sitemap.xml",
       "padrao_produto": "/p/",
       "ativa": true,
-      "verificacao": "Em 28/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja com cerca de 9.600 produtos; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede."
+      "verificacao": "Em 28/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja com cerca de 9.600 produtos; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede.",
+      "rede": "Bellavia"
     },
     {
       "nome": "Bellavia Águas Claras",
@@ -191,7 +200,8 @@
       "sitemap": "https://bellaviaaguasclaras.instabuy.app.br/sitemap.xml",
       "padrao_produto": "/p/",
       "ativa": true,
-      "verificacao": "Em 28/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja com cerca de 9.800 produtos; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede."
+      "verificacao": "Em 28/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja com cerca de 9.800 produtos; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede.",
+      "rede": "Bellavia"
     },
     {
       "nome": "Super Veneza Taguatinga Norte",
@@ -202,7 +212,8 @@
       "sitemap": "https://taguatinganorte.appsuperveneza.com/sitemap.xml",
       "padrao_produto": "/p/",
       "ativa": true,
-      "verificacao": "Em 28/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja com cerca de 13.800 produtos; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede."
+      "verificacao": "Em 28/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja com cerca de 13.800 produtos; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede.",
+      "rede": "Super Veneza"
     },
     {
       "nome": "Big Box Lago Norte",
@@ -213,7 +224,8 @@
       "sitemap": "https://lagonorte.bigboxdelivery.com.br/sitemap.xml",
       "padrao_produto": "/p/",
       "ativa": true,
-      "verificacao": "Em 28/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede."
+      "verificacao": "Em 28/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede.",
+      "rede": "Big Box"
     },
     {
       "nome": "Big Box Águas Claras",
@@ -224,7 +236,8 @@
       "sitemap": "https://aguasclaras.bigboxdelivery.com.br/sitemap.xml",
       "padrao_produto": "/p/",
       "ativa": true,
-      "verificacao": "Em 28/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede."
+      "verificacao": "Em 28/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede.",
+      "rede": "Big Box"
     },
     {
       "nome": "Super Veneza Ceilândia",
@@ -235,7 +248,8 @@
       "sitemap": "https://ceilandia.appsuperveneza.com/sitemap.xml",
       "padrao_produto": "/p/",
       "ativa": true,
-      "verificacao": "Em 28/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede."
+      "verificacao": "Em 28/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede.",
+      "rede": "Super Veneza"
     },
     {
       "nome": "Bellavia Sudoeste",
@@ -246,7 +260,8 @@
       "sitemap": "https://bellaviasudoeste.instabuy.app.br/sitemap.xml",
       "padrao_produto": "/p/",
       "ativa": true,
-      "verificacao": "Em 28/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede."
+      "verificacao": "Em 28/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede.",
+      "rede": "Bellavia"
     },
     {
       "nome": "Super Adega",
@@ -269,7 +284,8 @@
       "sitemap": "https://408norte.bigboxdelivery.com.br/sitemap.xml",
       "padrao_produto": "/p/",
       "ativa": true,
-      "verificacao": "Em 29/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede."
+      "verificacao": "Em 29/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede.",
+      "rede": "Big Box"
     },
     {
       "nome": "Big Box 410/411 Sul",
@@ -280,7 +296,8 @@
       "sitemap": "https://410sul.bigboxdelivery.com.br/sitemap.xml",
       "padrao_produto": "/p/",
       "ativa": true,
-      "verificacao": "Em 29/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede."
+      "verificacao": "Em 29/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede.",
+      "rede": "Big Box"
     },
     {
       "nome": "Big Box 413 Sul",
@@ -291,7 +308,8 @@
       "sitemap": "https://413sul.bigboxdelivery.com.br/sitemap.xml",
       "padrao_produto": "/p/",
       "ativa": true,
-      "verificacao": "Em 29/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede."
+      "verificacao": "Em 29/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede.",
+      "rede": "Big Box"
     },
     {
       "nome": "Super Veneza Guará I",
@@ -302,7 +320,8 @@
       "sitemap": "https://guara1.appsuperveneza.com/sitemap.xml",
       "padrao_produto": "/p/",
       "ativa": true,
-      "verificacao": "Em 29/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede."
+      "verificacao": "Em 29/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede.",
+      "rede": "Super Veneza"
     }
   ]
 }
