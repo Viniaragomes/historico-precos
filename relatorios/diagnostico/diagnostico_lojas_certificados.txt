@@ -1,9 +1,22 @@
 
-===== bigboxdelivery.com.br: crt.sh HTTP -1 (2 bytes)
-    ok
+===== bigboxdelivery.com.br: Cert Spotter HTTP 200 (24258 bytes)
+   8 sites: ['105sudoeste.bigboxdelivery.com.br', '408norte.bigboxdelivery.com.br', '410sul.bigboxdelivery.com.br', '413sul.bigboxdelivery.com.br', 'aguasclaras.bigboxdelivery.com.br', 'lagonorte.bigboxdelivery.com.br', 'lagosul.bigboxdelivery.com.br', 'qi23.bigboxdelivery.com.br']
+   (já lida) 105sudoeste.bigboxdelivery.com.br: HTTP 200 | BIG BOX Delivery - 105 Sudoeste - Lugar com qualidade e economia. | BIG BOX Delivery - 105 Sudoeste
+   (já lida) 408norte.bigboxdelivery.com.br: HTTP 200 | BIG BOX Delivery - 408 Norte - Lugar com qualidade e economia. | BIG BOX Delivery - 408 Norte
+   (já lida) 410sul.bigboxdelivery.com.br: HTTP 200 | BIG BOX Delivery - 410/411 sul - Lugar com qualidade e economia. | BIG BOX Delivery - 410/411 sul
+   (já lida) 413sul.bigboxdelivery.com.br: HTTP 200 | BIG BOX Delivery - 413 Sul - Lugar com qualidade e economia. | BIG BOX Delivery - 413 Sul
+   (já lida) aguasclaras.bigboxdelivery.com.br: HTTP 200 | BIG BOX  - Águas Claras (Paineiras) - Lugar com qualidade e economia. | BIG BOX  - Águas Claras (Paineiras)
+   (já lida) lagonorte.bigboxdelivery.com.br: HTTP 200 | BIG BOX Delivery - Lago Norte (CA 1) - Lugar com qualidade e economia. | BIG BOX Delivery - Lago Norte (CA 1)
+   (já lida) lagosul.bigboxdelivery.com.br: HTTP 200 | BIG BOX Delivery - Lago Sul (QI 11) - Lugar com qualidade  e economia | BIG BOX Delivery - Lago Sul (QI 11)
+   (já lida) qi23.bigboxdelivery.com.br: HTTP 200 | BIG BOX Delivery - Lago Sul Qi 23 - Lugar com qualidade e economia. | BIG BOX Delivery - Lago Sul Qi 23
 
-===== appsuperveneza.com: crt.sh HTTP -1 (2 bytes)
-    ok
+===== appsuperveneza.com: Cert Spotter HTTP 200 (19840 bytes)
+   5 sites: ['ceilandia.appsuperveneza.com', 'cruzeiro1101.appsuperveneza.com', 'cruzeiro811.appsuperveneza.com', 'guara1.appsuperveneza.com', 'taguatinganorte.appsuperveneza.com']
+   (já lida) ceilandia.appsuperveneza.com: HTTP 200 | Super Veneza Ceilândia - Cada dia melhor com você. | Super Veneza Ceilândia
+   NOVA     cruzeiro1101.appsuperveneza.com: HTTP 200 | Super Veneza Cruzeiro 1101 - Cada dia melhor com você. | Super Veneza Cruzeiro 1101
+   NOVA     cruzeiro811.appsuperveneza.com: HTTP 200 | Super Veneza Cruzeiro 811 - Cada dia melhor com você. | Super Veneza Cruzeiro 811
+   (já lida) guara1.appsuperveneza.com: HTTP 200 | Super Veneza Guará I - Cada dia melhor com você. | Super Veneza Guará I
+   (já lida) taguatinganorte.appsuperveneza.com: HTTP 200 | Super Veneza Taguatinga Norte - Cada dia melhor com você. | Super Veneza Taguatinga Norte
 
-===== instabuy.app.br: crt.sh HTTP -1 (2 bytes)
-    ok
+===== instabuy.app.br: Cert Spotter HTTP 200 (3170 bytes)
+   0 sites: []
