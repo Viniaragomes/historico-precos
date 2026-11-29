@@ -1,0 +1,106 @@
+robots.txt da API:
+# As a condition of accessing this website, you agree to abide by the following
+# content signals:
+# (a)  If a Content-Signal = yes, you may collect content for the corresponding
+# (b)  If a Content-Signal = no, you may not collect content for the
+# (c)  If the website operator does not include a Content-Signal for a
+# The content signals and their meanings are:
+# search:   building a search index and providing search results (e.g., returning
+# ai-input: inputting content into one or more AI models (e.g., retrieval
+# ai-train: training or fine-tuning AI models.
+# use:      how AI systems may consume the content (immediate, reference, or full).
+# ANY RESTRICTIONS EXPRESSED VIA CONTENT SIGNALS ARE EXPRESS RESERVATIONS OF
+# RIGHTS UNDER ARTICLE 4 OF THE EUROPEAN UNION DIRECTIVE 2019/790 ON COPYRIGHT
+# AND RELATED RIGHTS IN THE DIGITAL SINGLE MARKET.
+# BEGIN Cloudflare Managed content
+User-agent: *
+Content-Signal: search=yes,ai-train=no,use=reference
+Allow: /
+# Training crawlers
+User-agent: Amazonbot
+Disallow: /
+User-agent: Applebot-Extended
+Disallow: /
+User-agent: Bytespider
+Disallow: /
+User-agent: CCBot
+Disallow: /
+User-agent: ClaudeBot
+Disallow: /
+User-agent: Diffbot
+Disallow: /
+User-agent: Google-Extended
+Disallow: /
+User-agent: GPTBot
+Disallow: /
+User-agent: omgili
+Disallow: /
+User-agent: anthropic-ai
+Disallow: /
+User-agent: Claude-Web
+Disallow: /
+User-agent: cohere-ai
+Disallow: /
+User-agent: MistralAI-Training
+Disallow: /
+User-agent: meta-externalagent
+Disallow: /
+User-agent: GoogleOther
+Disallow: /
+User-agent: Baiduspider
+Disallow: /
+User-agent: PetalBot
+Disallow: /
+User-agent: AwarioSmartBot
+User-agent: AwarioRssBot
+Disallow: /
+User-agent: Google-CloudVertexBot
+Disallow: /
+User-agent: QualifiedBot
+Disallow: /
+User-agent: Cotoyogi
+Disallow: /
+User-agent: ICC-Crawler
+Disallow: /
+User-agent: atlassian-bot
+Disallow: /
+User-agent: FishBot
+Disallow: /
+User-agent: BorderxBot
+Disallow: /
+User-agent: NavuBot
+Disallow: /
+User-agent: SemrushBot-SWA
+Disallow: /
+User-agent: WARDBot
+Disallow: /
+User-agent: magpie-crawler
+Disallow: /
+User-agent: KimiBot
+Disallow: /
+User-agent: CitibotSiteCrawler
+Disallow: /
+# END Cloudflare Managed Content
+[0_ypco98nlenw.js] setTenant: ...etInCart(){return this.hide_freight_widget}get crmPromoClubName(){return this.promo_club_name||"Clube de ofertas"}}let h=(0,s.createContext)(null);function c({data:t}){return(0,s.useEffect)(()=>{(0,a.setTenant)({subdomain:t.store.subdomain||void 0,custom_domain:t.store.custom_domain||void 0}),(0,a.setStoreId)(t.store.id)},[t.store.id,t.store.subdomain,t.store.custom_domain]),null}t.s(["StoreProvider",0,function({children:t,storeData:r}){let[a]=(0,s.useSta...
+[0_ypco98nlenw.js] setTenant: ...n a().baseURL},"getCommonHeaders",0,function(){return a().headers},"getStoreId",0,function(){return a().storeId},"getTenant",0,function(){return a().tenant},"setStoreId",0,function(t){a().storeId=t},"setTenant",0,function(t){a().tenant=t}])},266027,286491,869230,673664,427001,381384,254440,469637,t=>{"use strict";let e;var s=t.i(175555),i=t.i(273911),r=t.i(540143);t.i(247167);var a=t.i(619273),n=t.i(936553),o=t.i(88587),u=class extends o.Removable{#c;#l;#...
+[0_ypco98nlenw.js] subdomain\s*[:?]: ...eturn this.hide_freight_widget}get crmPromoClubName(){return this.promo_club_name||"Clube de ofertas"}}let h=(0,s.createContext)(null);function c({data:t}){return(0,s.useEffect)(()=>{(0,a.setTenant)({subdomain:t.store.subdomain||void 0,custom_domain:t.store.custom_domain||void 0}),(0,a.setStoreId)(t.store.id)},[t.store.id,t.store.subdomain,t.store.custom_domain]),null}t.s(["StoreProvider",0,function({children:t,storeData:r}){let[a]=(0,s.useState)(()=>{let ...
+[0_ypco98nlenw.js] baseURL: ...s,e),s};t.s(["create",0,t=>t?n(t):n,"useStore",0,a],768834)},893482,t=>{"use strict";let e;t.i(788686);var s=t.i(65011);let i=(0,s.getPublicEnv)().API_URL;(0,s.getServerEnv)().API_URL_INTERNAL;let r={baseURL:i};function a(){return e?.getStore()??r}t.s(["configureApiContext",0,function(t={}){var e=a();e.baseURL=t.baseURL??i,"tenant"in t&&(e.tenant=t.tenant);let s={...(t.token?{authorization:`Bearer ${t.token}`}:void 0)??{},...t.headers??{}};e.headers=Obj...
+[0_ypco98nlenw.js] baseURL: ...ar s=t.i(65011);let i=(0,s.getPublicEnv)().API_URL;(0,s.getServerEnv)().API_URL_INTERNAL;let r={baseURL:i};function a(){return e?.getStore()??r}t.s(["configureApiContext",0,function(t={}){var e=a();e.baseURL=t.baseURL??i,"tenant"in t&&(e.tenant=t.tenant);let s={...(t.token?{authorization:`Bearer ${t.token}`}:void 0)??{},...t.headers??{}};e.headers=Object.keys(s).length>0?s:void 0},"getBaseURL",0,function(){return a().baseURL},"getCommonHeaders",0,functi...
+[0_ypco98nlenw.js] baseURL: ...5011);let i=(0,s.getPublicEnv)().API_URL;(0,s.getServerEnv)().API_URL_INTERNAL;let r={baseURL:i};function a(){return e?.getStore()??r}t.s(["configureApiContext",0,function(t={}){var e=a();e.baseURL=t.baseURL??i,"tenant"in t&&(e.tenant=t.tenant);let s={...(t.token?{authorization:`Bearer ${t.token}`}:void 0)??{},...t.headers??{}};e.headers=Object.keys(s).length>0?s:void 0},"getBaseURL",0,function(){return a().baseURL},"getCommonHeaders",0,function(){retur...
+[0bt6bqgb7_-2t.js] subdomain\s*[:?]: ...(),x}let e_="ib_session_id";e.s(["getIBSessionId",0,function(){return localStorage.getItem(e_)||void 0},"saveIBSessionId",0,function(e){localStorage.setItem(e_,e)}],102285);var eg=e.i(893482);let ey={subdomain:"caykestore",custom_domain:void 0},ef=["webstaging","staging","homolog"];function ev(e){return e.endsWith(".instabuy.com.br")||e.endsWith(".instabuy.dev")||e.endsWith(".instabuy.app.br")}async function eb(){return function(e){if(!e)return{};let t=e.s...
+[0bt6bqgb7_-2t.js] subdomain\s*[:?]: ...function(e){if(!e)return{};let t=e.split(":")[0]||"";if(!t)return{};if("localhost"===t||"192.168.1.219"===t||t.startsWith("192.168."))return ey;if(t.endsWith(".localhost")){let[e]=t.split(".");return{subdomain:e,custom_domain:void 0}}if(function(e){let[t]=e.split(".");return ef.includes(t||"")}(t)&&!ev(t)){let e;return{subdomain:void 0,custom_domain:(e=t.split(".")).length>2&&ef.includes(e[0]||"")?e.slice(1).join("."):t}}if(ev(t)){let[e]=t.split(".");retur...
+[0bt6bqgb7_-2t.js] subdomain\s*[:?]: ...("192.168."))return ey;if(t.endsWith(".localhost")){let[e]=t.split(".");return{subdomain:e,custom_domain:void 0}}if(function(e){let[t]=e.split(".");return ef.includes(t||"")}(t)&&!ev(t)){let e;return{subdomain:void 0,custom_domain:(e=t.split(".")).length>2&&ef.includes(e[0]||"")?e.slice(1).join("."):t}}if(ev(t)){let[e]=t.split(".");return{subdomain:e,custom_domain:void 0}}return{subdomain:void 0,custom_domain:t}}(window.location.host)}async function ew(){r...
+[0bt6bqgb7_-2t.js] x-[a-z-]*(?:tenant|subdomain|store)[a-z-]*: ...L;let F=new u.FetchConnector({baseURL:j});F.addRequestInterceptor(async e=>{let t=(0,c.getStoreId)(),n=(0,d.getIBSessionId)(),r=(0,c.getCommonHeaders)()??{};return e.headers={...e.headers,...r,...t?{"x-store-id":t}:{},...n?{IBSessionId:n}:{}},e}),F.addResponseInterceptor(async e=>{if("u"<typeof document)return e;let t=document.cookie.match(/(?:^|;\s*)IBSessionId=([^;]+)/),n=t?.[1];return n&&n!==(0,d.getIBSessionId)()&&(0,d.saveIBSessionId)(n),e});let G=(0,...
+[0bt6bqgb7_-2t.js] baseURL: ...class n extends Error{status;data;constructor(e,t,n){super(e),this.name="ApiError",this.status=t,this.data=n}}e.s(["ApiError",0,n],351248);let r=new Map;function i(){return"u">typeof document}class a{baseURL;defaultHeaders;requestInterceptors=[];responseInterceptors=[];constructor(e){this.baseURL=e.baseURL,this.defaultHeaders={"Content-Type":"application/json",...e.headers}}addRequestInterceptor(e){this.requestInterceptors.push(e)}addResponseInterceptor...
+[0bt6bqgb7_-2t.js] baseURL: ...atus=t,this.data=n}}e.s(["ApiError",0,n],351248);let r=new Map;function i(){return"u">typeof document}class a{baseURL;defaultHeaders;requestInterceptors=[];responseInterceptors=[];constructor(e){this.baseURL=e.baseURL,this.defaultHeaders={"Content-Type":"application/json",...e.headers}}addRequestInterceptor(e){this.requestInterceptors.push(e)}addResponseInterceptor(e){this.responseInterceptors.push(e)}async runRequestInterceptors(e){let t={...e};for(let...
+[0bt6bqgb7_-2t.js] baseURL: ...s.data=n}}e.s(["ApiError",0,n],351248);let r=new Map;function i(){return"u">typeof document}class a{baseURL;defaultHeaders;requestInterceptors=[];responseInterceptors=[];constructor(e){this.baseURL=e.baseURL,this.defaultHeaders={"Content-Type":"application/json",...e.headers}}addRequestInterceptor(e){this.requestInterceptors.push(e)}addResponseInterceptor(e){this.responseInterceptors.push(e)}async runRequestInterceptors(e){let t={...e};for(let e of this...
+[0bt6bqgb7_-2t.js] api_ecommerce/v5/stores: ...:{revalidate:43200}})}},store:{get:async function e(){return t.get("/api_ecommerce/v5/store",{next:{revalidate:300}})}},stores:{list:async function e(n={}){let r=C(A(n)),i=r?`?${r}`:"";return t.get(`/api_ecommerce/v5/stores${i}`,{next:{revalidate:1800}})}},wishlist:{list:async function e(n={}){let r=C(A(n));return t.get(`/api_ecommerce/v5/wishlist?${r}`)}}};var O=((c={}).IB_CASHBACK="ib_cashback",c.IZIO="izio",c.WYNK="wynk",c);e.s(["IBEcommerceCashbackProviderEnum",()=...
+[03~yq9q893hmn.js] baseURL: ...:function(t,e,r){var n,o,i,a,u,s=this,c=e||ng,f=0,l="",h=!1,p=!1,v=!1;for(t=Wr(t),e||(s.scheme="",s.username="",s.password="",s.host=null,s.port=null,s.path=[],s.query=null,s.fragment=null,s.cannotBeABaseURL=!1,t=Pd(t,Hd,""),t=Pd(t,$d,"$1")),t=Pd(t,Kd,""),n=Wn(t);f<=n.length;){switch(o=n[f],c){case ng:if(!o||!Sd(Nd,o)){if(e)return Md;c=ig;continue}l+=Id(o),c=og;break;case og:if(o&&(Sd(Cd,o)||"+"===o||"-"===o||"."===o))l+=Id(o);else{if(":"!==o){if(e)retu...
+[03~yq9q893hmn.js] baseURL: ...heme=l,e)return void(s.isSpecial()&&Zd[s.scheme]===s.port&&(s.port=null));l="","file"===s.scheme?c=gg:s.isSpecial()&&r&&r.scheme===s.scheme?c=ag:s.isSpecial()?c=fg:"/"===n[f+1]?(c=ug,f++):(s.cannotBeABaseURL=!0,Rd(s.path,""),c=Sg)}break;case ig:if(!r||r.cannotBeABaseURL&&"#"!==o)return Md;if(r.cannotBeABaseURL&&"#"===o){s.scheme=r.scheme,s.path=vo(r.path),s.query=r.query,s.fragment="",s.cannotBeABaseURL=!0,c=Og;break}c="file"===r.scheme?gg:sg;continue;c...
+[03~yq9q893hmn.js] baseURL: ...ort=null));l="","file"===s.scheme?c=gg:s.isSpecial()&&r&&r.scheme===s.scheme?c=ag:s.isSpecial()?c=fg:"/"===n[f+1]?(c=ug,f++):(s.cannotBeABaseURL=!0,Rd(s.path,""),c=Sg)}break;case ig:if(!r||r.cannotBeABaseURL&&"#"!==o)return Md;if(r.cannotBeABaseURL&&"#"===o){s.scheme=r.scheme,s.path=vo(r.path),s.query=r.query,s.fragment="",s.cannotBeABaseURL=!0,c=Og;break}c="file"===r.scheme?gg:sg;continue;case ag:if("/"!==o||"/"!==n[f+1]){c=sg;continue}c=lg,f++;break;c...
+https://api.ibecom.com.br/api_ecommerce/v5/stores?subdomain=bigboxdelivery {} erro: <HTTPError 422: 'Unprocessable Entity'>
+https://api.ibecom.com.br/api_ecommerce/v5/stores {'x-subdomain': 'bigboxdelivery', 'subdomain': 'bigboxdelivery'} erro: <HTTPError 422: 'Unprocessable Entity'>
+https://api.ibecom.com.br/api_ecommerce/v5/stores?subdomain=bigbox {} erro: <HTTPError 422: 'Unprocessable Entity'>
+https://api.ibecom.com.br/api_ecommerce/v5/stores {'x-subdomain': 'bigbox', 'subdomain': 'bigbox'} erro: <HTTPError 422: 'Unprocessable Entity'>
+https://api.ibecom.com.br/api_ecommerce/v5/stores?subdomain=superveneza {} erro: <HTTPError 422: 'Unprocessable Entity'>
+https://api.ibecom.com.br/api_ecommerce/v5/stores {'x-subdomain': 'superveneza', 'subdomain': 'superveneza'} erro: <HTTPError 422: 'Unprocessable Entity'>
