@@ -188,9 +188,63 @@ def primor(nav: Navegador, hoje: date | None = None, dias: int = 3) -> list[Enca
                     publicado=dia, validade_fim=None, imagens=sorted(urls)) for dia, urls in sorted(por_dia.items())]
 
 
+BIGBOX_MIDIA = "https://institucional.bigbox.com.br/wp-json/wp/v2/media?per_page=60&_fields=source_url,date"
+BIGBOX_OFERTAS = "https://institucional.bigbox.com.br/ofertas/"
+# bigbox-acougue-1083-2026-11-25-pagina-1-scaled.webp, bigbox-black-1084-pagina-2-scaled.webp (sem data: vale a da mídia)
+_RE_BIGBOX = re.compile(r"/bigbox-([a-z0-9-]+?)-(\d{3,5})(?:-(\d{4})-(\d{2})-(\d{2}))?-pagina-(\d+)(?:-scaled)?\.(?:jpe?g|png|webp)$", re.I)
+
+
+def bigbox(nav: Navegador, hoje: date | None = None, dias: int = 6) -> list[Encarte]:
+    """Folhetos oficiais do Big Box (site institucional, mídia pública do WordPress), um encarte por edição."""
+    hoje = hoje or date.today()
+    midia = nav.get_json(BIGBOX_MIDIA)
+    edicoes: dict[str, dict] = {}
+    for m in midia if isinstance(midia, list) else []:
+        url = (m.get("source_url") or "").strip()
+        achado = _RE_BIGBOX.search(url)
+        if not achado:
+            continue
+        tema, edicao, a, mes, d, pagina = achado.groups()
+        try:
+            dia = date(int(a), int(mes), int(d)) if a else date.fromisoformat((m.get("date") or "")[:10])
+        except ValueError:
+            continue
+        if not (hoje - timedelta(days=dias) <= dia <= hoje + timedelta(days=7)):
+            continue
+        e = edicoes.setdefault(edicao, {"tema": tema, "dia": dia, "paginas": set()})
+        e["paginas"].add((int(pagina), url))
+        e["dia"] = min(e["dia"], dia)
+    return [Encarte(post=BIGBOX_OFERTAS, titulo=f"Big Box {e['tema'].replace('-', ' ')} {edicao}", mercado="Supermercado Big Box",
+                    publicado=e["dia"].isoformat(), validade_fim=None, imagens=[u for _, u in sorted(e["paginas"])])
+            for edicao, e in sorted(edicoes.items())]
+
+
+SUPERVENEZA_MIDIA = "https://supervenezadf.com.br/wp-json/wp/v2/media?per_page=40&_fields=source_url,date"
+
+
+def superveneza(nav: Navegador, hoje: date | None = None, dias: int = 4) -> list[Encarte]:
+    """Imagens de ofertas que o Super Veneza publica no site (vêm do WhatsApp da rede), uma edição por dia."""
+    hoje = hoje or date.today()
+    midia = nav.get_json(SUPERVENEZA_MIDIA)
+    por_dia: dict[str, list[str]] = {}
+    for m in midia if isinstance(midia, list) else []:
+        url, dia = (m.get("source_url") or "").strip(), (m.get("date") or "")[:10]
+        arquivo = url.rsplit("/", 1)[-1]
+        if not re.search(r"\.(?:jpe?g|png|webp)$", arquivo, re.I) or re.match(r"(?:logo|banner|loja-|app-|icone|icon)", arquivo, re.I):
+            continue
+        try:
+            if date.fromisoformat(dia) < hoje - timedelta(days=dias):
+                continue
+        except ValueError:
+            continue
+        por_dia.setdefault(dia, []).append(url)
+    return [Encarte(post="https://supervenezadf.com.br/", titulo=f"Super Veneza ofertas {dia}", mercado="Supermercado Super Veneza",
+                    publicado=dia, validade_fim=None, imagens=sorted(urls)) for dia, urls in sorted(por_dia.items())]
+
+
 def todos(nav: Navegador) -> list[Encarte]:
     saida = []
-    for fonte in (dia_a_dia, dona, ultrabox, assai_df, costa_df, primor):
+    for fonte in (dia_a_dia, dona, ultrabox, assai_df, costa_df, primor, bigbox, superveneza):
         try:
             saida += fonte(nav)
         except Exception as e:  # uma rede fora do ar não derruba as outras

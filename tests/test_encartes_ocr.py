@@ -252,6 +252,30 @@ class TestFontesNovas2(unittest.TestCase):
         (e,) = folhetos_df.primor(NavFalso(json=midia), hoje=date(2026, 11, 8))
         self.assertEqual((e.mercado, e.publicado, len(e.imagens)), ("Supermercado Primor", "2026-11-07", 1))
 
+    def test_bigbox_por_edicao(self):
+        from datetime import date
+
+        u = "https://institucional.bigbox.com.br/wp-content/uploads/2026/11/"
+        midia = [{"date": "2026-11-26T10:00:00", "source_url": u + "bigbox-black-1084-pagina-2-scaled.webp"},
+                 {"date": "2026-11-26T10:00:00", "source_url": u + "bigbox-black-1084-pagina-1-scaled.webp"},
+                 {"date": "2026-11-25T10:00:00", "source_url": u + "bigbox-acougue-1083-2026-11-25-pagina-1-scaled.webp"},
+                 {"date": "2026-11-27T10:00:00", "source_url": u + "bigbox-banner-fim-de-semana-black-2026-11-27.webp"},
+                 {"date": "2026-10-01T10:00:00", "source_url": u + "bigbox-mensal-1000-pagina-1.webp"}]
+        acougue, black = folhetos_df.bigbox(NavFalso(json=midia), hoje=date(2026, 11, 29))
+        self.assertEqual((acougue.mercado, acougue.publicado, len(acougue.imagens)), ("Supermercado Big Box", "2026-11-25", 1))
+        self.assertEqual([i.rsplit("/", 1)[1] for i in black.imagens],
+                         ["bigbox-black-1084-pagina-1-scaled.webp", "bigbox-black-1084-pagina-2-scaled.webp"])
+
+    def test_superveneza_ultimos_dias(self):
+        from datetime import date
+
+        u = "https://supervenezadf.com.br/wp-content/uploads/2026/11/"
+        midia = [{"date": "2026-11-26T12:39:00", "source_url": u + "WhatsApp-Image-2026-11-26-at-12.39.03.jpeg"},
+                 {"date": "2026-11-26T12:39:00", "source_url": u + "LOJA-CRUZEIRO-2.jpg"},
+                 {"date": "2026-11-14T12:08:00", "source_url": u + "WhatsApp-Image-2026-11-13-at-12.08.25.jpeg"}]
+        (e,) = folhetos_df.superveneza(NavFalso(json=midia), hoje=date(2026, 11, 28))
+        self.assertEqual((e.mercado, e.publicado, len(e.imagens)), ("Supermercado Super Veneza", "2026-11-26", 1))
+
 
 class TestFiltrosDePreco(unittest.TestCase):
     def test_frase_de_preco_unitario(self):
