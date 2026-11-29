@@ -541,6 +541,13 @@ def _mesmo_produto(a: tuple, b: tuple) -> bool:
 FATOR_ENTRE_ENCARTES = 2.5
 
 
+def _chave_mercado(nome: str) -> str:
+    """"Dona" (site do mercado) e "Supermercado Dona" (encartesdf) são o mesmo mercado na comparação."""
+    import unicodedata
+    s = unicodedata.normalize("NFKD", nome).encode("ascii", "ignore").decode().lower().strip()
+    return re.sub(r"^(?:supermercados?|mercado)\s+", "", s)
+
+
 def comparar_mercados(encartes: list[EncarteLido]) -> list[dict]:
     """Agrupa o mesmo produto anunciado em encartes de mercados diferentes e põe os preços lado a lado.
     Fica só o que aparece em 2 ou mais mercados; de cada mercado, o menor preço. Mais diferença primeiro. Mercado em que
@@ -557,9 +564,10 @@ def comparar_mercados(encartes: list[EncarteLido]) -> list[dict]:
                 g = {"chave": chave, "ofertas": {}, "eans": set()}
                 grupos.append(g)
             g["eans"].update(t.eans)
-            atual = g["ofertas"].get(e.mercado)
+            km = _chave_mercado(e.mercado)
+            atual = g["ofertas"].get(km)
             if atual is None or t.preco < atual["p"]:
-                g["ofertas"][e.mercado] = {"mercado": e.mercado, "p": t.preco, "t": t.texto, "validade_fim": e.validade_fim,
+                g["ofertas"][km] = {"mercado": max(e.mercado, (atual or {}).get("mercado", ""), key=len), "p": t.preco, "t": t.texto, "validade_fim": e.validade_fim,
                                            "link": e.pdf or e.post, "pdf": bool(e.pdf)}
     # nome lido sem preço (preço estilizado): entra como "também anunciado aqui", só em produto que já tem preço lido
     for e in encartes:
@@ -568,8 +576,8 @@ def comparar_mercados(encartes: list[EncarteLido]) -> list[dict]:
             g = next((g for g in grupos if _mesmo_produto(g["chave"], chave)), None)
             if g is not None:
                 g["eans"].update(e.nomes_eans.get(nome, []))
-            if g is not None and e.mercado not in g["ofertas"]:
-                g["ofertas"][e.mercado] = {"mercado": e.mercado, "p": None, "t": nome, "validade_fim": e.validade_fim,
+            if g is not None and _chave_mercado(e.mercado) not in g["ofertas"]:
+                g["ofertas"][_chave_mercado(e.mercado)] = {"mercado": e.mercado, "p": None, "t": nome, "validade_fim": e.validade_fim,
                                            "link": e.pdf or e.post, "pdf": bool(e.pdf)}
     saida = []
     for g in grupos:

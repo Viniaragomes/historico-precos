@@ -112,6 +112,16 @@ class TestComparar(unittest.TestCase):
         self.assertEqual([(o["mercado"], o["p"]) for o in c["ofertas"]], [("Dia a Dia", 14.98), ("Dona", None)])
         self.assertEqual(c["diferenca"], 0)
 
+    def test_mesmo_mercado_com_nomes_diferentes_aparece_uma_vez(self):
+        T, E = encartes_ocr.Trecho, encartes_ocr.EncarteLido
+        a = E("Dona", "https://a", "2026-10-20", None, [], trechos=[T("Filé de Tilápia Copacol 800g", 45.99)])
+        b = E("Supermercado Dona", "https://b", "2026-10-20", None, [], trechos=[T("Filé de Tilápia Copacol 800g", 44.99)])
+        c = E("Supermercado Big Box", "https://c", "2026-10-20", None, [], trechos=[T("Filé de Tilápia Copacol 800g", 29.98)])
+        (g,) = encartes_ocr.comparar_mercados([a, b, c])
+        self.assertEqual([(o["mercado"], o["p"]) for o in g["ofertas"]],
+                         [("Supermercado Big Box", 29.98), ("Supermercado Dona", 44.99)])
+        self.assertIsNone(next(iter(encartes_ocr.comparar_mercados([a, b])), None))  # um mercado só: não é comparação
+
 
 @unittest.skipUnless(shutil.which("tesseract"), "sem tesseract")
 class TestPrecoEstilizado(unittest.TestCase):
