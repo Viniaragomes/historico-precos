@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from historico_precos.fontes import pagina_produto  # noqa: E402
 from historico_precos.rede import Navegador  # noqa: E402
 
-NOVAS = {"Super Adega"}
+NOVAS = {"Big Box 408 Norte", "Big Box 410/411 Sul", "Big Box 413 Sul", "Super Veneza Guará I"}
 nav = Navegador(intervalo=1.5)
 for loja in json.load(open(Path(__file__).resolve().parent.parent / "lojas.json"))["lojas"]:
     if loja["nome"] not in NOVAS:
@@ -18,7 +18,7 @@ for loja in json.load(open(Path(__file__).resolve().parent.parent / "lojas.json"
         print("sitemap .gz:", loja["sitemap"], "permitido:", nav.permitido(loja["sitemap"]), "bytes:", len(bruto or b""), (bruto or b"")[:20])
     urls = pagina_produto.urls_do_sitemap(nav, loja["sitemap"], loja.get("padrao_produto", "/p/"))
     print(f"\n== {loja['nome']}: {len(urls)} páginas de produto no sitemap")
-    for u in urls[:: max(len(urls) // 12, 1)][:12]:
+    for u in urls[len(urls) // 3: len(urls) // 3 + 2]:
         try:
             html = nav.get_texto(u)
             print("  ", u[:90], "→", pagina_produto._dados_pagina(html, u, bool(loja.get('conferir_endereco'))) if html else "sem resposta")

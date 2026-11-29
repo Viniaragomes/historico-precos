@@ -259,6 +259,50 @@
       "ativa": false,
       "verificacao": "Em 28/11/2026: loja online da Super Adega (Santa Therezinha Atacadista), Ceilândia-DF; bebidas. Nuvemshop, robots.txt permite, sitemap com cerca de 5.300 produtos. DESLIGADA: a página aberta pelo endereço do sitemap mostra outro produto (Hennessy XO abre Hennessy VS, Château Pétrus abre outro vinho), então o preço lido não é confiável.",
       "conferir_endereco": true
+    },
+    {
+      "nome": "Big Box 408 Norte",
+      "dominio": "408norte.bigboxdelivery.com.br",
+      "cidade": "Brasília",
+      "tipo": "sitemap",
+      "vinculo": "nome",
+      "sitemap": "https://408norte.bigboxdelivery.com.br/sitemap.xml",
+      "padrao_produto": "/p/",
+      "ativa": true,
+      "verificacao": "Em 29/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede."
+    },
+    {
+      "nome": "Big Box 410/411 Sul",
+      "dominio": "410sul.bigboxdelivery.com.br",
+      "cidade": "Brasília",
+      "tipo": "sitemap",
+      "vinculo": "nome",
+      "sitemap": "https://410sul.bigboxdelivery.com.br/sitemap.xml",
+      "padrao_produto": "/p/",
+      "ativa": true,
+      "verificacao": "Em 29/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede."
+    },
+    {
+      "nome": "Big Box 413 Sul",
+      "dominio": "413sul.bigboxdelivery.com.br",
+      "cidade": "Brasília",
+      "tipo": "sitemap",
+      "vinculo": "nome",
+      "sitemap": "https://413sul.bigboxdelivery.com.br/sitemap.xml",
+      "padrao_produto": "/p/",
+      "ativa": true,
+      "verificacao": "Em 29/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede."
+    },
+    {
+      "nome": "Super Veneza Guará I",
+      "dominio": "guara1.appsuperveneza.com",
+      "cidade": "Brasília",
+      "tipo": "sitemap",
+      "vinculo": "nome",
+      "sitemap": "https://guara1.appsuperveneza.com/sitemap.xml",
+      "padrao_produto": "/p/",
+      "ativa": true,
+      "verificacao": "Em 29/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede."
     }
   ]
 }

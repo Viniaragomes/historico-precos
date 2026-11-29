@@ -114,7 +114,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        grupo: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+        grupo: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -126,13 +126,13 @@ jobs:
       - name: Recuperar o banco do ramo "dados"
         run: python -m historico_precos banco recuperar
 
-      - name: Lojas sem código de barras no site, vínculo pelo nome (parte ${{ matrix.grupo }} de 9)
+      - name: Lojas sem código de barras no site, vínculo pelo nome (parte ${{ matrix.grupo }} de 10)
         continue-on-error: true
         timeout-minutes: 130
         run: |
           git fetch -q origin dados || true
           git show origin/dados:dicionario.db.gz > dicionario.db.gz 2>/dev/null || rm -f dicionario.db.gz
-          python -m historico_precos catalogo-nome --grupo ${{ matrix.grupo }} --grupos 9 --minutos 40
+          python -m historico_precos catalogo-nome --grupo ${{ matrix.grupo }} --grupos 10 --minutos 40
 
       - uses: actions/upload-artifact@v4
         if: always()
@@ -204,9 +204,9 @@ jobs:
             echo "A parte base não terminou (ou veio com defeito): parte do banco do ramo dados."
             python -m historico_precos banco recuperar
           fi
-          for g in 0 1 2 3 4 5 6 7 8; do
+          for g in 0 1 2 3 4 5 6 7 8 9; do
             if [ -s "partes/banco-lojas-$g/precos.db" ]; then
-              python -m historico_precos banco juntar --de "partes/banco-lojas-$g/precos.db" --grupo "$g" --grupos 9 \
+              python -m historico_precos banco juntar --de "partes/banco-lojas-$g/precos.db" --grupo "$g" --grupos 10 \
                 || echo "Parte $g das lojas não entrou: fica a leitura anterior dessas lojas."
             else
               echo "Parte $g das lojas não terminou: fica a leitura anterior dessas lojas."
