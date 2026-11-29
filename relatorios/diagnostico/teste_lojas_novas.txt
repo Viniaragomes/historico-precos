@@ -1,16 +1,4 @@
 
-== Big Box 408 Norte: 13650 páginas de produto no sitemap
-   https://408norte.bigboxdelivery.com.br/p/File-De-Peito-de-Frango-Resfriado-Copacol-Bandeja → {'nome': 'Filé de Peito de Frango Resfriado Copacol Bandeja - 600g', 'marca': 'Copacol', 'gtin': '', 'preco': 19.99, 'sem_estoque': False}
-   https://408norte.bigboxdelivery.com.br/p/File-De-Tilapia-Empanado-Com-Coco-Copacol-400G → {'nome': 'Filé de Tilápia Empanado com Coco Copacol 400g', 'marca': 'Copacol', 'gtin': '', 'preco': 32.39, 'sem_estoque': True}
-
-== Big Box 410/411 Sul: 13691 páginas de produto no sitemap
-   https://410sul.bigboxdelivery.com.br/p/creme-dental-whitening-sorriso-dentes-brancos-caixa → {'nome': 'Creme Dental Whitening Sorriso Dentes Brancos Caixa 180g Tamanho Família', 'marca': 'Sorriso', 'gtin': '', 'preco': 9.39, 'sem_estoque': True}
-   https://410sul.bigboxdelivery.com.br/p/creme-dental-xtra-fresh-colgate-tripla-acao-caixa-7 → {'nome': 'Creme Dental Colgate Tripla Ação Xtra Fresh 70g', 'marca': 'Colgate', 'gtin': '', 'preco': 9.49, 'sem_estoque': True}
-
-== Big Box 413 Sul: 13656 páginas de produto no sitemap
-   https://413sul.bigboxdelivery.com.br/p/File-De-Tilapia-Empanado-Copacol-Tradicional-400G → {'nome': 'Filé de Tilápia Empanada para Air Fryer Copacol - 400g', 'marca': 'Copacol', 'gtin': '', 'preco': 33.99, 'sem_estoque': True}
-   https://413sul.bigboxdelivery.com.br/p/File-Mignon-Peca-A-Vacuo-Kg → {'nome': 'Filé Mignon peça a vácuo', 'marca': None, 'gtin': '', 'preco': 89.98, 'sem_estoque': False}
-
-== Super Veneza Guará I: 21361 páginas de produto no sitemap
-   https://guara1.appsuperveneza.com/p/Enxaguante-Bucal-Colgate-250Ml-Natural-Extracts-Citrus → {'nome': 'Enxaguante Bucal Zero Álcool Citrus Colgate Natural Extracts Frasco 250ml', 'marca': 'Colgate', 'gtin': '', 'preco': 18.99, 'sem_estoque': True}
-   https://guara1.appsuperveneza.com/p/Enxaguante-Bucal-Colgate-500Ml-Luminous-White-Carvao → {'nome': 'Enxaguante Bucal Carvão Zero Álcool Colgate Luminous White Frasco 500ml', 'marca': 'Colgate', 'gtin': '', 'preco': 37.49, 'sem_estoque': False}
+== Super Veneza Cruzeiro 1101: 21509 páginas de produto no sitemap
+   https://cruzeiro1101.appsuperveneza.com/p/Enxaguante-Bucal-Zero-Alcool-Fresh-Mint-Colgate- → {'nome': 'Enxaguante Bucal Anticárie Zero Álcool Fresh Mint Colgate Plax Frasco 250ml', 'marca': 'Colgate', 'gtin': '', 'preco': 18.49, 'sem_estoque': False}
+   https://cruzeiro1101.appsuperveneza.com/p/Enxaguante-Bucal-Zero-Alcool-Ice-Colgate-Plax-Fr → {'nome': 'Enxaguante Bucal Zero Álcool Ice Colgate Plax Frasco 250ml', 'marca': 'Colgate', 'gtin': '', 'preco': 15.49, 'sem_estoque': True}
