@@ -1,0 +1,93 @@
+
+######## https://supervenezadf.com.br
+páginas de ofertas: ['https://supervenezadf.com.br/ofertas-cruzeiro-ii/', 'https://supervenezadf.com.br/ofertas-cruzeiro/', 'https://supervenezadf.com.br/ofertas-guara-i/', 'https://supervenezadf.com.br/ofertas-guara-ii/', 'https://supervenezadf.com.br/ofertas-loja-02-guara-ii/', 'https://supervenezadf.com.br/ofertas-psul/', 'https://supervenezadf.com.br/ofertas-qnl/', 'https://wa.me/5561998079996?text=Eu+quero+ofertas', 'https://wa.me/5561998471352?text=Eu+quero+ofertas']
+  https://supervenezadf.com.br/ofertas-cruzeiro-ii/: HTTP 200, 14 imagens/PDF
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678-1115x2048.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678-558x1024.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678-768x1410.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678-836x1536.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/08/app-1024x968.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/08/app-1536x1453.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/08/app-2048x1937.png
+  https://supervenezadf.com.br/ofertas-cruzeiro/: HTTP 200, 14 imagens/PDF
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678-1115x2048.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678-558x1024.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678-768x1410.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678-836x1536.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/08/LOJA-CRUZEIRO-2-1024x550.jpg
+      https://supervenezadf.com.br/wp-content/uploads/2023/08/LOJA-CRUZEIRO-2-1536x826.jpg
+      https://supervenezadf.com.br/wp-content/uploads/2023/08/LOJA-CRUZEIRO-2.jpg
+  https://supervenezadf.com.br/ofertas-guara-i/: HTTP 200, 14 imagens/PDF
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678-1115x2048.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678-558x1024.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678-768x1410.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678-836x1536.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/08/app-1024x968.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/08/app-1536x1453.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/08/app-2048x1937.png
+  https://supervenezadf.com.br/ofertas-guara-ii/: HTTP 200, 14 imagens/PDF
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678-1115x2048.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678-558x1024.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678-768x1410.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678-836x1536.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/08/LOJA-GUARA-II-1024x550.jpg
+      https://supervenezadf.com.br/wp-content/uploads/2023/08/LOJA-GUARA-II-1536x826.jpg
+      https://supervenezadf.com.br/wp-content/uploads/2023/08/LOJA-GUARA-II.jpg
+  https://supervenezadf.com.br/ofertas-loja-02-guara-ii/: HTTP 200, 14 imagens/PDF
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678-1115x2048.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678-558x1024.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678-768x1410.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678-836x1536.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/08/app-1024x968.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/08/app-1536x1453.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/08/app-2048x1937.png
+  https://supervenezadf.com.br/ofertas-psul/: HTTP 200, 14 imagens/PDF
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678-1115x2048.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678-558x1024.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678-768x1410.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678-836x1536.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/08/app-1024x968.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/08/app-1536x1453.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/08/app-2048x1937.png
+  https://supervenezadf.com.br/ofertas-qnl/: HTTP 200, 14 imagens/PDF
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678-1115x2048.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678-558x1024.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678-768x1410.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678-836x1536.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/03/5996678.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/08/app-1024x968.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/08/app-1536x1453.png
+      https://supervenezadf.com.br/wp-content/uploads/2023/08/app-2048x1937.png
+  https://wa.me/5561998079996?text=Eu+quero+ofertas: HTTP 200, 1 imagens/PDF
+      https://static.whatsapp.net/rsrc.php/v4/yO/r/rukeqTVNJDY.png
+  https://wa.me/5561998471352?text=Eu+quero+ofertas: HTTP 200, 1 imagens/PDF
+      https://static.whatsapp.net/rsrc.php/v4/yO/r/rukeqTVNJDY.png
+mídia recente do WordPress: [('2026-11-26', 'WhatsApp-Image-2026-11-26-at-12.39.03.jpeg'), ('2026-11-26', 'WhatsApp-Image-2026-11-26-at-12.39.04.jpeg'), ('2026-11-14', 'WhatsApp-Image-2026-11-13-at-12.08.25.jpeg'), ('2026-11-14', 'WhatsApp-Image-2026-11-13-at-12.08.25-2.jpeg'), ('2026-10-19', 'WhatsApp-Image-2026-10-17-at-12.47.31-3.jpeg'), ('2026-10-19', 'WhatsApp-Image-2026-10-17-at-12.47.31-4.jpeg'), ('2026-10-16', 'VENEZA-FEED-LAGO-SUL-GANHADORES-SORTEIO-14-10-ANIVERSARIO-14-10-26-scaled.jpg'), ('2026-10-16', 'VENEZA-FEED-GUARA-II-QE-17-GANHADORES-SORTEIO-14-10-ANIVERSARIO-14-10-26-scaled.jpg'), ('2026-10-16', 'VENEZA-FEED-GUARA-II-QE-15-GANHADORES-SORTEIO-14-10-ANIVERSARIO-14-10-26-scaled.jpg'), ('2026-10-16', 'VENEZA-FEED-GUARA-I-GANHADORES-SORTEIO-14-10-ANIVERSARIO-14-10-26-scaled.jpg'), ('2026-10-16', 'VENEZA-FEED-CRUZEIRO-1101-GANHADORES-SORTEIO-14-10-ANIVERSARIO-14-10-26-scaled.jpg'), ('2026-10-16', 'VENEZA-FEED-CRUZEIRO-811-GANHADORES-SORTEIO-14-10-ANIVERSARIO-14-10-26-scaled.jpg'), ('2026-10-16', 'VENEZA-FEED-CEILANDIA-GANHADORES-SORTEIO-14-10-ANIVERSARIO-14-10-26-scaled.jpg'), ('2026-10-11', 'WhatsApp-Image-2026-10-09-at-13.59.54.jpeg'), ('2026-10-11', 'WhatsApp-Image-2026-10-09-at-13.59.54-2.jpeg'), ('2026-10-08', 'VENEZA-FEED-LAGO-SUL-PUBLICACAO-GANHADORES-08-10-26-scaled.jpg'), ('2026-10-08', 'VENEZA-FEED-GUARA-I-PUBLICACAO-GANHADORES-08-10-26-scaled.jpg'), ('2026-10-08', 'VENEZA-FEED-GUARA-II-QE-17-PUBLICACAO-GANHADORES-08-10-26-scaled.jpg'), ('2026-10-08', 'VENEZA-FEED-GUARA-II-QE-15-PUBLICACAO-GANHADORES-08-10-26-scaled.jpg'), ('2026-10-08', 'VENEZA-FEED-CRUZEIRO-1101-PUBLICACAO-GANHADORES-08-10-26-scaled.jpg'), ('2026-10-08', 'VENEZA-FEED-CRUZEIRO-811-PUBLICACAO-GANHADORES-08-10-26-scaled.jpg'), ('2026-10-08', 'VENEZA-FEED-CEILANDIA-PUBLICACAO-GANHADORES-08-10-26-scaled.jpg'), ('2026-10-08', 'VENEZA-STORIES-LAGO-SUL-PUBLICACAO-GANHADORES-08-10-26-scaled.jpg'), ('2026-10-08', 'VENEZA-STORIES-GUARA-I-PUBLICACAO-GANHADORES-08-10-26-scaled.jpg'), ('2026-10-08', 'VENEZA-STORIES-GUARA-II-QE-17-PUBLICACAO-GANHADORES-08-10-26-scaled.jpg'), ('2026-10-08', 'VENEZA-STORIES-GUARA-II-QE-15-PUBLICACAO-GANHADORES-08-10-26-scaled.jpg'), ('2026-10-08', 'VENEZA-STORIES-CRUZEIRO-1101-PUBLICACAO-GANHADORES-08-10-26-scaled.jpg'), ('2026-10-08', 'VENEZA-STORIES-CRUZEIRO-811-PUBLICACAO-GANHADORES-08-10-26-scaled.jpg'), ('2026-10-08', 'VENEZA-STORIES-CEILANDIA-PUBLICACAO-GANHADORES-08-10-26-scaled.jpg'), ('2026-10-07', 'WhatsApp-Image-2026-10-01-at-11.10.30.jpeg')]
+
+######## https://institucional.bigbox.com.br
+páginas de ofertas: ['/ofertas', 'https://institucional.bigbox.com.br/ofertas/']
+  https://institucional.bigbox.com.br/ofertas: HTTP 200, 18 imagens/PDF
+      https://institucional.bigbox.com.br/wp-content/uploads/2026/02/image_1-1024x228.png
+      https://institucional.bigbox.com.br/wp-content/uploads/2026/02/image_1.png
+      https://institucional.bigbox.com.br/wp-content/uploads/2026/03/big-box-supermercados-brasilia-1.webp
+      https://institucional.bigbox.com.br/wp-content/uploads/2026/11/bigbox-acougue-1083-2026-11-25-pagina-1-575x1024.webp
+      https://institucional.bigbox.com.br/wp-content/uploads/2026/11/bigbox-acougue-1083-2026-11-25-pagina-1-768x1368.webp
+      https://institucional.bigbox.com.br/wp-content/uploads/2026/11/bigbox-acougue-1083-2026-11-25-pagina-1-862x1536.webp
+      https://institucional.bigbox.com.br/wp-content/uploads/2026/11/bigbox-acougue-1083-2026-11-25-pagina-1-scaled.webp
+      https://institucional.bigbox.com.br/wp-content/uploads/2026/11/bigbox-acougue-1083-2026-11-25-pagina-2-575x1024.webp
+  https://institucional.bigbox.com.br/ofertas/: HTTP 200, 18 imagens/PDF
+      https://institucional.bigbox.com.br/wp-content/uploads/2026/02/image_1-1024x228.png
+      https://institucional.bigbox.com.br/wp-content/uploads/2026/02/image_1.png
+      https://institucional.bigbox.com.br/wp-content/uploads/2026/03/big-box-supermercados-brasilia-1.webp
+      https://institucional.bigbox.com.br/wp-content/uploads/2026/11/bigbox-acougue-1083-2026-11-25-pagina-1-575x1024.webp
+      https://institucional.bigbox.com.br/wp-content/uploads/2026/11/bigbox-acougue-1083-2026-11-25-pagina-1-768x1368.webp
+      https://institucional.bigbox.com.br/wp-content/uploads/2026/11/bigbox-acougue-1083-2026-11-25-pagina-1-862x1536.webp
+      https://institucional.bigbox.com.br/wp-content/uploads/2026/11/bigbox-acougue-1083-2026-11-25-pagina-1-scaled.webp
+      https://institucional.bigbox.com.br/wp-content/uploads/2026/11/bigbox-acougue-1083-2026-11-25-pagina-2-575x1024.webp
+mídia recente do WordPress: [('2026-11-27', 'bigbox-banner-fim-de-semana-black-2026-11-27.webp'), ('2026-11-26', 'bigbox-black-1084-pagina-2-scaled.webp'), ('2026-11-26', 'bigbox-black-1084-pagina-1-scaled.webp'), ('2026-11-25', 'bigbox-acougue-1083-2026-11-25-pagina-2-scaled.webp'), ('2026-11-25', 'bigbox-acougue-1083-2026-11-25-pagina-1-scaled.webp'), ('2026-11-24', 'bigbox-qqv-2026-11-25-g3-08.webp'), ('2026-11-24', 'bigbox-qqv-2026-11-25-g3-07.webp'), ('2026-11-24', 'bigbox-qqv-2026-11-25-g3-06.webp'), ('2026-11-24', 'bigbox-qqv-2026-11-25-g3-05.webp'), ('2026-11-24', 'bigbox-qqv-2026-11-25-g3-04.webp'), ('2026-11-24', 'bigbox-qqv-2026-11-25-g3-03.webp'), ('2026-11-24', 'bigbox-qqv-2026-11-25-g3-02.webp'), ('2026-11-24', 'bigbox-qqv-2026-11-25-g3-01.webp'), ('2026-11-24', 'bigbox-qqv-2026-11-25-g2-05.webp'), ('2026-11-24', 'bigbox-qqv-2026-11-25-g2-04.webp'), ('2026-11-24', 'bigbox-qqv-2026-11-25-g2-03.webp'), ('2026-11-24', 'bigbox-qqv-2026-11-25-g2-02.webp'), ('2026-11-24', 'bigbox-qqv-2026-11-25-g2-01.webp'), ('2026-11-24', 'bigbox-qqv-2026-11-25-g1-09.webp'), ('2026-11-24', 'bigbox-qqv-2026-11-25-g1-08.webp'), ('2026-11-24', 'bigbox-qqv-2026-11-25-g1-07.webp'), ('2026-11-24', 'bigbox-qqv-2026-11-25-g1-06.webp'), ('2026-11-24', 'bigbox-qqv-2026-11-25-g1-05.webp'), ('2026-11-24', 'bigbox-qqv-2026-11-25-g1-04.webp'), ('2026-11-24', 'bigbox-qqv-2026-11-25-g1-03.webp'), ('2026-11-24', 'bigbox-qqv-2026-11-25-g1-02.png'), ('2026-11-24', 'bigbox-qqv-2026-11-25-g1-01.webp'), ('2026-11-18', 'bigbox-festival-do-biscoito-2026-11-18-pagina-2.jpeg'), ('2026-11-18', 'bigbox-festival-do-biscoito-2026-11-18-pagina-1.jpeg'), ('2026-11-18', 'bigbox-rede-1068-2026-11-18-pagina-2.jpeg')]
