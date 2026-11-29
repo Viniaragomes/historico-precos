@@ -3,7 +3,7 @@ import { calcular, categoria, categoriaGeral, categoriaPorNcm } from "./impostos
 import { confiancaPreco, nivelPorPontos, precoSugerido, utilidade, chavePreco, chaveCausa, PONTOS, NIVEIS as NIVEIS_COMUNIDADE } from "./confianca.js";
 import { criarComunidade, consentimento, ErroComunidade, TIPOS_REPORTE } from "./comunidade.js";
 
-const VERSAO_APP = "v32"; // igual à VERSAO do sw.js
+const VERSAO_APP = "v33"; // igual à VERSAO do sw.js
 
 const conteudo = document.getElementById("conteudo");
 const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
@@ -1143,8 +1143,8 @@ function referenciaCompra(p, dic) {
 
 // ---------- preços informados pela comunidade (cobre mercados sem site) ----------
 
-const MERCADOS_DF = ["Atacadão", "Atacadão Dia a Dia", "Assaí", "Big Box", "Carrefour", "Comper", "Dona", "Fort Atacadista",
-  "Oba Hortifruti", "Pague Pouco", "Pão de Açúcar", "Super Adega", "Superbom", "Supermercado Tatico", "Ultrabox", "Veneza"];
+const MERCADOS_DF = ["Atacadão", "Atacadão Dia a Dia", "Assaí", "Bellavia", "Big Box", "Carrefour", "Comper", "Costa Atacadão", "Dona", "Fort Atacadista",
+  "Oba Hortifruti", "Pague Pouco", "Pão de Açúcar", "Primor", "Super Adega", "Superbom", "Supermercado Tatico", "Ultrabox", "Veneza"];
 
 // código desconhecido: pede a inclusão (uma vez por aparelho e por dia); a coleta diária procura em todas as fontes
 // busca na hora (só com a comunidade online): consulta as lojas no momento do escaneamento
