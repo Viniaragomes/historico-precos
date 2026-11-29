@@ -6,6 +6,7 @@ coleta real confirmar), **aberto** (não depende só do código).
 
 | Data | Problema | Causa | Correção | Como foi conferido | Situação |
 |---|---|---|---|---|---|
+| 29/11 | Publicação do app v34 cancelada | a publicação rápida (ao mudar o app) relia todos os encartes (~23 min) e passava do limite de 20 min | ela mantém os encartes já publicados pela coleta do dia e só lê de novo se não houver nenhum; limite de 40 min | publicação seguinte | no código |
 | 29/11 | Produto **esgotado podia ganhar preço** no app | ao ler a página, o preço é guardado mesmo sem estoque; a leitura normal o descarta, mas `revincular` (refaz vínculos sem abrir o site) o usava | a tabela das páginas guarda o estoque da última leitura (coluna `estoque`); `revincular` ignora página esgotada | teste `TestEsgotado` | no código (vale a partir da coleta de 30/11). Preços antigos vindos desse caminho não têm como ser achados: o estoque não era guardado. A janela de `revincular` é de 30 dias, então o efeito some sozinho até o fim de dezembro |
 | 29/11 | Banco do ramo `dados` sem as colunas novas quebraria a junção das partes | `juntar` copia as colunas da parte para o banco de destino | `juntar` acrescenta no destino a coluna que só a parte tem | teste `test_parte_com_coluna_nova_entra_em_banco_antigo` | no código |
 | 29/11 | Grupo de lojas com 3 lojas (21 lojas em 10 grupos) encostava no limite do passo (3 × 40 = 120 de 130 min) | loja nova sem ajuste de tempo | limite de 100 min por grupo (`--minutos-total 100`) | — | no código |

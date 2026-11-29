@@ -21,7 +21,7 @@ concurrency:
 jobs:
   montar:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -49,6 +49,12 @@ jobs:
           # se a leitura de hoje falhar, o app fica com os encartes já publicados (em vez de ficar sem nenhum)
           mkdir -p site/dados
           curl -sf https://viniaragomes.github.io/historico-precos/dados/encartes.json -o site/dados/encartes.json || true
+          # a coleta diária já lê os encartes; esta publicação rápida só os lê de novo se não houver nenhum publicado
+          # (a leitura leva ~23 min e estourava o tempo desta publicação: v34 cancelado em 29/11)
+          if [ -s site/dados/encartes.json ]; then
+            echo "Encartes já publicados pela coleta do dia: mantidos."
+            exit 0
+          fi
           sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-por poppler-utils > /dev/null
           pip install -q pillow
           git fetch -q origin dados || true
