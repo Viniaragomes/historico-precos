@@ -13,7 +13,7 @@ sem burlar bloqueio). Detalhes: `reports/Fontes de preços do DF.md` e `research
 | Carrefour | sitemap + JSON-LD | sim |
 | Big Box 402/403 Norte ("Big Box"), Lago Sul QI 23, 105 Sudoeste, Lago Sul QI 11, **Lago Norte, Águas Claras, 408 Norte, 410/411 Sul, 413 Sul** | Instabuy, um site por loja | não: vínculo pelo nome |
 | Fort Atacadista | osuper, sitemap + JSON-LD. **Recusa o robô (HTTP 403) desde 14/11/2026** | não: vínculo pelo nome |
-| Super Veneza Guará II, Cruzeiro 811, **Taguatinga Norte, Ceilândia, Guará I** | Instabuy | não: vínculo pelo nome |
+| Super Veneza Guará II, Cruzeiro 811, **Taguatinga Norte, Ceilândia, Guará I, Cruzeiro 1101** | Instabuy | não: vínculo pelo nome |
 | Bellavia Jardim Botânico, **Noroeste, Asa Norte, Águas Claras, Sudoeste** | Instabuy | não: vínculo pelo nome |
 
 Em negrito, as lojas achadas no mapeamento de 28 e 29/11/2026 (`ferramentas/diagnostico_mapear_lojas_df*.py`).
@@ -37,8 +37,8 @@ Na data, eram cerca de 15 mil páginas das lojas novas nessa situação.
 | Supercei, Tatico | certificado de segurança inválido / erro de conexão segura |
 | Extra, Pão de Açúcar | preço só carregado por JavaScript, sem sitemap |
 | Comper | robots.txt recusa (HTTP 403) |
-| Big Box: outras 15 lojas (são 24 no DF) | o endereço de cada loja não segue um padrão; 888 palpites por quadra acharam 9 de 24 |
-| Super Veneza Cruzeiro II, PSUL, QNL, loja 02 do Guará II | têm página de ofertas no site da rede, mas o site da loja na Instabuy não foi achado (PSUL e QNL podem ser as lojas de Ceilândia e Taguatinga Norte) |
+| Big Box: outras 15 lojas (são 24 no DF) | o endereço de cada loja não segue um padrão; 888 palpites por quadra acharam 9 de 24. Os registros públicos de certificados (Cert Spotter, 29/11) mostram só as 8 já lidas: as outras devem estar sob certificado curinga. A lista de lojas da API interna da plataforma não foi usada (parâmetros não documentados) |
+| Super Veneza PSUL, QNL, loja 02 do Guará II (a Cruzeiro II deve ser a Cruzeiro 1101, ligada em 29/11) | têm página de ofertas no site da rede, mas o site da loja na Instabuy não foi achado (PSUL e QNL podem ser as lojas de Ceilândia e Taguatinga Norte) |
 
 ## 2. Encarte lido no site do próprio mercado
 
