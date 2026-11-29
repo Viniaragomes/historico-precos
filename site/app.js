@@ -3,7 +3,7 @@ import { calcular, categoria, categoriaGeral, categoriaPorNcm } from "./impostos
 import { confiancaPreco, nivelPorPontos, precoSugerido, utilidade, chavePreco, chaveCausa, PONTOS, NIVEIS as NIVEIS_COMUNIDADE } from "./confianca.js";
 import { criarComunidade, consentimento, ErroComunidade, TIPOS_REPORTE } from "./comunidade.js";
 
-const VERSAO_APP = "v34"; // igual à VERSAO do sw.js
+const VERSAO_APP = "v35"; // igual à VERSAO do sw.js
 
 const conteudo = document.getElementById("conteudo");
 const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
@@ -477,8 +477,8 @@ async function telaInicio() {
         el("span", { class: "acoes-hero" },
           el("a", { class: "botao-redondo", href: "#/perfil", "aria-label": "Seu perfil e pontos" }, icone("usuario")),
           el("a", { class: "botao-redondo", href: "#/sobre", "aria-label": "Sobre e privacidade" }, icone("info")))),
-      el("h1", {}, "Quanto custa de verdade?"),
-      el("p", {}, "Escaneie um produto e veja onde está mais barato, quanto ele já custou e por que mudou."),
+      el("h1", { class: "titulo-inicio" }, "Compare preços no DF"),
+      el("p", {}, "Escaneie o código de barras e veja onde está mais barato."),
       el("button", { class: "botao-escanear-grande", type: "button", onclick: abrirLeitor }, icone("escanear"), "Escanear produto")),
     el("div", { class: "folha" },
       el("div", { class: "entrar" }, formBusca),
@@ -491,17 +491,12 @@ async function telaInicio() {
             el("span", { class: "valor" }, r.preco != null ? brl.format(r.preco) : "—"),
             el("span", { class: "loja" }, r.loja ? `em ${r.loja}` : "sem preço recente")))),
       ] : null,
+      produtos.length ? [
+        el("div", { class: "titulo-secao entrar entrar-2" }, el("h2", {}, "Mais comparados no DF"), el("a", { href: "#/produtos" }, "Ver todos")),
+        el("section", { class: "cartao entrar entrar-2" }, listaProdutos(maisComparados(produtos).slice(0, 5))),
+      ] : null,
       secaoEncartes(),
       secaoAtacado(),
-      el("div", { class: "titulo-secao entrar entrar-3" }, el("h2", {}, "Como funciona")),
-      el("section", { class: "cartao passos entrar entrar-3" },
-        passo("fonte", "Preço com fonte", "Cada preço tem o link de onde veio."),
-        passo("grafico", "Histórico real", "Veja quanto o produto já custou em cada loja."),
-        passo("escudo", "Causa com prova", "Separamos o que é fato comprovado do que é só suposição.")),
-      produtos.length ? [
-        el("div", { class: "titulo-secao entrar entrar-4" }, el("h2", {}, "Produtos acompanhados"), el("a", { href: "#/produtos" }, "Ver todos")),
-        el("section", { class: "cartao entrar entrar-4" }, listaProdutos(produtos.slice(0, 5))),
-      ] : null,
       el("p", { class: "rodape-nota" }, "Preços coletados de fontes públicas. A câmera funciona só no seu aparelho.", el("br"), `Versão ${VERSAO_APP}`)));
 }
 
@@ -521,10 +516,9 @@ function secaoAtacado() {
     const ordem = [...series].sort((a, b) => Math.abs(b.variacao_pct ?? 0) - Math.abs(a.variacao_pct ?? 0));
     const ultimo = series.map((x) => x.ultimo.data).sort().pop();
     secao.hidden = false;
-    secao.replaceChildren(
-      el("div", { class: "titulo-secao entrar entrar-3" }, el("h2", {}, "Atacado de hortifrúti no DF")),
-      el("section", { class: "cartao entrar entrar-3" },
-        el("p", { class: "sub" }, `Preço mais comum na CEASA-DF no boletim de ${dataBR(ultimo)}. As maiores mudanças desde o boletim anterior primeiro.`),
+    secao.replaceChildren(dobra("Atacado de hortifrúti (CEASA-DF)", `Boletim de ${dataBR(ultimo)} · ${series.length} produtos`,
+      el("section", { class: "cartao" },
+        el("p", { class: "sub" }, "Preço mais comum na CEASA-DF. As maiores mudanças desde o boletim anterior primeiro."),
         el("ul", { class: "lista lista-atacado" }, ordem.slice(0, 6).map(linha)),
         ordem.length > 6 ? el("details", { class: "expansivel" },
           el("summary", {}, `Ver os ${ordem.length} produtos`, icone("seta")),
@@ -532,7 +526,7 @@ function secaoAtacado() {
         el("p", { class: "minusculo", style: "margin:10px 0 0" },
           "Atacado não é o preço da feira ou do mercado, mas costuma andar antes dele. Fonte: ",
           el("a", { href: d.evidencia, target: "_blank", rel: "noopener" }, "CEASA-DF"), "."),
-        comparativoConab));
+        comparativoConab)));
   }).catch(() => {});
   const comparativoConab = el("div", { hidden: true });
   carregarJSON("dados/conab.json").then((c) => {
@@ -684,11 +678,10 @@ function secaoEncartes() {
     campo.addEventListener("input", procurar);
     const porMercado = [...d.encartes].sort((a, b) => a.mercado.localeCompare(b.mercado, "pt-BR"));
     secao.hidden = false;
-    secao.replaceChildren(
-      el("div", { class: "titulo-secao entrar entrar-3" }, el("h2", {}, "Encartes do dia")),
-      el("section", { class: "cartao entrar entrar-3" },
-        el("p", { class: "sub" }, `${d.encartes.length} ${d.encartes.length === 1 ? "encarte vigente" : "encartes vigentes"} de mercados do DF, `,
-          "dos sites dos próprios mercados e do encartesdf.com.br. Procure um produto:"),
+    secao.replaceChildren(dobra("Encartes de hoje",
+      `${d.encartes.length} ${d.encartes.length === 1 ? "folheto" : "folhetos"} de ${new Set(d.encartes.map((e) => e.mercado)).size} mercados · procure uma oferta`,
+      el("section", { class: "cartao" },
+        el("p", { class: "sub" }, "Dos sites dos próprios mercados e do encartesdf.com.br. Procure um produto:"),
         campo, resultado,
         blocoComparacoes(d),
         el("details", { class: "expansivel" },
@@ -700,7 +693,7 @@ function secaoEncartes() {
                 e.trechos?.length ? ` · ${e.trechos.length} preços lidos` : "",
                 e.nomes?.length ? ` · ${e.nomes.length} produtos sem preço lido` : "")),
             el("a", { href: e.pdf || e.post, target: "_blank", rel: "noopener" }, "abrir"), el("span", {}))))),
-        el("p", { class: "minusculo", style: "margin:10px 0 0" }, AVISO_ENCARTE, " Cada linha tem o link do encarte de onde veio.")));
+        el("p", { class: "minusculo", style: "margin:10px 0 0" }, AVISO_ENCARTE, " Cada linha tem o link do encarte de onde veio."))));
   });
   return secao;
 }
@@ -732,13 +725,19 @@ function passo(nomeIcone, titulo, texto) {
     el("div", {}, el("strong", {}, titulo), el("span", {}, texto)));
 }
 
+// produtos com preço em mais lojas primeiro (são os que dá para comparar); empate: o mais barato
+function maisComparados(produtos) {
+  return [...produtos].filter((p) => p.menor_preco != null)
+    .sort((a, b) => (b.lojas || 0) - (a.lojas || 0) || (a.nome || "").localeCompare(b.nome || "", "pt-BR"));
+}
+
 function listaProdutos(itens) {
   return el("ul", { class: "lista" }, itens.map((p) => el("li", {},
     el("a", { class: "item-produto", href: `#/p/${p.ean}` },
       el("span", { class: "avatar", "aria-hidden": "true" }, inicial(p.nome)),
       el("span", { class: "meio" },
         el("span", { class: "nome", style: "display:block" }, p.nome || p.ean),
-        el("span", { class: "detalhe" }, p.loja ? `${p.loja}${p.lojas > 1 ? ` e mais ${p.lojas - 1}` : ""}` : "sem preço recente")),
+        el("span", { class: "detalhe" }, p.loja ? (p.lojas > 1 ? `em ${p.lojas} lojas` : p.loja) : "sem preço recente")),
       el("span", { class: "valor" }, p.menor_preco != null ? brl.format(p.menor_preco) : "—"),
       icone("seta")))));
 }
@@ -749,15 +748,23 @@ async function telaProdutos(consulta = "") {
   const { produtos, atualizado_em } = await indice();
   const lista = el("div");
   const busca = el("input", { type: "search", placeholder: "Buscar produto ou código", "aria-label": "Buscar produto", value: consulta });
+  // desenhar os 9 mil de uma vez travava o celular: 40 por vez, os mais comparados primeiro
+  const POR_VEZ = 40;
+  const ordenados = [...maisComparados(produtos), ...produtos.filter((p) => p.menor_preco == null)];
+  let mostrar = POR_VEZ;
   const desenhar = () => {
     const f = normalizar(busca.value);
-    const itens = produtos.filter((p) => !f || p.ean.includes(f) || normalizar(p.nome).includes(f));
+    const itens = ordenados.filter((p) => !f || p.ean.includes(f) || normalizar(p.nome).includes(f));
     lista.replaceChildren(itens.length
-      ? el("section", { class: "cartao" }, listaProdutos(itens))
+      ? el("section", { class: "cartao" },
+          el("p", { class: "sub" }, f ? `${itens.length} ${itens.length === 1 ? "produto encontrado" : "produtos encontrados"}` : "Os com preço em mais lojas primeiro."),
+          listaProdutos(itens.slice(0, mostrar)),
+          itens.length > mostrar ? el("button", { class: "botao-secundario-neutro", type: "button", style: "margin-top:12px",
+            onclick: () => { mostrar += POR_VEZ * 2; desenhar(); } }, `Mostrar mais (${itens.length - mostrar} restantes)`) : null)
       : el("section", { class: "cartao" }, el("p", { class: "sub", style: "margin:0" },
           produtos.length ? "Nenhum produto com esse nome por aqui ainda." : "Os produtos aparecem aqui depois da primeira coleta.")));
   };
-  busca.addEventListener("input", desenhar);
+  busca.addEventListener("input", () => { mostrar = POR_VEZ; desenhar(); });
   conteudo.replaceChildren(
     el("header", { class: "hero" },
       el("div", { class: "hero-barra" }, el("span", { class: "marca-logo" }, el("img", { src: "icone.svg", alt: "" }), "Prova Preço")),
@@ -822,16 +829,30 @@ async function telaProduto(ean) {
     document.querySelector('[data-cartao="onde"]')?.replaceWith(cartaoOndeEncontrar(painel));
     document.querySelector('[data-cartao="causas"]')?.replaceWith(cartaoCausas(contexto, chaveAberta));
   };
-  conteudo.replaceChildren(heroProduto(p, aberto?.foto, painel), el("div", { class: "folha" },
-    cartaoEncartesDoProduto(painel),
-    cartaoOndeEncontrar(painel),
+  const secaoEncartes = dobra("Nos encartes de hoje", "Procurando nos folhetos dos mercados…", cartaoEncartesDoProduto(painel));
+  painel.ao(() => {
+    const v = painel.encartesVerificados;
+    if (!v) return;
+    const n = painel.lugares().filter((l) => l.tipo === "encarte").length;
+    secaoEncartes.resumo(n ? `${n} ${n === 1 ? "anúncio" : "anúncios"} em folhetos de hoje`
+      : v.encartes ? `Nenhum dos ${v.encartes} folhetos de hoje anuncia este produto` : "Folhetos de hoje ainda não carregados");
+  });
+  const secaoLojas = dobra("Cada loja, com a fonte", "", cartaoOndeEncontrar(painel));
+  painel.ao(() => {
+    const n = new Set(painel.lugares().filter((l) => l.tipo !== "encarte").map((l) => l.lugar)).size;
+    secaoLojas.hidden = !n;
+    secaoLojas.resumo(`${n} ${n === 1 ? "lugar" : "lugares"}: link de cada preço e "está certo?"`);
+  });
+  conteudo.replaceChildren(el("div", { class: "tela-produto" }, heroProduto(p, aberto?.foto, painel), el("div", { class: "folha" },
     cartaoInformar(painel, p.nome),
-    cartaoMenorPreco(ean),
+    secaoEncartes,
+    secaoLojas,
     secaoHistorico(cartaoHistorico(p), cartaoCompraDF(p), cartaoCampo(p, tabela), cartaoCausas(contexto)),
-    cartaoImpostos(tabela, [p.nome, aberto?.nome], p.ofertas[0]?.preco ?? null, ean),
-    cartaoIdentificacao(ean, p, aberto),
+    dobra("Impostos no preço", "Quanto do preço é imposto (estimativa)", cartaoImpostos(tabela, [p.nome, aberto?.nome], p.ofertas[0]?.preco ?? null, ean)),
+    dobra("Conferir no Menor Preço Brasil", "App oficial com o preço das notas fiscais", cartaoMenorPreco(ean)),
+    dobra("Identificação do produto", `Código ${ean} e o nome em cada fonte`, cartaoIdentificacao(ean, p, aberto)),
     cartaoReportar(ean),
-    el("p", { class: "rodape-nota" }, p.aviso, ` Atualizado ${idade(p.atualizado_em)}.`)));
+    el("p", { class: "rodape-nota" }, p.aviso, ` Atualizado ${idade(p.atualizado_em)}.`))));
 }
 
 // ---------- painel de preços do produto: junta todas as fontes e alimenta resumo, lugares e comparativo ----------
@@ -1137,22 +1158,30 @@ function cartaoMenorPreco(ean) {
       "Esse app não tem dados abertos nem acesso automático, então os preços dele não entram aqui: você confere lá, no seu celular."));
 }
 
+// seção que abre e fecha: título e uma linha dizendo o que tem dentro; fechada, a tela fica curta e a pessoa abre só o
+// que quiser ver. O título de dentro do primeiro cartão some (o da seção já diz).
+function dobra(titulo, sub, ...cartoes) {
+  const dentro = cartoes.flat().filter(Boolean);
+  if (!dentro.length) return null;
+  const resumo = el("small", {}, sub || "");
+  const d = el("details", { class: "cartao recolhido entrar" },
+    el("summary", {}, el("span", {}, el("strong", {}, titulo), resumo), icone("seta")), ...dentro);
+  d.resumo = (texto) => { resumo.textContent = texto; };
+  return d;
+}
+
 // 3) histórico: recolhido, abre ao tocar (gráfico, preço de compra, campo e causas)
 function secaoHistorico(...cartoes) {
-  const dentro = cartoes.filter(Boolean);
-  if (!dentro.length) return null;
-  return el("details", { class: "cartao recolhido entrar entrar-3" },
-    el("summary", {}, el("span", {}, el("strong", {}, "Histórico do preço"), el("small", {}, "Quanto já custou, custo de compra e por que mudou")), icone("seta")),
-    ...dentro);
+  return dobra("Histórico do preço", "Quanto já custou, custo de compra e por que mudou", ...cartoes);
 }
 
 // informar preço (a lista de quem informou já entra em "Onde encontrar" e no comparativo)
 function cartaoInformar(painel, nome) {
-  return el("section", { class: "cartao entrar entrar-4" },
-    el("h2", {}, "Viu este produto em um mercado?"),
-    el("p", { class: "sub" }, "Conte o preço que você viu. Com 3 pessoas ou mais no mesmo mercado, o preço aparece como confirmado."),
-    el("button", { class: "botao-principal", type: "button", onclick: () => informarPreco(painel.ean, nome, () => painel.recarregarComunidade()) },
-      "Informar o preço que você viu"),
+  return el("section", { class: "cartao cartao-acao entrar" },
+    el("div", { class: "cartao-acao-texto" }, el("strong", {}, "Viu outro preço?"),
+      el("small", {}, "Conte o que você viu. Com 3 pessoas no mesmo mercado, vira confirmado.")),
+    el("button", { class: "botao-principal botao-compacto", type: "button", onclick: () => informarPreco(painel.ean, nome, () => painel.recarregarComunidade()) },
+      "Informar"),
     painel.modoTeste ? el("p", { class: "minusculo", style: "margin:10px 0 0" },
       "Modo de teste: o que você informar fica só neste aparelho até a comunidade online ser ligada.") : null);
 }
@@ -1382,13 +1411,12 @@ async function telaNaoAcompanhado(ean, aberto, tabela) {
         el("p", { class: "onde entrar" }, "Pedimos a inclusão e você pode informar o preço que viu."),
       ])),
     el("div", { class: "folha" },
-      cartaoIdentificacao(ean, null, aberto),
-      cartaoEncartesDoProduto(painel),
-      cartaoMenorPreco(ean),
+      cartaoInformar(painel, nome),
       cartaoBuscaNaHora(ean),
-      cartaoOndeEncontrar(painel),
+      dobra("Nos encartes de hoje", "Anúncios deste produto nos folhetos dos mercados", cartaoEncartesDoProduto(painel)),
+      dobra("Cada lugar, com a fonte", "Preços informados e link de cada um", cartaoOndeEncontrar(painel)),
       nome ? cartaoParecidos(nome, ean) : null,
-      nome || dic ? cartaoImpostos(tabela, [nome], null, ean) : aberto?.falhou ? el("section", { class: "cartao entrar" },
+      nome || dic ? dobra("Impostos no preço", "Quanto do preço é imposto (estimativa)", cartaoImpostos(tabela, [nome], null, ean)) : aberto?.falhou ? el("section", { class: "cartao entrar" },
         el("h2", {}, "Não deu para consultar agora"),
         el("p", { class: "sub" }, "A base aberta de produtos não respondeu a tempo (internet lenta ou instável)."),
         el("button", { class: "botao-secundario-neutro", type: "button", onclick: () => telaProduto(ean) }, "Tentar de novo"))
@@ -1400,7 +1428,8 @@ async function telaNaoAcompanhado(ean, aberto, tabela) {
           el("a", { class: "botao-secundario-neutro", href: `https://world.openfoodfacts.org/cgi/product.pl?type=search_or_add&code=${ean}`,
             target: "_blank", rel: "noopener" }, "Cadastrar no Open Food Facts")),
       nome ? null : cartaoDigiteNome(ean, tabela),
-      cartaoInformar(painel, nome),
+      dobra("Conferir no Menor Preço Brasil", "App oficial com o preço das notas fiscais", cartaoMenorPreco(ean)),
+      dobra("Identificação do produto", `Código ${ean} e o nome em cada fonte`, cartaoIdentificacao(ean, null, aberto)),
       cartaoPedido(ean),
       el("section", { class: "cartao entrar entrar-2" },
         el("button", { class: "botao-escanear-grande botao-marca", type: "button", onclick: abrirLeitor }, icone("escanear"), "Escanear outro produto"))));
@@ -1945,6 +1974,10 @@ function telaSobre() {
       el("h1", {}, "Sobre o Prova Preço"),
       el("p", {}, "Preços com fonte, histórico real e causas separadas por nível de prova.")),
     el("div", { class: "folha" },
+      el("section", { class: "cartao passos entrar" },
+        passo("fonte", "Preço com fonte", "Cada preço tem o link de onde veio."),
+        passo("grafico", "Histórico real", "Veja quanto o produto já custou em cada loja."),
+        passo("escudo", "Causa com prova", "Separamos o que é fato comprovado do que é só suposição.")),
       bloco("fonte", "De onde vêm os preços",
         "De páginas públicas de supermercados, de cópias antigas guardadas pelo Internet Archive e de bases abertas como o Open Prices. Cada preço tem o link de onde veio.",
         "Preços online podem ser diferentes dos da loja física."),
