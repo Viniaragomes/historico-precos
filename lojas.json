@@ -322,6 +322,18 @@
       "ativa": true,
       "verificacao": "Em 29/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede.",
       "rede": "Super Veneza"
+    },
+    {
+      "nome": "Super Veneza Cruzeiro 1101",
+      "dominio": "cruzeiro1101.appsuperveneza.com",
+      "cidade": "Brasília",
+      "tipo": "sitemap",
+      "vinculo": "nome",
+      "sitemap": "https://cruzeiro1101.appsuperveneza.com/sitemap.xml",
+      "padrao_produto": "/p/",
+      "ativa": true,
+      "verificacao": "Em 29/11/2026: plataforma Instabuy (como as outras lojas da rede). robots.txt libera para robôs comuns (Content-Signal search=yes, ai-train=no). Sitemap próprio da loja; JSON-LD com nome, marca e preço, sem código de barras. Vínculo pelo nome. Cada loja é um estabelecimento: o preço pode variar entre lojas da mesma rede. Site achado nos registros públicos de certificados (Cert Spotter).",
+      "rede": "Super Veneza"
     }
   ]
 }
