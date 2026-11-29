@@ -1,0 +1,9 @@
+
+===== bigboxdelivery.com.br: crt.sh HTTP -1 (2 bytes)
+    ok
+
+===== appsuperveneza.com: crt.sh HTTP -1 (2 bytes)
+    ok
+
+===== instabuy.app.br: crt.sh HTTP -1 (2 bytes)
+    ok
