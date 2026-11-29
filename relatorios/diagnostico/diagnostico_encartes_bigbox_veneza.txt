@@ -1,0 +1,26 @@
+
+===== bigbox: 2 encarte(s)
+   Big Box acougue 1083 2026-11-25 2 imagem(ns) ['https://institucional.bigbox.com.br/wp-content/uploads/2026/11/bigbox-acougue-1083-2026-11-25-pagina-1-scaled.webp', 'https://institucional.bigbox.com.br/wp-content/uploads/2026/11/bigbox-acougue-1083-2026-11-25-pagina-2-scaled.webp']
+   Big Box black 1084 2026-11-26 2 imagem(ns) ['https://institucional.bigbox.com.br/wp-content/uploads/2026/11/bigbox-black-1084-pagina-1-scaled.webp', 'https://institucional.bigbox.com.br/wp-content/uploads/2026/11/bigbox-black-1084-pagina-2-scaled.webp']
+   14 preço(s) lido(s), 0 nome(s) sem preço
+      R$   45.98  Miolo da Alcatra Bovino Peça ou pedaço kg
+      R$   39.98  Coxão Mole Bovino Peça ou pedaço Kg
+      R$   29.98  Filé de Tilápia Congelado Copacol 800g
+      R$   99.98  750ml Nitro Vitro
+      R$   69.98  Whisky Johnnie Walker Red Label Nitro k
+      R$   79.98  iqueray Export
+      R$   99.98  Chivas regarta Anos Vodka Absolut Natural
+      R$   94.98  Espumante Nacional EO
+      R$    6.98  Refrigerante Guaraná Antarctica Original ou Zero Açúcar 2litros
+      R$    6.98  Air Fryer Sabores 350, A parti de 03 unidades
+      R$    7.98  Sat res 300g
+      R$    2.98  Creme de Leite Leve Italac TP 200g
+      R$   12.98  Bacia Com Tampa Tritec Cores 10 litros
+      R$   10.98  Pó Omo Fragrânc 800g
+
+===== superveneza: 1 encarte(s)
+   Super Veneza ofertas 2026-11-26 2026-11-26 2 imagem(ns) ['https://supervenezadf.com.br/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-26-at-12.39.03.jpeg', 'https://supervenezadf.com.br/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-26-at-12.39.04.jpeg']
+   2 preço(s) lido(s), 0 nome(s) sem preço
+      R$    6.99  CARTAO VENEZA «
+      R$   18.99  150/175ML CARTÃO VENEZA «
+tesseract: True
