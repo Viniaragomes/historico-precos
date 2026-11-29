@@ -1,0 +1,66 @@
+
+===== https://bigboxdelivery.com.br
+início: 200 https://bigboxdelivery.com.br/
+23 scripts: ['/_next/static/chunks/0ab6ja43wer.g.js', '/_next/static/chunks/0.twyhsiwqr~j.js', '/_next/static/chunks/155bi7ep2xvb5.js', '/_next/static/chunks/0l2lwd3p1lb~8.js', '/_next/static/chunks/turbopack-0l6mev.te0n-_.js', '/_next/static/chunks/0_ypco98nlenw.js', '/_next/static/chunks/0wro-7n80_zs7.js', '/_next/static/chunks/12-ukw_zf_wf_.js', '/_next/static/chunks/0bt6bqgb7_-2t.js', '/_next/static/chunks/0lej61pwrt~~2.js', '/_next/static/chunks/0yj.x3tc78pm-.js', '/_next/static/chunks/0.2ivjj7m3n52.js', '/_next/static/chunks/05~l.1a_9p45g.js', '/_next/static/chunks/075vyr89xlk4p.js', '/_next/static/chunks/129-sse9ju4ph.js']
+APIs citadas: ['https://api-legada-staging.ibecom.com.br', 'https://api-legada.ibecom.com.br', 'https://api-staging.ibecom.com.br', 'https://api.ibecom.com.br', 'https://assets.ibecom.com.br', 'https://assets.ibecom.com.br/', 'https://assets.ibecom.com.br/ib.image.general/08fa17f133a04a01b3324c5470c0ae92.png', 'https://assets.ibecom.com.br/ib.image.general/12987f3cd5fb4e15b17a4edffc747c2b.png', 'https://assets.ibecom.com.br/ib.image.general/66458703d63f4615854b8966f756360c.png', 'https://assets.ibecom.com.br/ib.image.general/6cebfd7cb7d74d5cae79208bdd60a07d.png', 'https://assets.ibecom.com.br/ib.image.general/7066b2b2b75343099ea6d04e7d826d89.png', 'https://assets.ibecom.com.br/ib.image.general/72e158cdac4c41f5be7262679549a614.png', 'https://assets.ibecom.com.br/ib.image.general/762e58486eec479792a9b0abe6f0d95a.png', 'https://assets.ibecom.com.br/ib.image.general/8c645c41b7d8490e81a288f06e432d5d.png', 'https://assets.ibecom.com.br/ib.image.general/99325b41d66141b9a66b8a308410eb43.png', 'https://assets.ibecom.com.br/ib.image.general/aec67148cb0e4490bd73bb666e8242a9.png', 'https://assets.ibecom.com.br/ib.image.general/amex.png', 'https://assets.ibecom.com.br/ib.image.general/b3cd913fb46643e2b1872fa5ea77c582.png', 'https://assets.ibecom.com.br/ib.image.general/diners.png', 'https://assets.ibecom.com.br/ib.image.general/discover.png', 'https://assets.ibecom.com.br/ib.image.general/elo.png', 'https://assets.ibecom.com.br/ib.image.general/ffc3e24082824979a4a178141b80ee80.png', 'https://assets.ibecom.com.br/ib.image.general/hipercard.png', 'https://assets.ibecom.com.br/ib.image.general/mastercard.png', 'https://assets.ibecom.com.br/ib.image.general/ticket_alimentacao.png', 'https://assets.ibecom.com.br/ib.image.general/visa.png', 'https://assets.ibecom.com.br/ib.item.image.medium/m-0667c062a69d44ebaa8a06e5c7c16d0d.png', 'https://assets.ibecom.com.br/ib.item.image.medium/m-0c0b3e0d69a24d06b45095756d3cab13.jpeg', 'https://assets.ibecom.com.br/ib.item.image.medium/m-0d901136e60e46af8bfbcbb4b71ab372.jpeg', 'https://assets.ibecom.com.br/ib.item.image.medium/m-101674c978d8424ca0642a7cfcc1a74a.png', 'https://assets.ibecom.com.br/ib.item.image.medium/m-164f7ff1468b4e9a9d2a5ecac9a488d6.png', 'https://assets.ibecom.com.br/ib.item.image.medium/m-1711838650f74558bf25e2e667ff3406.jpg', 'https://assets.ibecom.com.br/ib.item.image.medium/m-18fac3100061457b8653556f1ae0065f.jpeg', 'https://assets.ibecom.com.br/ib.item.image.medium/m-1e727b3bd7084def9fc0b9210c43f913.jpeg', 'https://assets.ibecom.com.br/ib.item.image.medium/m-1f9697994b494981ab3ace342d00e9be.jpeg', 'https://assets.ibecom.com.br/ib.item.image.medium/m-2007a04eacd84340ae678547e3b436bc.jpeg', 'https://assets.ibecom.com.br/ib.item.image.medium/m-2474d1d91d944a71acb859d85e1a96ac.png', 'https://assets.ibecom.com.br/ib.item.image.medium/m-255f027708a346ccb900bdad605f5ee3.png', 'https://assets.ibecom.com.br/ib.item.image.medium/m-2c60d382c7354a358f783b4ce21fa807.png', 'https://assets.ibecom.com.br/ib.item.image.medium/m-32031f35e8ea4b798d2c741ca76d4d24.jpg']
+lojas citadas: ['www.instabuy.com.br']
+    -brand-high font-medium hidden xl:inline truncate max-w-45">Loja: <!-- -->BIG BOX Delivery - 402/403 Norte</p><span class="[&amp;&gt;svg]:block [&amp;&gt;svg]:size-4 [&amp;&gt;svg]:text
+    eState=function(e){return T.H.useState(e)},r.useSyncExternalStore=function(e,t,r){return T.H.useSyncExternalStore(e,t,r)},r.useTransition=function(){return T.H.useTransition()},r.version
+    on(){return o},ACTION_REFRESH:function(){return i},ACTION_RESTORE:function(){return c},ACTION_SERVER_ACTION:function(){return d},ACTION_SERVER_PATCH:function(){return s},PrefetchKind:fun
+    R_PATCH:return(0,l.serverPatchReducer)(e,t);case n.ACTION_RESTORE:return(0,u.restoreReducer)(e,t);case n.ACTION_REFRESH:return(0,i.refreshReducer)(e,t);case n.ACTION_HMR_REFRESH:return(0
+    ueue){var a=e.updateQueue;a.lastEffect=null,a.events=null,a.stores=null,null!=a.memoCache&&(a.memoCache.index=0)}Q.H=oP,a=t(n,r)}while(ac)return a}function aS(){var e=Q.H,t=e.useState()[0
+    }return au}function aN(){return{lastEffect:null,events:null,stores:null,memoCache:null}}function aC(e){var t=ap;return ap+=1,null===am&&(am=[]),e=lC(am,e,t),t=ao,null===(null===au?t.memoi
+    lue:n},null===(t=ao.updateQueue)?(t=aN(),ao.updateQueue=t,t.stores=[e]):null===(n=t.stores)?t.stores=[e]:n.push(e)}function aD(e,t,n,r){t.value=n,t.getSnapshot=r,aj(t)&&aU(e)}function aA(
+    t=aN(),ao.updateQueue=t,t.stores=[e]):null===(n=t.stores)?t.stores=[e]:n.push(e)}function aD(e,t,n,r){t.value=n,t.getSnapshot=r,aj(t)&&aU(e)}function aA(e,t,n){return n(function(){aj(t)&&
+    alue:ag,useDeferredValue:ag,useTransition:ag,useSyncExternalStore:ag,useId:ag,useHostTransitionStatus:ag,useFormState:ag,useActionState:ag,useOptimistic:ag,useMemoCache:ag,useCacheRefres
+    ,e.queue,!0,!1),a_().memoizedState=e,[!1,e]},useSyncExternalStore:function(e,t,n){var r=ao,l=a_();if(rW){if(void 0===n)throw Error(u(407));n=n()}else{if(n=t(),null===u_)throw Error(u(349
+    State;return["boolean"==typeof e?e:aC(e),t]},useSyncExternalStore:aI,useId:op,useHostTransitionStatus:od,useFormState:aY,useActionState:aY,useOptimistic:function(e,t){return aH(aP(),ai,e
+    State;return["boolean"==typeof e?e:aC(e),t]},useSyncExternalStore:aI,useId:op,useHostTransitionStatus:od,useFormState:a0,useActionState:a0,useOptimistic:function(e,t){var n=aP();return n
+    EarlyRenderStage:function(){return c},throwForMissingRequestStore:function(){return u},throwInvariantForMissingStore:function(){return l},workUnitAsyncStorage:function(){return i.workUni
+    ngRequestStore:function(){return u},throwInvariantForMissingStore:function(){return l},workUnitAsyncStorage:function(){return i.workUnitAsyncStorageInstance}};for(var a in n)Object.defin
+    .average_review,this.opening_hours=t.opening_hours??[],this.subdomain=t.subdomain,this.custom_domain=t.custom_domain,this.description=t.description,this.slogan=t.slogan,this.logo_urls=t.logo
+    loja e entrega em domicílio":this.make_collect?"Retirada em loja":this.make_delivery?"Entrega em domicílio":"Não há opções de entrega"}get dto(){return this._data}}class u{primary_color;
+    ion c({data:t}){return(0,s.useEffect)(()=>{(0,a.setTenant)({subdomain:t.store.subdomain||void 0,custom_domain:t.store.custom_domain||void 0}),(0,a.setStoreId)(t.store.id)},[t.store.id,t.stor
+    .theme)).crmPromoClubName||void 0,(0,i.createStore)()(()=>({store:t,theme:e,crm:s}))});return(0,e.jsxs)(h.Provider,{value:a,children:[(0,e.jsx)(c,{data:r}),t]})},"useStore",0,function(){
+    rt",0,function(){let t=(0,i.useSessionStore)(t=>t.isReady),{store:n}=(0,r.useStore)(),{data:o,isLoading:u,isFetching:h}=(0,e.useQuery)({queryKey:a,queryFn:()=>s.apiSdk.cart.get(),enabled
+    rerendering||d()>0?n="prerender":document.wasDiscarded?n="restore":r.type&&(n=r.type.replace(/_/g,"-"))),{name:e,value:void 0===t?-1:t,rating:"good",delta:0,entries:[],id:"v4-".concat(Dat
+    10331]},ssr:!1});function U(){let e=(0,p.useQueryClient)(),{store:r}=(0,R.useStore)(),{isAuthenticated:n}=(0,F.useAuth)(),i=(0,L.useDeliveryStore)(e=>e.zipcode),a=(0,L.useDeliveryStore)(
+    ryStore.getState().setSelectedMode(i)},[e]),!function(){let{store:e}=(0,R.useStore)(),t=(0,g.useMemo)(()=>e.address?(0,ed.storeAddressToPickupDto)(e.address):null,[e.address]),r=(0,L.use
+    pi_ecommerce/v5/sitemap/slugs",{next:{revalidate:43200}})}},store:{get:async function e(){return t.get("/api_ecommerce/v5/store",{next:{revalidate:300}})}},stores:{list:async function e(
+     t.get("/api_ecommerce/v5/store",{next:{revalidate:300}})}},stores:{list:async function e(n={}){let r=C(A(n)),i=r?`?${r}`:"";return t.get(`/api_ecommerce/v5/stores${i}`,{next:{revalidate:
+    em.image.big/b-",e),itemL:e=>et("ib.item.image.large/l-",e),storeS:e=>et("ib.store.image.small/s-",e),storeM:e=>et("ib.store.image.medium/m-",e),storeB:e=>et("ib.store.image.big/b-",e),st
+robots de https://api-legada-staging.ibecom.com.br: 200 '# As a condition of accessing this website, you agree to abide by the following\n# content signals:\n\n# (a)  If a Content-Signal = yes, you may collect content for the corresponding\n#      use.\n# (b)  I'
+robots de https://api-legada.ibecom.com.br: 200 '# As a condition of accessing this website, you agree to abide by the following\n# content signals:\n\n# (a)  If a Content-Signal = yes, you may collect content for the corresponding\n#      use.\n# (b)  I'
+robots de https://api-staging.ibecom.com.br: 200 '# As a condition of accessing this website, you agree to abide by the following\n# content signals:\n\n# (a)  If a Content-Signal = yes, you may collect content for the corresponding\n#      use.\n# (b)  I'
+robots de https://api.ibecom.com.br: 200 '# As a condition of accessing this website, you agree to abide by the following\n# content signals:\n\n# (a)  If a Content-Signal = yes, you may collect content for the corresponding\n#      use.\n# (b)  I'
+robots de https://assets.ibecom.com.br: 200 '# As a condition of accessing this website, you agree to abide by the following\n# content signals:\n\n# (a)  If a Content-Signal = yes, you may collect content for the corresponding\n#      use.\n# (b)  I'
+robots de https://auth-staging.ibecom.com.br: 200 '# As a condition of accessing this website, you agree to abide by the following\n# content signals:\n\n# (a)  If a Content-Signal = yes, you may collect content for the corresponding\n#      use.\n# (b)  I'
+robots de https://auth.ibecom.com.br: 200 '# As a condition of accessing this website, you agree to abide by the following\n# content signals:\n\n# (a)  If a Content-Signal = yes, you may collect content for the corresponding\n#      use.\n# (b)  I'
+robots de https://www.instabuy.com.br: 200 'User-Agent: *\nAllow: /\nDisallow: /api/\nDisallow: /studio\nDisallow: /md\n\nSitemap: https://www.instabuy.com.br/sitemap.xml\n'
+   https://api-legada-staging.ibecom.com.br/api/v1/stores: 503 ''
+   lojas no corpo: []
+   https://api-legada.ibecom.com.br/api/v1/stores: 404 ''
+   lojas no corpo: []
+   https://api-staging.ibecom.com.br/api/v1/stores: 503 ''
+   lojas no corpo: []
+   https://api-legada-staging.ibecom.com.br/api/stores: 503 ''
+   lojas no corpo: []
+   https://api-legada.ibecom.com.br/api/stores: 404 ''
+   lojas no corpo: []
+   https://api-staging.ibecom.com.br/api/stores: 503 ''
+   lojas no corpo: []
+   https://api-legada-staging.ibecom.com.br/apiv3/stores: 503 ''
+   lojas no corpo: []
+   https://api-legada.ibecom.com.br/apiv3/stores: 404 ''
+   lojas no corpo: []
+   https://api-staging.ibecom.com.br/apiv3/stores: 503 ''
+   lojas no corpo: []
+   https://api-legada-staging.ibecom.com.br/api/v3/store/list: 503 ''
+   lojas no corpo: []
+   https://api-legada.ibecom.com.br/api/v3/store/list: 404 ''
+   lojas no corpo: []
+   https://api-staging.ibecom.com.br/api/v3/store/list: 503 ''
+   lojas no corpo: []
+
+===== https://guara2.appsuperveneza.com
+início: -1 https://guara2.appsuperveneza.com/
