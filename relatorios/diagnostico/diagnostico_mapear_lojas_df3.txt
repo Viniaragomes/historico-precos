@@ -1,0 +1,34 @@
+######## De onde vem a lista de lojas do Big Box
+HTTP 200
+URLs de API no HTML: ['https://api-legada.ibecom.com.br', 'https://api.ibecom.com.br', 'https://www.instabuy.com.br']
+scripts: ['/_next/static/chunks/0ab6ja43wer.g.js', '/_next/static/chunks/0.twyhsiwqr~j.js', '/_next/static/chunks/155bi7ep2xvb5.js', '/_next/static/chunks/0l2lwd3p1lb~8.js', '/_next/static/chunks/turbopack-0l6mev.te0n-_.js', '/_next/static/chunks/0_ypco98nlenw.js', '/_next/static/chunks/0wro-7n80_zs7.js', '/_next/static/chunks/12-ukw_zf_wf_.js', '/_next/static/chunks/0bt6bqgb7_-2t.js', '/_next/static/chunks/0lej61pwrt~~2.js', '/_next/static/chunks/0yj.x3tc78pm-.js', '/_next/static/chunks/0.2ivjj7m3n52.js', '/_next/static/chunks/05~l.1a_9p45g.js', '/_next/static/chunks/075vyr89xlk4p.js', '/_next/static/chunks/129-sse9ju4ph.js']
+  https://bigboxdelivery.com.br/_next/static/chunks/0ab6ja43wer.g.js HTTP 200 32768 bytes | api: [] | subdomínios: []
+  https://bigboxdelivery.com.br/_next/static/chunks/0.twyhsiwqr~j.js HTTP 200 137387 bytes | api: [] | subdomínios: []
+  https://bigboxdelivery.com.br/_next/static/chunks/155bi7ep2xvb5.js HTTP 200 231721 bytes | api: [] | subdomínios: []
+      ueue){var a=e.updateQueue;a.lastEffect=null,a.events=null,a.stores=null,null!=a.memoCache&&(a.memoCache.index=0)}Q.H=oP,a=t(n,r)}while(ac)return a
+      }return au}function aN(){return{lastEffect:null,events:null,stores:null,memoCache:null}}function aC(e){var t=ap;return ap+=1,null===am&&(am=[]),e=
+      lue:n},null===(t=ao.updateQueue)?(t=aN(),ao.updateQueue=t,t.stores=[e]):null===(n=t.stores)?t.stores=[e]:n.push(e)}function aD(e,t,n,r){t.value=n,
+      ===n)&&16384&t.flags&&null!==(n=t.updateQueue)&&null!==(n=n.stores))for(var r=0;r<n.length;r++){var l=n[r],a=l.getSnapshot;l=l.value;try{if(!nj(a(
+  https://bigboxdelivery.com.br/_next/static/chunks/0l2lwd3p1lb~8.js HTTP 200 35770 bytes | api: [] | subdomínios: []
+  https://bigboxdelivery.com.br/_next/static/chunks/turbopack-0l6mev.te0n-_.js HTTP 200 10614 bytes | api: [] | subdomínios: []
+  https://bigboxdelivery.com.br/_next/static/chunks/0_ypco98nlenw.js HTTP 200 27476 bytes | api: ['https://api-legada-staging.ibecom.com.br', 'https://api-staging.ibecom.com.br'] | subdomínios: []
+      ust_add_geolocation_to_address;average_review;opening_hours;subdomain;custom_domain;description;slogan;logo_urls;phone;contact_email;cnpj;company_nam
+      .average_review,this.opening_hours=t.opening_hours??[],this.subdomain=t.subdomain,this.custom_domain=t.custom_domain,this.description=t.description,t
+      ion c({data:t}){return(0,s.useEffect)(()=>{(0,a.setTenant)({subdomain:t.store.subdomain||void 0,custom_domain:t.store.custom_domain||void 0}),(0,a.se
+      tStoreId)(t.store.id)},[t.store.id,t.store.subdomain,t.store.custom_domain]),null}t.s(["StoreProvider",0,function({children:t,storeD
+  https://bigboxdelivery.com.br/_next/static/chunks/0wro-7n80_zs7.js HTTP 200 43948 bytes | api: [] | subdomínios: []
+  https://bigboxdelivery.com.br/_next/static/chunks/12-ukw_zf_wf_.js HTTP 200 27085 bytes | api: [] | subdomínios: []
+
+######## Palpites por quadra
+   ACHOU https://105sudoeste.bigboxdelivery.com.br/ → https://105sudoeste.bigboxdelivery.com.br/ | BIG BOX Delivery - 105 Sudoeste - Lugar com qualidade e economia.
+   ACHOU https://408norte.bigboxdelivery.com.br/ → https://408norte.bigboxdelivery.com.br/ | BIG BOX Delivery - 408 Norte - Lugar com qualidade e economia.
+   ACHOU https://410sul.bigboxdelivery.com.br/ → https://410sul.bigboxdelivery.com.br/ | BIG BOX Delivery - 410/411 sul - Lugar com qualidade e economia.
+   ACHOU https://413sul.bigboxdelivery.com.br/ → https://413sul.bigboxdelivery.com.br/ | BIG BOX Delivery - 413 Sul - Lugar com qualidade e economia.
+   ACHOU https://qi23.bigboxdelivery.com.br/ → https://qi23.bigboxdelivery.com.br/ | BIG BOX Delivery - Lago Sul Qi 23 - Lugar com qualidade e economia.
+Big Box: 5 sites por loja achados em 888 palpites
+
+######## Super Veneza e Bellavia: mais palpites
+   ACHOU https://cruzeiro811.appsuperveneza.com/ → https://cruzeiro811.appsuperveneza.com/ | Super Veneza Cruzeiro 811 - Cada dia melhor com você.
+   ACHOU https://supervenezacruzeiro811.instabuy.com.br/ → https://cruzeiro811.appsuperveneza.com/ | Super Veneza Cruzeiro 811 - Cada dia melhor com você.
+   ACHOU https://guara1.appsuperveneza.com/ → https://guara1.appsuperveneza.com/ | Super Veneza Guará I - Cada dia melhor com você.
+   ACHOU https://supervenezaguara1.instabuy.com.br/ → https://guara1.appsuperveneza.com/ | Super Veneza Guará I - Cada dia melhor com você.
