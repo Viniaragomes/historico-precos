@@ -190,3 +190,62 @@ class TestLojasIrmas(unittest.TestCase):
                                               irmas=["Rede Centro", "Rede Sul"])
         self.assertEqual(r["herdadas"], 0)  # dúvida (irmãs discordam) e vela (outra rede) não herdam
         self.assertEqual(banco.precos("7891000100127") + banco.precos("7891000100134") + banco.precos("7891000100141"), [])
+
+
+class TestFilaDeLeitura(unittest.TestCase):
+    DIA = "2026-11-29"
+
+    def test_releitura_espaçada_e_descoberta_garantida(self):
+        L = [  # url, ligado, lido_em, data, estoque, mudou_em
+            ("https://l/p/muda", 1, "2026-11-28T10", "2026-11-28", 1, "2026-11-28"),
+            ("https://l/p/parado-ontem", 1, "2026-11-28T10", "2026-11-28", 1, "2026-10-01"),
+            ("https://l/p/parado-anteontem", 1, "2026-11-27T10", "2026-11-27", 1, "2026-10-01"),
+            ("https://l/p/esgotado-2d", 1, "2026-11-27T10", "2026-11-27", 0, "2026-11-01"),
+            ("https://l/p/esgotado-3d", 1, "2026-11-26T10", "2026-11-26", 0, "2026-11-01"),
+            ("https://l/p/sem-vinculo", 0, "2026-11-01T10", "2026-11-01", 1, "2026-11-01"),
+        ] + [(f"https://l/p/nova{i}", 0, None, None, None, None) for i in range(10)]
+        fila = pagina_produto.montar_fila(L, self.DIA, {}, limite=100)
+        vencidos = ["https://l/p/esgotado-3d", "https://l/p/parado-anteontem", "https://l/p/muda"]
+        self.assertEqual([u for u in fila if u in vencidos], vencidos)  # o lido há mais tempo primeiro
+        # não vencidos (preço parado lido ontem; esgotado lido há 2 dias) e sem vínculo só depois das nunca lidas
+        self.assertEqual(sorted(fila[-3:]), ["https://l/p/esgotado-2d", "https://l/p/parado-ontem", "https://l/p/sem-vinculo"])
+        self.assertLess(fila.index("https://l/p/nova9"), fila.index("https://l/p/parado-ontem"))
+        self.assertLess(fila.index("https://l/p/nova9"), fila.index("https://l/p/esgotado-2d"))
+
+    def test_muitos_ligados_ainda_deixam_lugar_para_descobrir(self):
+        L = [(f"https://l/p/lig{i}", 1, "2026-11-28T10", "2026-11-28", 1, "2026-11-28") for i in range(100)]
+        L += [(f"https://l/p/nova{i}", 0, None, None, None, None) for i in range(100)]
+        fila = pagina_produto.montar_fila(L, self.DIA, {"/p/nova50": ()}, limite=10)
+        self.assertEqual(sum("nova" in u for u in fila), 3)  # 30%
+        self.assertIn("https://l/p/nova50", fila[:4])  # a que a loja irmã já ligou vem primeiro entre as novas
+        # intercaladas: se o tempo acabar no meio, já entrou alguma nova
+        self.assertTrue(any("nova" in u for u in fila[:4]))
+
+    def test_sem_ligados_tudo_vai_para_descobrir(self):
+        L = [(f"https://l/p/nova{i}", 0, None, None, None, None) for i in range(5)]
+        self.assertEqual(len(pagina_produto.montar_fila(L, self.DIA, {}, limite=3)), 3)
+
+
+class TestEsgotado(unittest.TestCase):
+    def test_revincular_nao_publica_preco_de_produto_esgotado(self):
+        from historico_precos.vinculo import Catalogo
+
+        banco = Banco(os.path.join(tempfile.mkdtemp(), "t.db"))
+        pagina_produto.preparar_tabela(banco.con)
+        banco.con.executemany("INSERT INTO produtos_loja (loja, url, nome, marca, preco, data, estoque) VALUES (?,?,?,?,?,?,?)", [
+            ("L", "https://l/p/a", "Café Torrado e Moído Tradicional 3 Corações 500g", "3 Corações", 18.9, "2026-11-28", 0),
+            ("L", "https://l/p/b", "Café 3 Corações Tradicional 1kg", "3 Corações", 35.9, "2026-11-28", 1)])
+        banco.con.commit()
+        catalogo = Catalogo([("7896005800027", "Café Torrado e Moído 3 Corações Tradicional 500g", "3 Corações"),
+                             ("7896005800058", "Café Torrado e Moído 3 Corações Tradicional 1kg", "3 Corações")])
+        r = pagina_produto.revincular(banco, {"nome": "L"}, catalogo, hoje=date(2026, 11, 29))
+        self.assertEqual(banco.precos("7896005800027"), [])
+        self.assertEqual(r["sem_vinculo"], 1)
+
+    def test_tabela_antiga_ganha_as_colunas_novas(self):
+        banco = Banco(os.path.join(tempfile.mkdtemp(), "t.db"))
+        banco.con.execute("CREATE TABLE produtos_loja (loja TEXT NOT NULL, url TEXT PRIMARY KEY, nome TEXT, marca TEXT, "
+                          "preco REAL, data TEXT, ean TEXT, semelhanca REAL, nome_catalogo TEXT, lido_em TEXT)")
+        pagina_produto.preparar_tabela(banco.con)
+        cols = {r[1] for r in banco.con.execute("PRAGMA table_info(produtos_loja)")}
+        self.assertTrue({"estoque", "mudou_em"} <= cols)

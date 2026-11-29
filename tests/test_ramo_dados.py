@@ -51,6 +51,27 @@ class TestJuntar(unittest.TestCase):
         self.assertEqual(c.execute("SELECT COUNT(*) FROM produtos_loja WHERE loja = 'Fort'").fetchone(), (1,))
         self.assertEqual(r["paginas"], 1)
 
+    def test_parte_com_coluna_nova_entra_em_banco_antigo(self):
+        tmp = tempfile.mkdtemp()
+        base, parte = os.path.join(tmp, "base.db"), os.path.join(tmp, "parte.db")
+        Banco(base).con.close()
+        b = sqlite3.connect(base)  # banco do ramo "dados" de antes das colunas estoque e mudou_em
+        b.execute("CREATE TABLE produtos_loja (loja TEXT NOT NULL, url TEXT PRIMARY KEY, nome TEXT, marca TEXT, preco REAL, "
+                  "data TEXT, ean TEXT, semelhanca REAL, nome_catalogo TEXT, lido_em TEXT)")
+        b.execute("INSERT INTO produtos_loja (loja, url, nome) VALUES ('Fort', 'https://f/p/1', 'c')")
+        b.commit()
+        b.close()
+        p = Banco(parte)
+        pagina_produto.preparar_tabela(p.con)
+        p.con.execute("INSERT INTO produtos_loja (loja, url, nome, estoque, mudou_em) VALUES ('Big Box', 'https://l/p/1', 'a', 0, '2026-11-29')")
+        p.con.commit()
+        p.con.close()
+        r = ramo_dados.juntar(base, parte, ["Big Box"])
+        c = sqlite3.connect(base)
+        self.assertEqual(r["paginas"], 1)
+        self.assertEqual(c.execute("SELECT estoque, mudou_em FROM produtos_loja WHERE loja = 'Big Box'").fetchone(), (0, "2026-11-29"))
+        self.assertEqual(c.execute("SELECT estoque FROM produtos_loja WHERE loja = 'Fort'").fetchone(), (None,))
+
     def test_grupos_dividem_as_lojas(self):
         lojas = [{"nome": str(i)} for i in range(8)]
         partes = [[l["nome"] for l in ramo_dados.lojas_do_grupo(lojas, g, 4)] for g in range(4)]

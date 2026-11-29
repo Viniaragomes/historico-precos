@@ -115,6 +115,11 @@ def juntar(destino, origem, lojas: list[str]) -> dict:
     if "produtos_loja" in tem and lojas:
         colunas = [r[1] for r in con.execute("PRAGMA outro.table_info(produtos_loja)")]
         con.execute("CREATE TABLE IF NOT EXISTS main.produtos_loja AS SELECT * FROM outro.produtos_loja WHERE 0")
+        # coluna nova na parte (ex.: estoque) que o banco de destino, mais antigo, ainda não tem
+        destino_tem = {r[1] for r in con.execute("PRAGMA main.table_info(produtos_loja)")}
+        for nome, tipo in [(r[1], r[2]) for r in con.execute("PRAGMA outro.table_info(produtos_loja)")]:
+            if nome not in destino_tem:
+                con.execute(f"ALTER TABLE main.produtos_loja ADD COLUMN {nome} {tipo}")
         con.execute(f"DELETE FROM main.produtos_loja WHERE loja IN ({marcas})", lojas)
         lista = ",".join(colunas)
         cur = con.execute(f"INSERT INTO main.produtos_loja ({lista}) SELECT {lista} FROM outro.produtos_loja WHERE loja IN ({marcas})", lojas)

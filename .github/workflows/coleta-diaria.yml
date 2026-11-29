@@ -107,7 +107,7 @@ jobs:
           path: precos.db
           retention-days: 3
 
-  # lojas sem código de barras no site (vínculo pelo nome), em 4 partes ao mesmo tempo, 40 minutos por loja
+  # lojas sem código de barras no site (vínculo pelo nome), em 10 partes ao mesmo tempo, 40 minutos por loja (até 100 por parte)
   lojas:
     runs-on: ubuntu-latest
     timeout-minutes: 160
@@ -132,7 +132,7 @@ jobs:
         run: |
           git fetch -q origin dados || true
           git show origin/dados:dicionario.db.gz > dicionario.db.gz 2>/dev/null || rm -f dicionario.db.gz
-          python -m historico_precos catalogo-nome --grupo ${{ matrix.grupo }} --grupos 10 --minutos 40
+          python -m historico_precos catalogo-nome --grupo ${{ matrix.grupo }} --grupos 10 --minutos 40 --minutos-total 100
 
       - uses: actions/upload-artifact@v4
         if: always()

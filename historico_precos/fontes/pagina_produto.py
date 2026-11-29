@@ -107,10 +107,75 @@ def catalogar(nav: Navegador, banco, loja: dict, termos: list[str], limite: int 
 _ESQUEMA_LOJA = """
 CREATE TABLE IF NOT EXISTS produtos_loja (
     loja TEXT NOT NULL, url TEXT PRIMARY KEY, nome TEXT, marca TEXT, preco REAL, data TEXT,
-    ean TEXT, semelhanca REAL, nome_catalogo TEXT, lido_em TEXT
+    ean TEXT, semelhanca REAL, nome_catalogo TEXT, lido_em TEXT, estoque INTEGER, mudou_em TEXT
 );
 CREATE INDEX IF NOT EXISTS produtos_loja_ean ON produtos_loja (ean);
 """
+# colunas que entraram depois (bancos antigos não têm): estoque da última leitura (1/0) e dia em que o preço mudou
+_COLUNAS_NOVAS = (("estoque", "INTEGER"), ("mudou_em", "TEXT"))
+
+
+def preparar_tabela(con) -> None:
+    con.executescript(_ESQUEMA_LOJA)
+    tem = {r[1] for r in con.execute("PRAGMA table_info(produtos_loja)")}
+    for nome, tipo in _COLUNAS_NOVAS:
+        if nome not in tem:
+            con.execute(f"ALTER TABLE produtos_loja ADD COLUMN {nome} {tipo}")
+    con.commit()
+
+
+# releitura de produto já ligado: preço que não muda há 14 dias é relido a cada 2 dias; esgotado, a cada 3. Medido em
+# 29/11/2026: só 3,8% de 81 mil releituras traziam preço diferente do anterior, e ~1/3 dos ligados do Big Box estava
+# sem preço havia 14 dias, mas era relido antes de tudo
+DIAS_PRECO_PARADO = 14
+INTERVALO_PARADO = 2
+INTERVALO_ESGOTADO = 3
+# parte da leitura do dia guardada para páginas nunca lidas (sem isso, com mais produtos ligados do que páginas lidas
+# por dia, a loja nunca mais descobriria produtos)
+FRACAO_DESCOBERTA = 0.3
+
+
+def _dias_entre(a: str | None, b: str) -> int | None:
+    if not a:
+        return None
+    try:
+        return (date.fromisoformat(b) - date.fromisoformat(a[:10])).days
+    except ValueError:
+        return None
+
+
+def montar_fila(linhas, dia: str, herdados: dict, limite: int, fracao_descoberta: float = FRACAO_DESCOBERTA) -> list[str]:
+    """linhas: (url, ligado, lido_em, data, estoque, mudou_em). Ordem da leitura do dia:
+    1) ligados vencidos (em estoque e com preço mudando: todo dia; preço parado: a cada 2 dias; esgotado: a cada 3),
+       o lido há mais tempo primeiro, intercalados com 2) as nunca lidas (primeiro as que uma loja irmã já ligou),
+       que ficam com pelo menos `fracao_descoberta` da leitura; 3) o resto, o lido há mais tempo primeiro."""
+    reler, descobrir, resto = [], [], []
+    for url, ligado, lido_em, data, estoque, mudou_em in linhas:
+        if lido_em is None:
+            descobrir.append((urlsplit(url).path not in herdados, url))
+            continue
+        idade = _dias_entre(data, dia)
+        if ligado:
+            parado = _dias_entre(mudou_em, dia)
+            intervalo = INTERVALO_ESGOTADO if estoque == 0 else INTERVALO_PARADO if (parado or 0) >= DIAS_PRECO_PARADO else 1
+            if idade is None or idade >= intervalo:
+                reler.append((-(idade if idade is not None else 9999), url))
+                continue
+        resto.append((lido_em, url))
+    reler.sort()
+    descobrir.sort(key=lambda r: r[0])  # sort estável: dentro de cada grupo, a ordem do sitemap
+    resto.sort()
+    reler, descobrir, resto = [u for _, u in reler], [u for _, u in descobrir], [u for _, u in resto]
+    n_desc = min(len(descobrir), max(limite - len(reler), round(limite * fracao_descoberta)))
+    n_reler = min(len(reler), limite - n_desc)
+    fila, i, j = [], 0, 0
+    while i < n_reler or j < n_desc:  # intercala, para o fim do tempo da rodada não cortar só um dos lados
+        if j < n_desc and (i >= n_reler or j * (n_reler + n_desc) < (i + j + 1) * n_desc):
+            fila.append(descobrir[j]); j += 1
+        else:
+            fila.append(reler[i]); i += 1
+    sobra = [u for u in reler[n_reler:] + descobrir[n_desc:] + resto]
+    return (fila + sobra)[:limite]
 
 
 def ean_valido(codigo: str) -> bool:
@@ -177,7 +242,7 @@ def revincular(banco, loja: dict, catalogo, dias: int = 30, hoje: date | None = 
     """Revalida os vínculos já feitos e refaz o das páginas já lidas e ainda sem código de barras, sem acessar o site
     de novo (útil quando a referência cresce ou as regras melhoram). O preço entra com a data em que a página foi lida."""
     con = banco.con
-    con.executescript(_ESQUEMA_LOJA)
+    preparar_tabela(con)
     desde = ((hoje or date.today()) - timedelta(days=dias)).isoformat()
     resumo, pontos = {"sem_vinculo": 0, "vinculadas": 0, "precos": 0, "desfeitos": 0}, []
     # 1) vínculos antigos que as regras atuais não aceitam mais (ex.: arroz preto ligado a arroz integral) são desfeitos,
@@ -193,7 +258,7 @@ def revincular(banco, loja: dict, catalogo, dias: int = 30, hoje: date | None = 
     usados = {e for (e,) in con.execute("SELECT ean FROM produtos_loja WHERE loja = ? AND ean IS NOT NULL", (loja["nome"],))}
     for url, nome, marca, preco, dia in list(con.execute(
             "SELECT url, nome, marca, preco, data FROM produtos_loja WHERE loja = ? AND ean IS NULL AND nome IS NOT NULL "
-            "AND preco IS NOT NULL AND data >= ?", (loja["nome"], desde))):
+            "AND preco IS NOT NULL AND (estoque IS NULL OR estoque <> 0) AND data >= ?", (loja["nome"], desde))):
         resumo["sem_vinculo"] += 1
         v = catalogo.vincular(nome, marca)
         if not v or v.ean in usados:  # um código de barras só vale para um produto da mesma loja
@@ -237,26 +302,22 @@ def vinculos_das_irmas(con, loja: str, irmas) -> dict[str, tuple]:
 
 def catalogar_por_nome(nav: Navegador, banco, loja: dict, catalogo, limite: int = 1000, hoje: date | None = None, ate=None,
                        irmas=None) -> dict:
-    """Lê, em rodízio, até `limite` páginas de produto da loja (primeiro as já ligadas a um código e não lidas hoje,
-    depois as nunca lidas, depois as mais antigas) e vincula cada uma a um EAN pelo nome. Preço só entra quando o
+    """Lê, em rodízio, até `limite` páginas de produto da loja (ordem em `montar_fila`) e vincula cada uma a um EAN pelo nome. Preço só entra quando o
     vínculo passa nas regras de `vinculo`."""
     from ..modelo import agora_iso
 
     con = banco.con
-    con.executescript(_ESQUEMA_LOJA)
+    preparar_tabela(con)
     dia = (hoje or date.today()).isoformat()
     conhecidas = {u for (u,) in con.execute("SELECT url FROM produtos_loja WHERE loja = ?", (loja["nome"],))}
     novas = [u for u in urls_do_sitemap(nav, loja["sitemap"], loja.get("padrao_produto", r"/p/")) if u not in conhecidas]
     con.executemany("INSERT OR IGNORE INTO produtos_loja (loja, url) VALUES (?, ?)", [(loja["nome"], u) for u in novas])
     con.commit()
-    # 1º os produtos já ligados a um código e não lidos hoje (são os que entram na comparação: o preço tem de ser do
-    # dia); 2º as páginas nunca lidas (descobrir produtos); 3º as lidas há mais tempo
-    # entre as nunca lidas, primeiro as que uma loja irmã já ligou a um código (o preço entra logo na comparação)
+    # ordem da leitura: ver montar_fila (ligados vencidos intercalados com as nunca lidas, depois o resto)
     herdados = vinculos_das_irmas(con, loja["nome"], irmas)
-    candidatos = con.execute("SELECT url, ean IS NOT NULL, lido_em FROM produtos_loja WHERE loja = ? AND NOT (ean IS NOT NULL AND data = ?)",
-                             (loja["nome"], dia)).fetchall()
-    candidatos.sort(key=lambda r: (not r[1], r[2] is not None, urlsplit(r[0]).path not in herdados, r[2] or ""))
-    fila = [u for u, _, _ in candidatos[:limite]]
+    linhas = con.execute("SELECT url, ean IS NOT NULL, lido_em, data, estoque, mudou_em FROM produtos_loja WHERE loja = ? "
+                         "AND NOT (ean IS NOT NULL AND data = ?)", (loja["nome"], dia)).fetchall()
+    fila = montar_fila(linhas, dia, herdados, limite)
     resumo = {"novas_no_sitemap": len(novas), "lidas": 0, "com_preco": 0, "vinculadas": 0, "precos": 0, "bloqueios": 0,
               "herdadas": 0}
     pontos = []
@@ -293,8 +354,13 @@ def catalogar_por_nome(nav: Navegador, banco, loja: dict, catalogo, limite: int 
             if candidato and not ja:
                 ean, nota, nome_cat = candidato
                 resumo["herdadas"] += bool(irma)
-        con.execute("UPDATE produtos_loja SET nome=?, marca=?, preco=?, data=?, ean=?, semelhanca=?, nome_catalogo=?, lido_em=? WHERE url=?",
-                    (d.get("nome"), d.get("marca"), d.get("preco"), dia, ean, nota, nome_cat, agora_iso(), url))
+        antes = con.execute("SELECT preco, mudou_em FROM produtos_loja WHERE url=?", (url,)).fetchone() or (None, None)
+        mudou_em = dia if antes[1] is None or (d.get("preco") is not None and antes[0] is not None
+                                               and abs(d["preco"] - antes[0]) > 0.005) else antes[1]
+        estoque = None if not d else 0 if d.get("sem_estoque") or not d.get("preco") else 1
+        con.execute("UPDATE produtos_loja SET nome=?, marca=?, preco=?, data=?, ean=?, semelhanca=?, nome_catalogo=?, lido_em=?, "
+                    "estoque=?, mudou_em=? WHERE url=?",
+                    (d.get("nome"), d.get("marca"), d.get("preco"), dia, ean, nota, nome_cat, agora_iso(), estoque, mudou_em, url))
         if d.get("preco") and not d.get("sem_estoque"):
             resumo["com_preco"] += 1
             if ean:

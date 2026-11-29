@@ -220,7 +220,7 @@ def _mapa_df(args, nav: Navegador, banco: Banco) -> int:
         motor = qlik.Motor()
         try:
             doc = motor.abrir_app()
-            fim = time.monotonic() + args.minutos * 60
+            fim = time.monotonic() + max(0.0, fim_grupo - time.monotonic()) / (len(lojas_nome) - n)
             r = qlik.dicionario(motor, doc, con, ate=lambda: time.monotonic() > fim)
         finally:
             motor.fechar()
@@ -761,7 +761,10 @@ def main(argv: list[str] | None = None) -> int:
         if args.minutos_total and lojas_nome:
             args.minutos = min(args.minutos, args.minutos_total / len(lojas_nome))
             print(f"{len(lojas_nome)} lojas: {args.minutos:.0f} minutos de leitura para cada uma nesta rodada.")
-        for loja in lojas_nome:
+        # o tempo do grupo é dividido entre as lojas que faltam: a que acaba antes (bloqueada, como o Fort desde 14/11,
+        # ou com o catálogo todo lido) deixa o tempo dela para as seguintes
+        fim_grupo = time.monotonic() + args.minutos * 60 * len(lojas_nome)
+        for n, loja in enumerate(lojas_nome):
             rv = pagina_produto.revincular(banco, loja, catalogo)
             print(f"{loja['nome']}: {rv['desfeitos']} vínculo(s) antigo(s) desfeito(s) pelas regras atuais; refeito o vínculo das "
                   f"páginas já lidas: {rv['vinculadas']} de {rv['sem_vinculo']} ligadas agora, {rv['precos']} preço(s) novo(s).")
