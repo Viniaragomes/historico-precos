@@ -18,6 +18,12 @@ acessos ao mesmo site, por cortesia; não vamos acelerar isso). Ganhar é decidi
 | F4 | **Tempo que sobra passa para a loja seguinte** do grupo | o Fort é recusado logo no início e os 40 min dele ficavam parados | +~1.100 páginas por dia para a loja do grupo do Fort |
 | F5 | Super Veneza Cruzeiro 1101, achada nos registros públicos de certificados | 21.509 produtos no sitemap; leitura de teste correta | entra com os códigos herdados das outras Super Veneza |
 
+**Resultado medido de F1 (coleta de 29/11, tarde, uma rodada):** vínculos loja×produto de **15.612 para 29.198**;
+produtos com preço em 2 ou mais lojas (últimos 3 dias) de **1.564 para 2.365**, em 5 ou mais de 419 para 1.281.
+Exemplos: Super Veneza Cruzeiro 1101 entrou já com 1.166 ligados; Big Box Lago Norte de 206 para 1.246; Bellavia
+Noroeste de 209 para 1.166. Exceções: Bellavia Asa Norte (0 herdados: os endereços dela são diferentes dos das irmãs)
+e Big Box 410/411 Sul (245 herdados, pelo mesmo motivo em parte). F2 a F4 entram na coleta de 30/11.
+
 ## Propostas (ainda não feitas)
 
 | # | Oportunidade | Evidência | Ganho previsto | Custo |
