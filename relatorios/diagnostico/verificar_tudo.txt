@@ -2,7 +2,7 @@ produtos no índice: 9052 | com preço: 7680
 lojas do menor preço: [('Fort Atacadista', 1877), ('Oba Hortifruti', 1726), ('Big Box', 874), ('Carrefour Mercado (site)', 865), ('Bellavia Jardim Botânico', 613), ('Atacadão', 604), ('Super Veneza Cruzeiro', 218), ('Super Veneza Guará II', 185)]
 encartes: ('2026-11-29T12:23:52+00:00', 51, 'encartes', 507, 'preços', 37, 'comparações')
 dicionário: {'fonte': 'Mapa de Preços do DF (Secretaria de Economia): notas fiscais entre empresas emitidas no DF, últimos 3 meses', 'evidencia': 'https://paineis.fazenda.df.gov.br/mapadeprecos/', 'atualizado_em': '2026-11-21T12:59:08+00:00', 'codigos': 165516}
-ceasa-df.json ('2026-11-29T14:38:36+00:00', 172, 'séries')
-conab.json ('2026-11-29T14:38:43+00:00', 21, 'séries')
-versão publicada: "v33"
+ceasa-df.json ('2026-11-29T16:15:31+00:00', 172, 'séries')
+conab.json ('2026-11-29T16:15:42+00:00', 21, 'séries')
+versão publicada: "v34"
 Supabase ligado: False
